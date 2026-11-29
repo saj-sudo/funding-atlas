@@ -378,6 +378,7 @@ main.about { padding-bottom: var(--sp-6); }
 #tl-svg text { font: 12px var(--f-body); }
 .tl-t { fill: var(--muted); }
 .tl-n { fill: var(--ink); }
+.tl-lvl { fill: var(--muted); }
 .tl-grid { stroke: var(--line); }
 .tl-today { stroke: var(--closing); stroke-width: 1.5; }
 .tl-today-t { fill: var(--closing); }
