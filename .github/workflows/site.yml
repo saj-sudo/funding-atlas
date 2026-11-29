@@ -96,6 +96,19 @@ jobs:
           touch site/.nojekyll
           du -sh site site/atlas.db.gz
 
+      # axe-core on the index, a state page, About and a program page, phone and desktop, light and dark
+      # (scripts/a11y_scan.mjs, 2026-11-29). A serious or critical finding stops a push or a manual run from
+      # publishing; on the daily schedule it is reported and the data still goes out, because a day without
+      # fresh deadlines costs readers more than a day with a known barrier. Node packages are installed outside
+      # the checkout and not saved: the project stays Python-only.
+      - name: Accessibility scan
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/a11y" && cd "$RUNNER_TEMP/a11y"
+          npm init -y > /dev/null
+          npm install --no-save --silent playwright axe-core
+          node "$GITHUB_WORKSPACE/scripts/a11y_scan.mjs" --site "$GITHUB_WORKSPACE/site" --chromium "$(which google-chrome)"
+
       - name: Publish to gh-pages
         run: |
           cd site

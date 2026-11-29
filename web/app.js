@@ -240,6 +240,7 @@
       (PAGE === 'state' ? '. The feed carries the same rows as the Changes tab; its entry ids never change.</p>' : '. Feed entry ids never change.</p>') +
       (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Deadlines in your calendar: subscribe to <a href="deadlines.ics" type="text/calendar">deadlines.ics</a> (in Google Calendar, Outlook or Apple Calendar, add a calendar "from URL"). It holds only the dates ' + h(DATA.state.name) + ' agencies state; rolling programs and deadlines given in words are not on it.</p>' : '') +
       (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Every stored ' + h(DATA.state.name) + ' program, any status, as open-standard records: <a href="' + h(ROOT) + 'commongrants/' + h(DATA.state.code.toLowerCase()) + '.json" type="application/json">CommonGrants JSON</a> (<a href="' + h(DATA.repo_url) + '/blob/main/docs/commongrants.md">field mapping</a>).</p>' : '') +
+      (PAGE === 'about' ? '<p id="accessibility"><b>Accessibility.</b> The aim is WCAG 2.1 AA. Every build is checked with an automated scan (axe-core) on this page, the index, a state page and a program page, at phone and desktop width, in light and dark; a build with a serious finding is not published from a code change. An automated scan catches only some barriers, and the site has not yet been tested by people who use a screen reader or voice control. If something here does not work for you, <a href="' + h(DATA.repo_url) + '/issues">say so in an issue</a> and it will be fixed.</p>' : '') +
       '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(DATA.repo_url) + '/blob/main/docs/methodology_card.md">How the data is made and where it is weak</a> · <a href="' + h(DATA.repo_url) + '/blob/main/docs/data_dictionary.md">Data dictionary</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a></p></div>';
   }
 
@@ -392,10 +393,12 @@
     return s.name + ': ' + (s.note || 'no state source read.');
   }
   function drawAtlas(el, noteEl, atlas, fed, kinds) {
+    // Each tile's accessible name starts with the text it shows (WCAG 2.5.3, label in name), so a person using voice
+    // control can say what they see; the sentence about the state follows. Found by scripts/a11y_scan.mjs.
     var hh = '<div class="atlas">' + atlas.map(function (s, i) {
       var cls = atlasClass(s, kinds), p = share(s.date, s.n), fill = !kinds && cls === 't-read';
-      return '<button type="button" class="tile ' + cls + '" style="grid-row:' + (s.row + 1) + ';grid-column:' + (s.col + 1) + '" data-i="' + i + '" aria-label="' + h(atlasNote(s)) + '">' +
-        (fill ? '<span class="lv" style="height:' + p + '%"></span>' : '') + '<span class="cd">' + s.code + '</span>' + (fill ? '<span class="pc">' + p + '</span>' : '') + '</button>';
+      return '<button type="button" class="tile ' + cls + '" style="grid-row:' + (s.row + 1) + ';grid-column:' + (s.col + 1) + '" data-i="' + i + '" aria-label="' + h(s.code + (fill ? ' ' + p : '') + ', ' + atlasNote(s)) + '">' +
+        (fill ? '<span class="lv" style="height:' + p + '%"></span>' : '') + '<span class="cd">' + s.code + '</span>' + (fill ? ' <span class="pc">' + p + '</span>' : '') + '</button>';
     }).join('') + '</div>';
     if (!kinds && fed) {
       var fp = share(fed.date_stated, fed.n);
@@ -543,8 +546,8 @@
       ' · read from ' + (SOURCES.filter(function (s) { return s.connector === p.connector; })[0] || { label: p.connector }).label;
     return '<div class="when">' + statusTag(p.status) + '<span class="muted">' + h(levelLabel(p)) + '</span>' + badges(p) + '</div>' +
       answers +
-      sect('Deadline, as written by the source', p.closes_text && p.closes_text.length > 120 ? '<div class="verbatim">' + h(p.closes_text) + '</div>' : '') +
-      sect('Eligibility, as written by the source', p.eligibility ? '<div class="verbatim">' + h(p.eligibility) + '</div>' : '') +
+      sect('Deadline, as written by the source', p.closes_text && p.closes_text.length > 120 ? '<div class="verbatim" tabindex="0" role="group" aria-label="Deadline, as written by the source">' + h(p.closes_text) + '</div>' : '') +
+      sect('Eligibility, as written by the source', p.eligibility ? '<div class="verbatim" tabindex="0" role="group" aria-label="Eligibility, as written by the source">' + h(p.eligibility) + '</div>' : '') +
       sect('Summary', p.summary ? '<p class="prose">' + h(p.summary) + '</p>' : '') +
       sect('History, as the registry saw it', historyHtml(p)) +
       sect('More details', '<div class="facts">' + facts + '</div>') +
