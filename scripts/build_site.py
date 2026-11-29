@@ -41,6 +41,7 @@ import typer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import db  # noqa: E402
+from pipeline import commongrants  # noqa: E402
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 DEFAULT_OUT = Path("site")
@@ -1298,6 +1299,13 @@ def write(
         if not data.get("tombstone"):                  # a tombstone stays for its links, not for search
             urls.append(program_url(data["program"]["slug"]))
     (out / "sitemap.xml").write_text(render_sitemap(urls, generated_at[:10]), encoding="utf-8")
+    # Every stored state program, any status, as CommonGrants Opportunity records (docs/commongrants.md): one file
+    # per state at commongrants/<state>.json. A record with a page here links to it.
+    page_urls = {d["program"]["slug"]: program_url(d["program"]["slug"]) for d in site["program_pages"]}
+    (out / "commongrants").mkdir()
+    for code, payload in commongrants.state_files(conn, generated_at=generated_at, repo_url=REPO_URL, page_urls=page_urls).items():
+        (out / "commongrants" / f"{code.lower()}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return out, counts
 
 
