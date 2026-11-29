@@ -210,7 +210,7 @@ ul, ol { margin: 0; padding: 0; }
 .facet li label:hover { background: var(--soft); }
 .facet .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .facet .cnt { font-size: var(--t-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
-.facet li.zero label { color: var(--muted); opacity: .6; }
+.facet li.zero label { color: var(--muted); }   /* no opacity: the label is still a working control, so it keeps 4.5:1 */
 .facet li.zero label:hover { background: none; cursor: default; }
 .facets .clear { margin-top: var(--sp-5); }
 .filters-toggle { display: none; }
