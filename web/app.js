@@ -802,7 +802,9 @@
       if (hsh.between === '1') st.between = true;
       if (hsh.unstated === '1') st.unstated = true;
       if (hsh.fed === '1') st.fed = true;
-      if (hsh.view === 'timeline') st.view = 'timeline';
+      // the timeline needs a wide screen (its switch is hidden under 900px): a phone opening a timeline link gets the
+      // list, and a line saying so, rather than a view it cannot leave
+      if (hsh.view === 'timeline') { if (window.matchMedia('(min-width: 900px)').matches) st.view = 'timeline'; else el('tl-phone').hidden = false; }
       var any = false;
       FACETS.forEach(function (f) { if (hsh[f.key] !== undefined) { any = true; st.sel[f.key] = hsh[f.key] ? hsh[f.key].split(',') : []; } });
       if (hsh.all === '1' && !any) st.sel = {};
@@ -1198,14 +1200,15 @@
       inWin.forEach(function (p, i) {
         var yy = T + i * rh, c = p.closes_at.slice(0, 10), cls = p.state ? 'st' : 'fed', pn = programName(p), nm = pn.length > 48 ? pn.slice(0, 47) + '…' : pn;
         var label = pn + ': ' + (p.opens_at ? 'opens ' + fmtDate(p.opens_at, true) + ', ' : 'opening date not stated, ') + 'closes ' + fmtDate(c, true);
-        g += '<g class="tl-row" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + h(label) + '"><rect class="tl-hit" x="0" y="' + yy + '" width="' + w + '" height="' + rh + '"/>' +
+        g += '<g role="listitem"><g class="tl-row" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + h(label) + '"><rect class="tl-hit" x="0" y="' + yy + '" width="' + w + '" height="' + rh + '"/>' +
           '<text class="tl-n" x="' + (L - 10) + '" y="' + (yy + 16) + '" text-anchor="end">' + h(nm) + '</text>';
         if (p.opens_at) { var x0 = x(p.opens_at.slice(0, 10)), x1 = x(c); g += '<rect class="tl-bar ' + cls + '" x="' + x0 + '" y="' + (yy + 7) + '" width="' + Math.max(4, x1 - x0) + '" height="10" rx="4"/>'; }
         else g += '<circle class="tl-dot ' + cls + '" cx="' + x(c) + '" cy="' + (yy + 12) + '" r="5.5"/>';
-        g += '<title>' + h(label) + '</title></g>';
+        g += '<title>' + h(label) + '</title></g></g>';
       });
       var svgEl = el('tl-svg');
       svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); svgEl.setAttribute('width', w); svgEl.innerHTML = g;
+      reachScrollers();
     }
     el('tl-svg').addEventListener('click', function (e) { var r = e.target.closest('.tl-row'); if (r) openDetail(byId[r.getAttribute('data-id')], r); });
     el('tl-svg').addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var r = e.target.closest('.tl-row'); if (r) { e.preventDefault(); openDetail(byId[r.getAttribute('data-id')], r); } });

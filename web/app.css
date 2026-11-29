@@ -383,6 +383,7 @@ main.about { padding-bottom: var(--sp-6); }
 .tl-hit { fill: transparent; }
 .tl-row { cursor: pointer; outline: none; }
 .tl-row:hover .tl-hit, .tl-row:focus .tl-hit { fill: var(--soft); }
+.tl-row:focus-visible .tl-hit { stroke: var(--accent); stroke-width: 2; }   /* the row's focus ring: the fill alone is about 1.1:1 */
 .tl-bar.st, .tl-dot.st { fill: var(--s-state); }
 .tl-bar.fed, .tl-dot.fed { fill: var(--s-fed); }
 .tl-dot { stroke: var(--surface); stroke-width: 2; }
