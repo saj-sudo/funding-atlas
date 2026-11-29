@@ -88,7 +88,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }   /* the sticky top bar (57px) never covers a focused control or an in-page jump (WCAG 2.4.11) */
 body {
   margin: 0;
   background: var(--bg);
