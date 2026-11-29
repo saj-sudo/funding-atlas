@@ -1628,4 +1628,26 @@
   themeSwitch();
 
   if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else indexPage();
+
+  // A box that scrolls on its own (a wide table, a long passage as the source wrote it, a chart wider than the
+  // screen) takes keyboard focus while it overflows, so it can be scrolled without a pointer (WCAG 2.1.1). It is
+  // named after the thing it holds; a box that fits is left out of the Tab order. Rechecked when the width
+  // changes, a table is opened or the program panel is filled.
+  function reachScrollers() {
+    Array.prototype.forEach.call(document.querySelectorAll('.c-table > div, .verbatim, .chart-scroll, .tl-scroll'), function (b) {
+      var over = b.offsetParent !== null && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1);
+      if (!over) { if (b.getAttribute('data-reach')) { b.removeAttribute('tabindex'); b.removeAttribute('role'); b.removeAttribute('aria-label'); b.removeAttribute('data-reach'); } return; }
+      if (b.getAttribute('data-reach')) return;
+      var named = b.querySelector('caption') || (b.closest('.sect') && b.closest('.sect').querySelector('h3')) ||
+        (b.closest('figure') && b.closest('figure').querySelector('h3, figcaption b'));
+      var svg = b.querySelector('svg[aria-labelledby]'), svgName = svg && el(svg.getAttribute('aria-labelledby'));
+      var name = (named || svgName) ? (named || svgName).textContent.trim().replace(/:$/, '') : 'Scrolling content';
+      b.setAttribute('tabindex', '0'); b.setAttribute('role', 'region'); b.setAttribute('aria-label', name + ' (scrolls)'); b.setAttribute('data-reach', '1');
+    });
+  }
+  reachScrollers();
+  onWidthChange(reachScrollers);
+  document.addEventListener('toggle', function () { reachScrollers(); }, true);
+  var detailBody = el('detail-body');
+  if (detailBody && window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(reachScrollers); }).observe(detailBody, { childList: true });
 })();
