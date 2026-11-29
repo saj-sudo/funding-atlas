@@ -276,10 +276,12 @@
       last = window.innerWidth; clearTimeout(timer); timer = setTimeout(fn, 150);
     });
   }
-  function ctable(head, rows) {
-    return '<table class="ctable"><thead><tr>' + head.map(function (x) { return '<th scope="col">' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+  // A chart's table carries the chart's title as its caption (read by screen readers; the figure shows it already).
+  function ctable(head, rows, caption) {
+    return '<table class="ctable">' + (caption ? '<caption class="sr-only">' + h(caption) + '</caption>' : '') + '<thead><tr>' + head.map(function (x) { return '<th scope="col">' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return i ? '<td>' + h(x) + '</td>' : '<th scope="row">' + h(x) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
+  function figTitle(id) { var f = el(id) && el(id).closest('figure'), t = f && f.querySelector('h3'); return t ? t.textContent : ''; }
   function drawSvg(svgEl, w, hh, inner) {
     svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); svgEl.setAttribute('width', w);
     svgEl.innerHTML = inner;
@@ -426,7 +428,7 @@
     if (tableEl) tableEl.innerHTML = ctable(['Source', 'Read from', 'Programs', 'States a status', 'States a deadline', 'States an amount'],
       rows.slice().sort(function (a, b) { return (order[a.kind] - order[b.kind]) || (b.n - a.n); }).map(function (r) {
         return [r.state === 'US' ? 'Federal, open now' : stateName(r.state), KIND_ROW[r.kind] || r.kind, r.n,
-          share(r.status_stated, r.n) + '%', share(r.date_stated, r.n) + '%', share(r.amount_stated, r.n) + '%']; }));
+          share(r.status_stated, r.n) + '%', share(r.date_stated, r.n) + '%', share(r.amount_stated, r.n) + '%']; }), figTitle(tableEl.id));
   }
 
   // flips: [{old_status, new_status, cause, n, first_at, last_at}] -> one bar per change, split by cause
@@ -709,12 +711,12 @@
       el('c5-sub').textContent = 'Only ' + num(med.st.n) + ' of ' + num(A.open.state) + ' open state programs publish a maximum award, against ' + num(med.fed.n) + ' of ' + num(A.open.federal) +
         ' federal notices. Where they do, the state median is ' + shortMoney(med.st.m || 0) + ' and the federal ' + shortMoney(med.fed.m || 0) + '.';
       // every chart has its numbers as a table too: the marks' notes need a pointer, the tables do not
-      el('c1-table').innerHTML = ctable(['Week of', 'Federal', 'State', 'All'], r1.weeks.map(function (x) { return [fmtDate(x.start, true), x.f, x.s, x.f + x.s]; }));
-      el('c2-table').innerHTML = ctable(['State'].concat(MONTHS), rows.concat([['All states', all]]).map(function (r) { return [r[0]].concat(r[1]); }));
+      el('c1-table').innerHTML = ctable(['Week of', 'Federal', 'State', 'All'], r1.weeks.map(function (x) { return [fmtDate(x.start, true), x.f, x.s, x.f + x.s]; }), figTitle('c1-table'));
+      el('c2-table').innerHTML = ctable(['State'].concat(MONTHS), rows.concat([['All states', all]]).map(function (r) { return [r[0]].concat(r[1]); }), figTitle('c2-table'));
       el('c4-table').innerHTML = ctable(['Change', 'From the source', 'After a code change', 'Not labelled', 'All'], fc.rows.map(function (r) {
-        return [statusLabel(r.o) + ' → ' + statusLabel(r.n), r.src, r.code, r.other, r.src + r.code + r.other]; }));
+        return [statusLabel(r.o) + ' → ' + statusLabel(r.n), r.src, r.code, r.other, r.src + r.code + r.other]; }), figTitle('c4-table'));
       el('c5-table').innerHTML = ctable(['', 'Programs with a stated maximum', 'Smallest', 'Median', 'Largest'], [['Federal', med.fed], ['State', med.st]].map(function (x) {
-        return [x[0], x[1].n, x[1].n ? shortMoney(x[1].lo) : '', x[1].n ? shortMoney(x[1].m) : '', x[1].n ? shortMoney(x[1].hi) : '']; }));
+        return [x[0], x[1].n, x[1].n ? shortMoney(x[1].lo) : '', x[1].n ? shortMoney(x[1].m) : '', x[1].n ? shortMoney(x[1].hi) : '']; }), figTitle('c5-table'));
     }
     draw();
     onWidthChange(draw);
