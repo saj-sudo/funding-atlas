@@ -362,7 +362,7 @@ circle.cdot.m-fed, circle.cdot.m-st { fill-opacity: .85; }
 .ahead { margin-top: var(--sp-2); }
 .ahead summary { cursor: pointer; color: var(--accent); font: 600 var(--t-sm)/1.4 var(--f-body); }
 .ahead[open] { display: grid; gap: var(--sp-4); }
-.season { display: grid; gap: var(--sp-2); }
+.season { display: grid; gap: var(--sp-2); margin: 0; }
 .navlink { font-size: var(--t-sm); font-weight: 600; text-decoration: none; }
 .navlink:hover { text-decoration: underline; }
 main.about { padding-bottom: var(--sp-6); }
