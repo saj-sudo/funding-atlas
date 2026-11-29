@@ -1589,6 +1589,13 @@
         '<span class="c">' + s.code + '</span>' + (s.programs > 0 ? '<span class="o num" aria-hidden="true">' + num + '</span>' : '') +
         '<span class="sr-only">, ' + h(covText(s)) + '</span></a>';
     }).join('');
+    // the tile picked becomes the one end of the page transition into the state page's heading (CSS, motion only)
+    map.addEventListener('click', function (e) {
+      var a = e.target.closest('a.t');
+      if (!a) return;
+      Array.prototype.forEach.call(map.querySelectorAll('a.t'), function (t) { t.style.viewTransitionName = ''; });
+      a.style.viewTransitionName = 'fa-state';
+    });
     var hover = el('hover');
     function show(e) {
       var a = e.target.closest('a.t');
@@ -1643,6 +1650,13 @@
     show();
   }
   themeSwitch();
+
+  // The one page transition the site keeps (2026-11-29): from a tile on the map into that state's page. Any other
+  // navigation between the site's pages is let go without one.
+  window.addEventListener('pageswap', function (e) {
+    var fromTile = PAGE === 'index' && document.querySelector('.map a.t[style*="view-transition-name: fa-state"]');
+    if (e.viewTransition && !fromTile) e.viewTransition.skipTransition();
+  });
 
   // the accessibility statement is plain HTML: it needs only the theme switch above and the checks below
   if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else if (PAGE !== 'accessibility') indexPage();
