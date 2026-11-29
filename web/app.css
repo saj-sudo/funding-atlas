@@ -175,7 +175,7 @@ ul, ol { margin: 0; padding: 0; }
 .brief-link[aria-pressed="true"] { text-decoration-color: var(--accent); color: var(--accent); }
 
 /* ---------- tabs ---------- */
-.tabs { display: flex; gap: var(--sp-2); border-bottom: 1px solid var(--line); margin: var(--sp-7) 0 var(--sp-6); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); border-bottom: 1px solid var(--line); margin: var(--sp-7) 0 var(--sp-6); }   /* wraps only when a reader's own text spacing makes the three too wide (1.4.12) */
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--sp-5) var(--sp-6); font-weight: 600; color: var(--muted); margin-bottom: -1px; border-radius: var(--r-sm) var(--r-sm) 0 0; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .tab .n { display: inline-block; min-width: 1.6em; padding: 0 var(--sp-3); margin-left: var(--sp-3); border-radius: 999px; background: var(--soft); font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
@@ -531,7 +531,7 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .index-hero h1 { font-size: var(--t-display); max-width: 18ch; }
 .index-hero .lede { font-size: var(--t-lg); max-width: 62ch; margin-top: var(--sp-5); color: var(--ink); }
 .map-wrap { margin: var(--sp-6) 0 var(--sp-4); }
-.map-side { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); align-content: start; }
+.map-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-6); align-content: start; }
 .map-side .hover, .map-side .legend, .map-side .goto { margin-top: 0; }
 @media (min-width: 900px) {
   .index-hero h1 { max-width: none; }
@@ -670,7 +670,7 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .hover { margin-top: var(--sp-6); min-height: 2.6em; padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .hover b { font-weight: 700; }
 .goto { display: flex; gap: var(--sp-4); align-items: center; flex-wrap: wrap; margin-top: var(--sp-7); }
-.goto select { border-radius: var(--r-lg); min-width: 220px; }
+.goto select { border-radius: var(--r-lg); min-width: min(220px, 100%); max-width: 100%; }   /* never wider than the column, even with a reader's own letter spacing */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
 
 /* ---------- footer ---------- */
