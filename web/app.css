@@ -751,8 +751,18 @@ footer.site code { overflow-wrap: anywhere; }   /* file paths wrap on the smalle
   .tab .n { margin-left: var(--sp-2); padding: 0 var(--sp-2); }
 }
 
+/* ---------- motion (2026-11-29, Saj's picks from the motion mockup) ----------
+   Every move answers something the reader did, lasts under a quarter of a second, and exists only for readers who
+   have not asked for reduced motion; the rule below it is the backstop. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the program panel comes in from the side it is attached to, the page dims with it; closing is immediate */
+  dialog.detail[open] { animation: fa-panel-in .16s cubic-bezier(.2, .7, .3, 1); }
+  dialog.detail[open]::backdrop { animation: fa-fade-in .16s ease-out; }
+  @keyframes fa-panel-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+  @keyframes fa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 
 /* ---------- print ---------- */
