@@ -1250,7 +1250,10 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { st.tab = TABS[i]; render(); });
       t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click(); }
+        // the ARIA tabs pattern: arrows move and wrap, Home and End go to the first and last tab
+        var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length :
+          e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (j >= 0) { e.preventDefault(); tabs[j].focus(); tabs[j].click(); }
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('#panel-changes .chip'), function (c) {
