@@ -1331,11 +1331,21 @@
     if (window.matchMedia && matchMedia('(max-width: 480px)').matches) el('q').placeholder = 'Search';
     // On phones the filters are a tray over the results (13.16, NN/g): the result count stays on its button.
     var ft = el('filters-toggle'), backdrop = el('tray-backdrop');
+    // While the tray covers the page, everything behind it is inert: Tab stays in the tray and a screen reader reads
+    // only the tray. Each ancestor's other children are set, so the tray and its backdrop stay live.
+    function trapBehind(on) {
+      document.body.classList.toggle('tray-open', on);
+      for (var node = facetsEl; node && node !== document.body; node = node.parentNode) {
+        Array.prototype.forEach.call(node.parentNode.children, function (sib) {
+          if (sib !== node && sib !== backdrop && sib.tagName !== 'SCRIPT') sib.inert = on;
+        });
+      }
+    }
     function setTray(open) {
       ft.setAttribute('aria-expanded', String(open));
       facetsEl.hidden = !open && !window.matchMedia('(min-width: 900px)').matches;
       backdrop.hidden = !open || window.matchMedia('(min-width: 900px)').matches;
-      document.body.classList.toggle('tray-open', open && !window.matchMedia('(min-width: 900px)').matches);
+      trapBehind(open && !window.matchMedia('(min-width: 900px)').matches);
       if (open) { var first = facetsEl.querySelector('summary, input, select'); if (first) first.focus(); } else ft.focus();
     }
     ft.addEventListener('click', function () { setTray(ft.getAttribute('aria-expanded') !== 'true'); });
@@ -1345,6 +1355,8 @@
     function syncFacetsVisibility() {
       var wide = window.matchMedia('(min-width: 900px)').matches;
       facetsEl.hidden = !wide && ft.getAttribute('aria-expanded') !== 'true';
+      backdrop.hidden = wide || ft.getAttribute('aria-expanded') !== 'true';
+      trapBehind(!wide && ft.getAttribute('aria-expanded') === 'true');   // a phone turned wide lets the page go
     }
     window.addEventListener('resize', syncFacetsVisibility);
 
