@@ -581,6 +581,10 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .claim > h2 { font: 700 var(--t-3xl)/1.2 var(--f-display); max-width: 32ch; text-wrap: balance; }
 .claim > p { max-width: 66ch; }
 .claim > .chart { margin-top: var(--sp-3); }
+/* the accessibility statement (2026-11-29): About's layout, plainer headings, a readable list */
+.statement .claim { margin-top: var(--sp-10); }
+.statement .claim > h2 { font-size: var(--t-2xl); }
+.statement-list { display: grid; gap: var(--sp-5); max-width: 66ch; padding-left: 1.1em; margin: 0; }
 .chart > h3 { font: 600 var(--t-xl)/1.25 var(--f-display); }
 /* the atlas (2026-11-27): the tile map of what each state's sources state, in the grammar */
 .atlas-fig { margin: var(--sp-9) 0 0; display: grid; gap: var(--sp-5); container-type: inline-size; min-width: 0; }

@@ -46,6 +46,9 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 DEFAULT_OUT = Path("site")
 SITE_URL = "https://saj-sudo.github.io/funding-atlas/"
 REPO_URL = "https://github.com/saj-sudo/funding-atlas"
+# The day scripts/a11y/audit.js last ran clean bar the stated exception (2026-11-29); the accessibility page prints it.
+# Change it only after running the audit again on a build.
+A11Y_TESTED = "2026-11-29"
 SHARE_IMAGE = SITE_URL + "share.png"   # web/share.png, 1200 by 630, from docs/design/share_image.html (13.23)
 # The mark (2026-11-28, Saj's pick C1 of mark C): one tile filled from the bottom, solid below and hatched above, the
 # atlas tile itself: solid is what a source states, hatched what it leaves blank. Drawn once here: the top bar of every
@@ -1217,6 +1220,25 @@ def render_program(data: dict[str, Any], assets: str, template: str) -> str:
     return page.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1) if tomb else page
 
 
+def render_accessibility(generated_at: str, assets: str, template: str) -> str:
+    """The accessibility statement at accessibility/ (2026-11-29): fixed text, dated by A11Y_TESTED."""
+    return fill(
+        template,
+        TITLE="Accessibility · Funding Atlas",
+        DESCRIPTION="How Funding Atlas meets WCAG 2.2 AA, how it was checked, the one known exception, and how to report a problem.",
+        ROOT="../",
+        URL=SITE_URL + "accessibility/",
+        SHARE_IMAGE=SHARE_IMAGE,
+        ICON=ICON,
+        FEED="../feed.xml",
+        FEED_TITLE="Funding Atlas: changes",
+        ASSETS=assets,
+        REPO=REPO_URL,
+        TESTED_LABEL=edition_label(A11Y_TESTED),
+        DATA=embed_json({"generated_at": generated_at, "repo_url": REPO_URL}),
+    )
+
+
 def render_sitemap(urls: list[str], day: str) -> str:
     rows = "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{day}</lastmod></url>\n" for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
@@ -1288,8 +1310,11 @@ def write(
         alt = program_url(pf["slug"]) if pf["listed"] else (pf["source_url"] or SITE_URL)
         (out / path).write_text(render_atom(pf["entries"], state=pf["state"], self_url=SITE_URL + path, alternate_url=alt,
                                             updated=generated_at, title=f"{FEED_TITLE}: {pf['name']}"), encoding="utf-8")
+    (out / "accessibility").mkdir()
+    (out / "accessibility" / "index.html").write_text(
+        render_accessibility(generated_at, assets, template("accessibility.html")), encoding="utf-8")
     program_tpl = template("program.html")
-    urls = [SITE_URL] + [f"{SITE_URL}{code.lower()}/" for code in site["states"]] + [SITE_URL + "about/"]
+    urls = [SITE_URL] + [f"{SITE_URL}{code.lower()}/" for code in site["states"]] + [SITE_URL + "about/", SITE_URL + "accessibility/"]
     urls += [f"{SITE_URL}about/edition/{day}/" for day in editions]
     for data in site["program_pages"]:
         path = out / program_page_path(data["program"]["slug"])

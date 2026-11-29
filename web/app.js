@@ -238,7 +238,7 @@
       '<p>Subscribe to this page\'s change log: <a href="feed.xml" type="application/atom+xml">Atom feed</a> · <a href="changes.json" type="application/json">JSON</a>') +
       (PAGE === 'state' ? ' · <a href="' + h(ROOT) + 'feed.xml" type="application/atom+xml">every state (Atom)</a>' : '') +
       (PAGE === 'state' ? '. The feed carries the same rows as the Changes tab; its entry ids never change.</p>' : '. Feed entry ids never change.</p>') +
-      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a></p></div>';
+      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a> · <a href="' + h(ROOT) + 'accessibility/">Accessibility</a></p></div>';
   }
 
   // =====================================================================================
@@ -1631,7 +1631,8 @@
   }
   themeSwitch();
 
-  if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else indexPage();
+  // the accessibility statement is plain HTML: it needs only the theme switch above and the checks below
+  if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else if (PAGE !== 'accessibility') indexPage();
 
   // A box that scrolls on its own (a wide table, a long passage as the source wrote it, a chart wider than the
   // screen) takes keyboard focus while it overflows, so it can be scrolled without a pointer (WCAG 2.1.1). It is
