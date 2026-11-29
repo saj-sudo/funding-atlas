@@ -729,6 +729,79 @@ def render_ics(data: dict[str, Any]) -> str:
     return "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
 
 
+def _briefing_deadline(r: dict[str, Any]) -> str:
+    if r["closes_at"]:
+        return f"{r['closes_at'][:10]} ({r['days_to_close']} days)"
+    if r["rolling"]:
+        return "rolling"
+    return (r["closes_at_text"] or "not stated").replace("|", "/").replace("\n", " ")
+
+
+def _briefing_award(r: dict[str, Any]) -> str:
+    lo, hi = r["amount_min"], r["amount_max"]
+    if lo is not None and hi is not None:
+        return f"${lo:,} to ${hi:,}"
+    if hi is not None:
+        return f"up to ${hi:,}"
+    return f"from ${lo:,}" if lo is not None else "not stated"
+
+
+def _briefing_match(r: dict[str, Any]) -> str:
+    if r["match_required"] is None:
+        return "not stated"
+    if not r["match_required"]:
+        return "none"
+    return f"{r['match_pct']:g}%" if r["match_pct"] is not None else "required"
+
+
+def render_briefing(conn: sqlite3.Connection, state: str, applicant: str, *, federal: bool = False) -> str:
+    """The table of a funding memo for one kind of applicant in one state (cli.py briefing, migration 0013).
+
+    Every cell is a stored value or the words "not stated": the memo's judgement (which of these fit this town's
+    plans) is the writer's to add. A municipality gets the page's rule (tier likely or possible); any other
+    applicant gets every record tagged for it, because no relevance tier exists for it yet."""
+    rows = [dict(r) for r in conn.execute("SELECT * FROM v_briefing WHERE applicant_type = ?", (applicant,))]
+    if applicant == "municipality":
+        rows = [r for r in rows if r["municipal_tier"] in ("likely", "possible")]
+    own = [r for r in rows if r["state"] == state]
+    fed = [r for r in rows if r["state"] is None]
+    last = conn.execute(
+        "SELECT MAX(last_seen) FROM program WHERE substr(jurisdiction, 1, 2) = ? AND jurisdiction != 'US'", (state,)
+    ).fetchone()[0]
+    who = applicant.replace("_", " ")
+    name = STATE_NAME.get(state, state)
+
+    def table(items: list[dict[str, Any]]) -> list[str]:
+        out = ["| Program | Agency | Status | Deadline | Award | Match | Type | Source |", "|---|---|---|---|---|---|---|---|"]
+        for r in items:
+            out.append("| " + " | ".join([
+                r["name"].replace("|", "/"), (r["administering_agency"] or "not stated").replace("|", "/"),
+                STATUS_WORD.get(r["status"], r["status"]), _briefing_deadline(r), _briefing_award(r), _briefing_match(r),
+                (r["funding_type"] or "not stated").replace("_", " ") + (", federal pass-through" if r["funding_source"] == "pass_through" else ""),
+                r["source_url"],
+            ]) + " |")
+        return out
+
+    lines = [f"# Funding open to a {who} in {name}", ""]
+    if last is None:
+        lines += [f"The registry reads no {name} state source, so there are no state programs to list.", ""]
+    else:
+        lines += [f"{len(own)} state programs are open or announced with a deadline that has not passed. "
+                  f"{name} sources last read {last[:10]}. Status, dates and amounts are what each source states; "
+                  "\"not stated\" means the source does not say.", ""]
+        if applicant != "municipality":
+            lines += [f"These are the records tagged for a {who}. Unlike the municipal pages, they are not graded for "
+                      "relevance, so a broad program that lists many applicant types is included.", ""]
+        if own:
+            lines += table(own) + [""]
+    if federal:
+        lines += [f"## Federal notices ({len(fed)})", ""] + (table(fed) + [""] if fed else [])
+    else:
+        lines += [f"{len(fed)} federal notices are also open to a {who} (add `--federal` to list them).", ""]
+    lines += [f"Source: Funding Atlas, {SITE_URL}{state.lower()}/ (records under ODbL). Check each agency page before relying on a date."]
+    return "\n".join(lines)
+
+
 def sources_for(codes: list[str], run_info: dict[str, dict[str, str | None]]) -> list[dict[str, Any]]:
     return [
         {"connector": c, "label": CONNECTOR_LABEL.get(c, c), "last_ok": (run_info.get(c) or {}).get("last_ok")}

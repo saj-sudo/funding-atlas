@@ -143,6 +143,23 @@ def export(
 
 
 @app.command()
+def briefing(
+    state: Annotated[str, typer.Option(help="two-letter state code, e.g. MD")],
+    applicant: Annotated[str, typer.Option(help="who is applying: municipality, county, nonprofit, housing_authority ...")] = "municipality",
+    federal: Annotated[bool, typer.Option(help="also list federal notices (many; off by default)")] = False,
+    db_path: DbOpt = db.DEFAULT_DB,
+) -> None:
+    """Print what one kind of applicant in one state can apply for now, as Markdown for a memo (v_briefing)."""
+    from pipeline.models import ALL_APPLICANT_TYPES
+    state = state.upper()
+    if applicant not in ALL_APPLICANT_TYPES:
+        raise typer.BadParameter(f"unknown applicant {applicant!r}; choose from {', '.join(ALL_APPLICANT_TYPES)}")
+    conn = db.connect(db_path)
+    db.apply_schema(conn)
+    typer.echo(build_site.render_briefing(conn, state, applicant, federal=federal))
+
+
+@app.command()
 def edition(
     db_path: DbOpt = db.DEFAULT_DB,
     editions: Annotated[Path, typer.Option(help="where the frozen editions are kept")] = build_site.EDITIONS_DIR,

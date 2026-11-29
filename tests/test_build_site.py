@@ -1000,3 +1000,27 @@ def test_ics_is_written_for_every_state_and_empty_is_valid(conn, tmp_path):
         raw = (out / code.lower() / "deadlines.ics").read_bytes()
         assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n")
     assert b"BEGIN:VEVENT" not in (out / "wy" / "deadlines.ics").read_bytes()   # no state source: a calendar with no events
+
+
+# ---------- briefing (migration 0013, 2026-11-29) ----------
+
+def test_briefing_lists_a_states_open_rows_for_one_applicant(conn):
+    text = build_site.render_briefing(conn, "MD", "municipality")
+    assert text.startswith("# Funding open to a municipality in Maryland")
+    assert "Rolling State Thing" in text and "| rolling |" in text          # a rolling loan, no date invented
+    assert "Spring Round" not in text                                       # closed three months ago
+    assert "Virginia Towns Fund" not in text                                # another state
+    assert "Wildlife Crossings Pilot" not in text                           # federal, listed only on request
+    assert "federal notices are also open" in text
+    fed = build_site.render_briefing(conn, "MD", "municipality", federal=True)
+    assert "## Federal notices" in fed and "Wildlife Crossings Pilot" in fed and "up to $2,000,000" in fed
+    assert "Early-Onset Cancers" not in fed                                 # tier unlikely stays off a municipal briefing
+
+
+def test_briefing_for_another_applicant_says_it_is_ungraded_and_never_invents(conn):
+    text = build_site.render_briefing(conn, "MD", "nonprofit", federal=True)
+    assert "not graded for relevance" in text
+    assert "Early-Onset Cancers" in text                                    # tagged for every applicant, so it is in
+    assert "not stated" in text
+    empty = build_site.render_briefing(conn, "WY", "municipality")
+    assert "reads no Wyoming state source" in empty
