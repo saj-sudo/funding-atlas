@@ -246,6 +246,7 @@ ul, ol { margin: 0; padding: 0; }
 /* long titles (2026-11-28): three lines at most on a card, display only; the button keeps the whole name as its text
    (what a screen reader reads) and a tooltip, and the detail panel and the program page show it in full */
 .card h3 button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+html.spaced .card h3 button { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }   /* a reader's own text spacing: the whole title (1.4.12) */
 .card h3 button:focus-visible { outline: none; }
 .card .meta { color: var(--muted); font-size: var(--t-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
 .card .meta .tier-likely { color: var(--likely); font-weight: 600; }

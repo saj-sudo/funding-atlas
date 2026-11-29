@@ -1650,6 +1650,23 @@
   }
   reachScrollers();
   onWidthChange(reachScrollers);
+
+  // A reader's own text spacing (a user style or bookmarklet, WCAG 1.4.12) would cut more card titles at three lines,
+  // so the clamp lifts for that reader. The probe sets its spacing inline; an !important override from the reader
+  // changes what it computes to, and its size, so a style added after load is caught too.
+  (function () {
+    var pr = document.createElement('span');
+    pr.setAttribute('aria-hidden', 'true');
+    pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:16px;line-height:20px;letter-spacing:0px;word-spacing:0px';
+    pr.textContent = 'Funding Atlas spacing probe';
+    document.body.appendChild(pr);
+    function check() {
+      var cs = getComputedStyle(pr), ls = parseFloat(cs.letterSpacing) || 0, ws = parseFloat(cs.wordSpacing) || 0, lh = parseFloat(cs.lineHeight) || 20;
+      document.documentElement.classList.toggle('spaced', ls > 0.5 || ws > 0.5 || lh > 21);
+    }
+    check();
+    if (window.ResizeObserver) new ResizeObserver(check).observe(pr);
+  })();
   document.addEventListener('toggle', function () { reachScrollers(); }, true);
   var detailBody = el('detail-body');
   if (detailBody && window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(reachScrollers); }).observe(detailBody, { childList: true });
