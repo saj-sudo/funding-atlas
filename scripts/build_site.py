@@ -50,6 +50,7 @@ REPO_URL = "https://github.com/saj-sudo/funding-atlas"
 # Change it only after running the audit again on a build.
 A11Y_TESTED = "2026-11-29"
 SHARE_IMAGE = SITE_URL + "share.png"   # web/share.png, 1200 by 630, from docs/design/share_image.html (13.23)
+SHARE_ALT = "Funding Atlas: open public funding for local governments, by state."
 # The mark (2026-11-28, Saj's pick C1 of mark C): one tile filled from the bottom, solid below and hatched above, the
 # atlas tile itself: solid is what a source states, hatched what it leaves blank. Drawn once here: the top bar of every
 # template gets it through {{MARK}} in currentColor, and the browser-tab icon is the same drawing in ink, light on a dark
@@ -922,6 +923,7 @@ def render_state(data: dict[str, Any], assets: str, template: str) -> str:
         ROOT="../",
         URL=f"{SITE_URL}{data['state']['code'].lower()}/",
         SHARE_IMAGE=SHARE_IMAGE,
+        SHARE_ALT=SHARE_ALT,
         ICON=ICON,
         FEED="feed.xml",
         FEED_TITLE="Funding Atlas: changes",
@@ -939,6 +941,7 @@ def render_index(data: dict[str, Any], assets: str, template: str) -> str:
         ROOT="",
         URL=SITE_URL,
         SHARE_IMAGE=SHARE_IMAGE,
+        SHARE_ALT=SHARE_ALT,
         ICON=ICON,
         FEED="feed.xml",
         FEED_TITLE="Funding Atlas: changes",
@@ -1096,6 +1099,7 @@ def render_about(data: dict[str, Any], assets: str, template: str, *, editions: 
         EDITIONS=listing,
         URL=SITE_URL + (f"about/edition/{day}/" if day else "about/"),
         SHARE_IMAGE=SHARE_IMAGE,
+        SHARE_ALT=SHARE_ALT,
         ICON=ICON,
         FEED=root + "feed.xml",
         FEED_TITLE="Funding Atlas: changes",
@@ -1186,7 +1190,42 @@ def program_payload(p: dict[str, Any], run_info: dict[str, dict[str, str | None]
     }
 
 
-def render_program(data: dict[str, Any], assets: str, template: str) -> str:
+# ---- a link-preview image per program page (2026-11-29, Saj's pick C) ----
+# scripts/og/render.js draws web/og.html for each card in og/manifest.json; the export first writes the site image
+# under every name, so a page always has a picture even when the renderer did not run.
+OG_DIR = "og"
+
+
+def og_card(p: dict[str, Any], state: dict[str, Any] | None, tomb: dict[str, Any] | None) -> dict[str, Any]:
+    """What a program's preview draws, from stored fields only: no status word (a cached preview must not turn
+    false), the stated deadline and the stated maximum, None where the source does not say."""
+    if p["closes_at"] and not p["deadline_placeholder"]:
+        d = date.fromisoformat(p["closes_at"][:10])
+        deadline: str | None = f"{d:%b} {d.day}, {d.year}"
+    elif p["rolling"]:
+        deadline = "Rolling"
+    elif p["closes_text"]:
+        deadline = "In the agency's words"
+    else:
+        deadline = None
+    lo, hi = p.get("amount_min") or None, p.get("amount_max")     # a minimum of 0 is a form default, as on the cards
+    amount = (f"${lo:,.0f} to ${hi:,.0f}" if lo is not None and hi is not None and lo != hi
+              else f"Up to ${hi:,.0f}" if hi is not None else f"From ${lo:,.0f}" if lo is not None else None)
+    return {"name": p["name"], "agency": p["agency"], "where": state["name"] if state else "Federal",
+            "federal": not state, "deadline": deadline, "amount": amount, "gone": bool(tomb)}
+
+
+def og_key(card: dict[str, Any], template_hash: str) -> str:
+    """The image's name: a hash of what it draws and of the template, so an unchanged card keeps its picture."""
+    return hashlib.sha256((template_hash + json.dumps(card, sort_keys=True)).encode()).hexdigest()[:16]
+
+
+def og_alt(card: dict[str, Any]) -> str:
+    return (f"{card['name']}, {card['where']}. Deadline: {card['deadline'] or 'the source does not say'}. "
+            f"Amount: {card['amount'] or 'the source does not say'}." + (" No longer listed." if card["gone"] else ""))
+
+
+def render_program(data: dict[str, Any], assets: str, template: str, *, og: str | None = None, og_alt_text: str | None = None) -> str:
     p, state, tomb = data["program"], data["state"], data.get("tombstone")
     esc = lambda v: html.escape(str(v or ""), quote=True)  # noqa: E731
     where = state["name"] if state else "Federal"
@@ -1203,7 +1242,8 @@ def render_program(data: dict[str, Any], assets: str, template: str) -> str:
         DESCRIPTION=esc(f"{status_sentence(p)} {agency}, {where}. Read daily from the agency's own page; what it does not state is left blank."),
         ROOT="../../",
         URL=program_url(p["slug"]),
-        SHARE_IMAGE=SHARE_IMAGE,
+        SHARE_IMAGE=SITE_URL + og if og else SHARE_IMAGE,
+        SHARE_ALT=esc(og_alt_text) if og_alt_text else SHARE_ALT,
         ICON=ICON,
         FEED="../" + _slug_part(p["slug"]) + ".xml",
         FEED_TITLE=esc(f"{FEED_TITLE}: {p['name']}"),
@@ -1229,6 +1269,7 @@ def render_accessibility(generated_at: str, assets: str, template: str) -> str:
         ROOT="../",
         URL=SITE_URL + "accessibility/",
         SHARE_IMAGE=SHARE_IMAGE,
+        SHARE_ALT=SHARE_ALT,
         ICON=ICON,
         FEED="../feed.xml",
         FEED_TITLE="Funding Atlas: changes",
@@ -1316,12 +1357,21 @@ def write(
     program_tpl = template("program.html")
     urls = [SITE_URL] + [f"{SITE_URL}{code.lower()}/" for code in site["states"]] + [SITE_URL + "about/", SITE_URL + "accessibility/"]
     urls += [f"{SITE_URL}about/edition/{day}/" for day in editions]
+    og_hash = hashlib.sha256((WEB / "og.html").read_bytes()).hexdigest()
+    (out / OG_DIR).mkdir()
+    manifest: dict[str, dict[str, Any]] = {}
     for data in site["program_pages"]:
         path = out / program_page_path(data["program"]["slug"])
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render_program(data, assets, program_tpl), encoding="utf-8")
+        card = og_card(data["program"], data["state"], data.get("tombstone"))
+        key = og_key(card, og_hash)
+        if key not in manifest:
+            manifest[key] = card
+            shutil.copy(WEB / "share.png", out / OG_DIR / f"{key}.png")   # the site image until render.js draws it
+        path.write_text(render_program(data, assets, program_tpl, og=f"{OG_DIR}/{key}.png", og_alt_text=og_alt(card)), encoding="utf-8")
         if not data.get("tombstone"):                  # a tombstone stays for its links, not for search
             urls.append(program_url(data["program"]["slug"]))
+    (out / OG_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "sitemap.xml").write_text(render_sitemap(urls, generated_at[:10]), encoding="utf-8")
     return out, counts
 

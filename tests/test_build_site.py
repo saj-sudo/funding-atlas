@@ -964,3 +964,20 @@ def test_accessibility_statement(conn, tmp_path):
     assert "{{" not in page
     assert build_site.SITE_URL + "accessibility/" in (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "accessibility/\">Accessibility</a>" in (out / "app.js").read_text(encoding="utf-8")
+
+
+def test_program_link_previews(conn, tmp_path):
+    """2026-11-29 (Saj's pick C): each program page names its own preview, og/<hash>.png, described in og/manifest.json
+    from stored fields with no status word; the export puts the site image under every name until render.js draws it;
+    the other pages keep the site image."""
+    site = build_site.build(conn, generated_at=GEN)
+    out = build_site.write(conn, tmp_path / "site", generated_at=GEN)[0]
+    manifest = json.loads((out / "og" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest and all((out / "og" / f"{k}.png").read_bytes() == (build_site.WEB / "share.png").read_bytes() for k in manifest)
+    assert all(set(c) == {"name", "agency", "where", "federal", "deadline", "amount", "gone"} for c in manifest.values())
+    data = site["program_pages"][0]
+    page = (out / build_site.program_page_path(data["program"]["slug"])).read_text(encoding="utf-8")
+    key = re.search(r'<meta property="og:image" content="[^"]+/og/([0-9a-f]{16})\.png">', page).group(1)
+    assert manifest[key]["name"] == data["program"]["name"] and "Deadline:" in page
+    assert build_site.SHARE_IMAGE in (out / "index.html").read_text(encoding="utf-8")
+    assert build_site.SHARE_ALT in (out / "about" / "index.html").read_text(encoding="utf-8")
