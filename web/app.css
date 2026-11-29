@@ -764,6 +764,9 @@ footer.site code { overflow-wrap: anywhere; }   /* file paths wrap on the smalle
   body.tray-open .facets:not([hidden]) { animation: fa-tray-in .2s cubic-bezier(.2, .7, .3, 1); }
   body.tray-open .tray-backdrop:not([hidden]) { animation: fa-fade-in .2s ease-out; }
   @keyframes fa-tray-in { from { transform: translateX(100%); } to { transform: none; } }
+  /* a card that a filter brings into the list settles in; the cards already there stay still */
+  .card.arrive { animation: fa-settle .14s ease-out both; }
+  @keyframes fa-settle { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

@@ -1456,6 +1456,18 @@
     }
 
     // ---- render everything from state ----
+    // Cards that a filter, a search or "show more" brings into the list arrive over 140ms (the CSS is under reduced
+    // motion's no-preference); cards already on screen do not move. The first render sets the baseline.
+    var shownCards = null;
+    function settleArrivals() {
+      var now = {};
+      Array.prototype.forEach.call(resultsEl.querySelectorAll('.card[data-id]'), function (c) {
+        var id = c.getAttribute('data-id');
+        if (shownCards && !shownCards[id]) c.classList.add('arrive');
+        now[id] = true;
+      });
+      shownCards = now;
+    }
     function render() {
       tabs.forEach(function (t, i) {
         var on = TABS[i] === st.tab;
@@ -1473,6 +1485,7 @@
       if (qEl.value.trim() !== st.q) qEl.value = st.q;
       updateFacets();
       renderGroups();
+      settleArrivals();
       renderWatch();
       syncFit();
       if (st.tab === 'changes') loadChanges();
