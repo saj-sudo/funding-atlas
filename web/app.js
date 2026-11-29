@@ -238,6 +238,7 @@
       '<p>Subscribe to this page\'s change log: <a href="feed.xml" type="application/atom+xml">Atom feed</a> · <a href="changes.json" type="application/json">JSON</a>') +
       (PAGE === 'state' ? ' · <a href="' + h(ROOT) + 'feed.xml" type="application/atom+xml">every state (Atom)</a>' : '') +
       (PAGE === 'state' ? '. The feed carries the same rows as the Changes tab; its entry ids never change.</p>' : '. Feed entry ids never change.</p>') +
+      (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Deadlines in your calendar: subscribe to <a href="deadlines.ics" type="text/calendar">deadlines.ics</a> (in Google Calendar, Outlook or Apple Calendar, add a calendar "from URL"). It holds only the dates ' + h(DATA.state.name) + ' agencies state; rolling programs and deadlines given in words are not on it.</p>' : '') +
       (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Every stored ' + h(DATA.state.name) + ' program, any status, as open-standard records: <a href="' + h(ROOT) + 'commongrants/' + h(DATA.state.code.toLowerCase()) + '.json" type="application/json">CommonGrants JSON</a> (<a href="' + h(DATA.repo_url) + '/blob/main/docs/commongrants.md">field mapping</a>).</p>' : '') +
       '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a></p></div>';
   }

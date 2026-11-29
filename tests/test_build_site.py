@@ -951,3 +951,52 @@ def test_summary_json_exists_for_every_state(conn, tmp_path):
     for code, _, _, _ in build_site.STATES:
         summary = json.loads((out / code.lower() / "summary.json").read_text(encoding="utf-8"))
         assert summary["state"]["code"] == code
+
+
+# ---------- deadlines.ics (2026-11-29) ----------
+
+def _ics_row(**over):
+    base = {"state": "MD", "slug": "a-b-md-dhcd-1", "name": "Legacy; Round, One", "agency": "Maryland DHCD",
+            "closes_at": "2027-01-15", "closes_text": "Due January 15, 2027\nat 5 p.m.", "deadline_placeholder": False,
+            "days_to_close": 40, "status": "open", "source_url": "https://dhcd.example/x"}
+    base.update(over)
+    return base
+
+
+def _ics(rows):
+    return build_site.render_ics({"state": {"code": "MD", "name": "Maryland"}, "generated_at": "2026-11-29T06:00:00Z",
+                                  "programs": rows})
+
+
+def test_ics_lists_only_dated_state_deadlines():
+    text = _ics([
+        _ics_row(),
+        _ics_row(slug="federal", state=None),                                   # federal notices stay off
+        _ics_row(slug="rolling", closes_at=None, days_to_close=None),           # no date, no event
+        _ics_row(slug="placeholder", closes_at="2099-01-01", deadline_placeholder=True),
+        _ics_row(slug="past", closes_at="2026-11-01", days_to_close=-28),
+    ])
+    assert text.count("BEGIN:VEVENT") == 1
+    assert "UID:a-b-md-dhcd-1@funding-atlas\r\n" in text
+    assert "DTSTART;VALUE=DATE:20270115\r\n" in text and "DTEND;VALUE=DATE:20270116\r\n" in text
+    assert "DTSTAMP:20261129T060000Z\r\n" in text
+    assert f"URL:{build_site.SITE_URL}p/a-b-md-dhcd-1/\r\n" in text
+
+
+def test_ics_escapes_folds_and_ends_lines_with_crlf():
+    text = _ics([_ics_row(name="Ünïcödé " * 20)])
+    unfolded = text.replace("\r\n ", "")
+    assert r"SUMMARY:Deadline: Legacy\; Round\, One (Maryland DHCD)" in _ics([_ics_row()]).replace("\r\n ", "")
+    assert r"Due January 15\, 2027\nat 5 p.m." in _ics([_ics_row()]).replace("\r\n ", "")
+    assert "Ünïcödé " * 20 in unfolded.replace("\\,", ",")                     # folding never splits a character
+    assert all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n"))
+    assert "\n" not in text.replace("\r\n", "")                                 # no bare newline anywhere
+    assert text.startswith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n") and text.endswith("END:VCALENDAR\r\n")
+
+
+def test_ics_is_written_for_every_state_and_empty_is_valid(conn, tmp_path):
+    out, _ = build_site.write(conn, tmp_path / "site", generated_at=GEN)
+    for code, _, _, _ in build_site.STATES:
+        raw = (out / code.lower() / "deadlines.ics").read_bytes()
+        assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n")
+    assert b"BEGIN:VEVENT" not in (out / "wy" / "deadlines.ics").read_bytes()   # no state source: a calendar with no events

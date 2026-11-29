@@ -667,6 +667,68 @@ def summary_json(data: dict[str, Any]) -> str:
     }, ensure_ascii=False, indent=1)
 
 
+def _ics_text(value: str) -> str:
+    """Escape a TEXT value (RFC 5545 3.3.11): backslash, semicolon, comma, and newlines as a literal \\n."""
+    value = _CONTROL_RE.sub("", value or "")
+    return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n")
+
+
+def _ics_fold(line: str) -> str:
+    """Fold a content line at 75 octets (RFC 5545 3.1): continuation lines start with one space. Splits on
+    characters, never inside a multi-byte one."""
+    out, cur, size = [], "", 0
+    for ch in line:
+        n = len(ch.encode("utf-8"))
+        if size + n > 75:
+            out.append(cur)
+            cur, size = " ", 1
+        cur += ch
+        size += n
+    out.append(cur)
+    return "\r\n".join(out)
+
+
+def render_ics(data: dict[str, Any]) -> str:
+    """A state's stated deadlines as a calendar a clerk can subscribe to (<state>/deadlines.ics, 2026-11-29).
+
+    The same rows and the same rule as summary.json's closing_soon, without the cap of five: the state's own
+    rows on the page whose source states a date that is not past and not a placeholder. A rolling program, a
+    deadline given only in words and a federal notice are never events: nothing is put on a calendar that the
+    source did not date. The UID is the program's slug, so a deadline that moves updates its event in place."""
+    state, generated = data["state"], data["generated_at"]
+    stamp = re.sub(r"[-:]", "", generated)                    # 2026-11-29T06:00:00Z -> 20261129T060000Z
+    rows = [p for p in data["programs"]
+            if p["state"] is not None and p["closes_at"] and not p["deadline_placeholder"]
+            and p["days_to_close"] is not None and p["days_to_close"] >= 0]
+    rows.sort(key=lambda p: (p["closes_at"], p["name"]))
+    lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Funding Atlas//Deadlines//EN", "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{_ics_text('Funding Atlas: ' + state['name'] + ' deadlines')}",
+        f"X-WR-CALDESC:{_ics_text('Application deadlines that ' + state['name'] + ' agencies state for programs a local government can apply to. Read from each source daily; a date can move.')}",
+        "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D",
+    ]
+    for p in rows:
+        day = date.fromisoformat(p["closes_at"][:10])
+        page = program_url(p["slug"])
+        detail = [p["closes_text"] or "", f"Status: {STATUS_WORD.get(p['status'], p['status'])}.",
+                  f"Record and change history: {page}", f"Agency page: {p['source_url']}"]
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{_slug_part(p['slug'])}@funding-atlas",
+            f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{date.fromordinal(day.toordinal() + 1):%Y%m%d}",     # all-day: the end is exclusive
+            f"SUMMARY:{_ics_text('Deadline: ' + p['name'] + (' (' + p['agency'] + ')' if p['agency'] else ''))}",
+            f"DESCRIPTION:{_ics_text(chr(10).join(d for d in detail if d))}",
+            f"URL:{page}",
+            "TRANSP:TRANSPARENT",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
+
+
 def sources_for(codes: list[str], run_info: dict[str, dict[str, str | None]]) -> list[dict[str, Any]]:
     return [
         {"connector": c, "label": CONNECTOR_LABEL.get(c, c), "last_ok": (run_info.get(c) or {}).get("last_ok")}
@@ -1271,6 +1333,7 @@ def write(
                                                 alternate_url=base, updated=generated_at), encoding="utf-8")
         (d / "changes.json").write_text(changes_json(data["changes"], state=code, generated_at=generated_at, base=base), encoding="utf-8")
         (d / "summary.json").write_text(summary_json(data), encoding="utf-8")
+        (d / "deadlines.ics").write_bytes(render_ics(data).encode("utf-8"))   # bytes: the CRLF line ends are the format's
         (d / "changes.js").write_text(render_changes_js(split_changes(split_federal(data)[0])[1]), encoding="utf-8")
         counts[code] = len(data["programs"])
     about_tpl = template("about.html")
