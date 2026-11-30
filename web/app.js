@@ -238,7 +238,7 @@
       '<p>Subscribe to this page\'s change log: <a href="feed.xml" type="application/atom+xml">Atom feed</a> · <a href="changes.json" type="application/json">JSON</a>') +
       (PAGE === 'state' ? ' · <a href="' + h(ROOT) + 'feed.xml" type="application/atom+xml">every state (Atom)</a>' : '') +
       (PAGE === 'state' ? '. The feed carries the same rows as the Changes tab; its entry ids never change.</p>' : '. Feed entry ids never change.</p>') +
-      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a></p></div>';
+      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a> · <a href="' + h(ROOT) + 'accessibility/">Accessibility</a></p></div>';
   }
 
   // =====================================================================================
@@ -276,10 +276,12 @@
       last = window.innerWidth; clearTimeout(timer); timer = setTimeout(fn, 150);
     });
   }
-  function ctable(head, rows) {
-    return '<table class="ctable"><thead><tr>' + head.map(function (x) { return '<th scope="col">' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+  // A chart's table carries the chart's title as its caption (read by screen readers; the figure shows it already).
+  function ctable(head, rows, caption) {
+    return '<table class="ctable">' + (caption ? '<caption class="sr-only">' + h(caption) + '</caption>' : '') + '<thead><tr>' + head.map(function (x) { return '<th scope="col">' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return i ? '<td>' + h(x) + '</td>' : '<th scope="row">' + h(x) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
+  function figTitle(id) { var f = el(id) && el(id).closest('figure'), t = f && f.querySelector('h3'); return t ? t.textContent : ''; }
   function drawSvg(svgEl, w, hh, inner) {
     svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); svgEl.setAttribute('width', w);
     svgEl.innerHTML = inner;
@@ -426,7 +428,7 @@
     if (tableEl) tableEl.innerHTML = ctable(['Source', 'Read from', 'Programs', 'States a status', 'States a deadline', 'States an amount'],
       rows.slice().sort(function (a, b) { return (order[a.kind] - order[b.kind]) || (b.n - a.n); }).map(function (r) {
         return [r.state === 'US' ? 'Federal, open now' : stateName(r.state), KIND_ROW[r.kind] || r.kind, r.n,
-          share(r.status_stated, r.n) + '%', share(r.date_stated, r.n) + '%', share(r.amount_stated, r.n) + '%']; }));
+          share(r.status_stated, r.n) + '%', share(r.date_stated, r.n) + '%', share(r.amount_stated, r.n) + '%']; }), figTitle(tableEl.id));
   }
 
   // flips: [{old_status, new_status, cause, n, first_at, last_at}] -> one bar per change, split by cause
@@ -709,12 +711,12 @@
       el('c5-sub').textContent = 'Only ' + num(med.st.n) + ' of ' + num(A.open.state) + ' open state programs publish a maximum award, against ' + num(med.fed.n) + ' of ' + num(A.open.federal) +
         ' federal notices. Where they do, the state median is ' + shortMoney(med.st.m || 0) + ' and the federal ' + shortMoney(med.fed.m || 0) + '.';
       // every chart has its numbers as a table too: the marks' notes need a pointer, the tables do not
-      el('c1-table').innerHTML = ctable(['Week of', 'Federal', 'State', 'All'], r1.weeks.map(function (x) { return [fmtDate(x.start, true), x.f, x.s, x.f + x.s]; }));
-      el('c2-table').innerHTML = ctable(['State'].concat(MONTHS), rows.concat([['All states', all]]).map(function (r) { return [r[0]].concat(r[1]); }));
+      el('c1-table').innerHTML = ctable(['Week of', 'Federal', 'State', 'All'], r1.weeks.map(function (x) { return [fmtDate(x.start, true), x.f, x.s, x.f + x.s]; }), figTitle('c1-table'));
+      el('c2-table').innerHTML = ctable(['State'].concat(MONTHS), rows.concat([['All states', all]]).map(function (r) { return [r[0]].concat(r[1]); }), figTitle('c2-table'));
       el('c4-table').innerHTML = ctable(['Change', 'From the source', 'After a code change', 'Not labelled', 'All'], fc.rows.map(function (r) {
-        return [statusLabel(r.o) + ' → ' + statusLabel(r.n), r.src, r.code, r.other, r.src + r.code + r.other]; }));
+        return [statusLabel(r.o) + ' → ' + statusLabel(r.n), r.src, r.code, r.other, r.src + r.code + r.other]; }), figTitle('c4-table'));
       el('c5-table').innerHTML = ctable(['', 'Programs with a stated maximum', 'Smallest', 'Median', 'Largest'], [['Federal', med.fed], ['State', med.st]].map(function (x) {
-        return [x[0], x[1].n, x[1].n ? shortMoney(x[1].lo) : '', x[1].n ? shortMoney(x[1].m) : '', x[1].n ? shortMoney(x[1].hi) : '']; }));
+        return [x[0], x[1].n, x[1].n ? shortMoney(x[1].lo) : '', x[1].n ? shortMoney(x[1].m) : '', x[1].n ? shortMoney(x[1].hi) : '']; }), figTitle('c5-table'));
     }
     draw();
     onWidthChange(draw);
@@ -800,7 +802,9 @@
       if (hsh.between === '1') st.between = true;
       if (hsh.unstated === '1') st.unstated = true;
       if (hsh.fed === '1') st.fed = true;
-      if (hsh.view === 'timeline') st.view = 'timeline';
+      // the timeline needs a wide screen (its switch is hidden under 900px): a phone opening a timeline link gets the
+      // list, and a line saying so, rather than a view it cannot leave
+      if (hsh.view === 'timeline') { if (window.matchMedia('(min-width: 900px)').matches) st.view = 'timeline'; else el('tl-phone').hidden = false; }
       var any = false;
       FACETS.forEach(function (f) { if (hsh[f.key] !== undefined) { any = true; st.sel[f.key] = hsh[f.key] ? hsh[f.key].split(',') : []; } });
       if (hsh.all === '1' && !any) st.sel = {};
@@ -1194,16 +1198,18 @@
       }
       g += '<line class="tl-today" x1="' + x(TODAY) + '" x2="' + x(TODAY) + '" y1="' + (T - 10) + '" y2="' + hh + '"/><text class="tl-t tl-today-t" x="' + (x(TODAY) + 4) + '" y="' + (T - 12) + '">today</text>';
       inWin.forEach(function (p, i) {
-        var yy = T + i * rh, c = p.closes_at.slice(0, 10), cls = p.state ? 'st' : 'fed', pn = programName(p), nm = pn.length > 48 ? pn.slice(0, 47) + '…' : pn;
-        var label = pn + ': ' + (p.opens_at ? 'opens ' + fmtDate(p.opens_at, true) + ', ' : 'opening date not stated, ') + 'closes ' + fmtDate(c, true);
-        g += '<g class="tl-row" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + h(label) + '"><rect class="tl-hit" x="0" y="' + yy + '" width="' + w + '" height="' + rh + '"/>' +
-          '<text class="tl-n" x="' + (L - 10) + '" y="' + (yy + 16) + '" text-anchor="end">' + h(nm) + '</text>';
+        var yy = T + i * rh, c = p.closes_at.slice(0, 10), cls = p.state ? 'st' : 'fed', pn = programName(p), cut = p.state ? 48 : 38, nm = pn.length > cut ? pn.slice(0, cut - 1) + '…' : pn;
+        var label = pn + (p.state ? '' : ' (federal)') + ': ' + (p.opens_at ? 'opens ' + fmtDate(p.opens_at, true) + ', ' : 'opening date not stated, ') + 'closes ' + fmtDate(c, true);
+        g += '<g role="listitem"><g class="tl-row" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + h(label) + '"><rect class="tl-hit" x="0" y="' + yy + '" width="' + w + '" height="' + rh + '"/>' +
+          // the level in words as well as in colour (WCAG 1.4.1): a federal row says so after its name
+          '<text class="tl-n" x="' + (L - 10) + '" y="' + (yy + 16) + '" text-anchor="end">' + h(nm) + (p.state ? '' : '<tspan class="tl-lvl"> · Federal</tspan>') + '</text>';
         if (p.opens_at) { var x0 = x(p.opens_at.slice(0, 10)), x1 = x(c); g += '<rect class="tl-bar ' + cls + '" x="' + x0 + '" y="' + (yy + 7) + '" width="' + Math.max(4, x1 - x0) + '" height="10" rx="4"/>'; }
         else g += '<circle class="tl-dot ' + cls + '" cx="' + x(c) + '" cy="' + (yy + 12) + '" r="5.5"/>';
-        g += '<title>' + h(label) + '</title></g>';
+        g += '<title>' + h(label) + '</title></g></g>';
       });
       var svgEl = el('tl-svg');
       svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); svgEl.setAttribute('width', w); svgEl.innerHTML = g;
+      reachScrollers();
     }
     el('tl-svg').addEventListener('click', function (e) { var r = e.target.closest('.tl-row'); if (r) openDetail(byId[r.getAttribute('data-id')], r); });
     el('tl-svg').addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var r = e.target.closest('.tl-row'); if (r) { e.preventDefault(); openDetail(byId[r.getAttribute('data-id')], r); } });
@@ -1250,7 +1256,10 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { st.tab = TABS[i]; render(); });
       t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click(); }
+        // the ARIA tabs pattern: arrows move and wrap, Home and End go to the first and last tab
+        var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length :
+          e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (j >= 0) { e.preventDefault(); tabs[j].focus(); tabs[j].click(); }
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('#panel-changes .chip'), function (c) {
@@ -1328,11 +1337,21 @@
     if (window.matchMedia && matchMedia('(max-width: 480px)').matches) el('q').placeholder = 'Search';
     // On phones the filters are a tray over the results (13.16, NN/g): the result count stays on its button.
     var ft = el('filters-toggle'), backdrop = el('tray-backdrop');
+    // While the tray covers the page, everything behind it is inert: Tab stays in the tray and a screen reader reads
+    // only the tray. Each ancestor's other children are set, so the tray and its backdrop stay live.
+    function trapBehind(on) {
+      document.body.classList.toggle('tray-open', on);
+      for (var node = facetsEl; node && node !== document.body; node = node.parentNode) {
+        Array.prototype.forEach.call(node.parentNode.children, function (sib) {
+          if (sib !== node && sib !== backdrop && sib.tagName !== 'SCRIPT') sib.inert = on;
+        });
+      }
+    }
     function setTray(open) {
       ft.setAttribute('aria-expanded', String(open));
       facetsEl.hidden = !open && !window.matchMedia('(min-width: 900px)').matches;
       backdrop.hidden = !open || window.matchMedia('(min-width: 900px)').matches;
-      document.body.classList.toggle('tray-open', open && !window.matchMedia('(min-width: 900px)').matches);
+      trapBehind(open && !window.matchMedia('(min-width: 900px)').matches);
       if (open) { var first = facetsEl.querySelector('summary, input, select'); if (first) first.focus(); } else ft.focus();
     }
     ft.addEventListener('click', function () { setTray(ft.getAttribute('aria-expanded') !== 'true'); });
@@ -1342,6 +1361,8 @@
     function syncFacetsVisibility() {
       var wide = window.matchMedia('(min-width: 900px)').matches;
       facetsEl.hidden = !wide && ft.getAttribute('aria-expanded') !== 'true';
+      backdrop.hidden = wide || ft.getAttribute('aria-expanded') !== 'true';
+      trapBehind(!wide && ft.getAttribute('aria-expanded') === 'true');   // a phone turned wide lets the page go
     }
     window.addEventListener('resize', syncFacetsVisibility);
 
@@ -1435,6 +1456,18 @@
     }
 
     // ---- render everything from state ----
+    // Cards that a filter, a search or "show more" brings into the list arrive over 140ms (the CSS is under reduced
+    // motion's no-preference); cards already on screen do not move. The first render sets the baseline.
+    var shownCards = null;
+    function settleArrivals() {
+      var now = {};
+      Array.prototype.forEach.call(resultsEl.querySelectorAll('.card[data-id]'), function (c) {
+        var id = c.getAttribute('data-id');
+        if (shownCards && !shownCards[id]) c.classList.add('arrive');
+        now[id] = true;
+      });
+      shownCards = now;
+    }
     function render() {
       tabs.forEach(function (t, i) {
         var on = TABS[i] === st.tab;
@@ -1452,6 +1485,7 @@
       if (qEl.value.trim() !== st.q) qEl.value = st.q;
       updateFacets();
       renderGroups();
+      settleArrivals();
       renderWatch();
       syncFit();
       if (st.tab === 'changes') loadChanges();
@@ -1555,6 +1589,13 @@
         '<span class="c">' + s.code + '</span>' + (s.programs > 0 ? '<span class="o num" aria-hidden="true">' + num + '</span>' : '') +
         '<span class="sr-only">, ' + h(covText(s)) + '</span></a>';
     }).join('');
+    // the tile picked becomes the one end of the page transition into the state page's heading (CSS, motion only)
+    map.addEventListener('click', function (e) {
+      var a = e.target.closest('a.t');
+      if (!a) return;
+      Array.prototype.forEach.call(map.querySelectorAll('a.t'), function (t) { t.style.viewTransitionName = ''; });
+      a.style.viewTransitionName = 'fa-state';
+    });
     var hover = el('hover');
     function show(e) {
       var a = e.target.closest('a.t');
@@ -1610,5 +1651,52 @@
   }
   themeSwitch();
 
-  if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else indexPage();
+  // The one page transition the site keeps (2026-11-29): from a tile on the map into that state's page. Any other
+  // navigation between the site's pages is let go without one.
+  window.addEventListener('pageswap', function (e) {
+    var fromTile = PAGE === 'index' && document.querySelector('.map a.t[style*="view-transition-name: fa-state"]');
+    if (e.viewTransition && !fromTile) e.viewTransition.skipTransition();
+  });
+
+  // the accessibility statement is plain HTML: it needs only the theme switch above and the checks below
+  if (PAGE === 'state') statePage(); else if (PAGE === 'about') aboutPage(); else if (PAGE === 'program') programPage(); else if (PAGE !== 'accessibility') indexPage();
+
+  // A box that scrolls on its own (a wide table, a long passage as the source wrote it, a chart wider than the
+  // screen) takes keyboard focus while it overflows, so it can be scrolled without a pointer (WCAG 2.1.1). It is
+  // named after the thing it holds; a box that fits is left out of the Tab order. Rechecked when the width
+  // changes, a table is opened or the program panel is filled.
+  function reachScrollers() {
+    Array.prototype.forEach.call(document.querySelectorAll('.c-table > div, .verbatim, .chart-scroll, .tl-scroll'), function (b) {
+      var over = b.offsetParent !== null && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1);
+      if (!over) { if (b.getAttribute('data-reach')) { b.removeAttribute('tabindex'); b.removeAttribute('role'); b.removeAttribute('aria-label'); b.removeAttribute('data-reach'); } return; }
+      if (b.getAttribute('data-reach')) return;
+      var named = b.querySelector('caption') || (b.closest('.sect') && b.closest('.sect').querySelector('h3')) ||
+        (b.closest('figure') && b.closest('figure').querySelector('h3, figcaption b'));
+      var svg = b.querySelector('svg[aria-labelledby]'), svgName = svg && el(svg.getAttribute('aria-labelledby'));
+      var name = (named || svgName) ? (named || svgName).textContent.trim().replace(/:$/, '') : 'Scrolling content';
+      b.setAttribute('tabindex', '0'); b.setAttribute('role', 'region'); b.setAttribute('aria-label', name + ' (scrolls)'); b.setAttribute('data-reach', '1');
+    });
+  }
+  reachScrollers();
+  onWidthChange(reachScrollers);
+
+  // A reader's own text spacing (a user style or bookmarklet, WCAG 1.4.12) would cut more card titles at three lines,
+  // so the clamp lifts for that reader. The probe sets its spacing inline; an !important override from the reader
+  // changes what it computes to, and its size, so a style added after load is caught too.
+  (function () {
+    var pr = document.createElement('span');
+    pr.setAttribute('aria-hidden', 'true');
+    pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:16px;line-height:20px;letter-spacing:0px;word-spacing:0px';
+    pr.textContent = 'Funding Atlas spacing probe';
+    document.body.appendChild(pr);
+    function check() {
+      var cs = getComputedStyle(pr), ls = parseFloat(cs.letterSpacing) || 0, ws = parseFloat(cs.wordSpacing) || 0, lh = parseFloat(cs.lineHeight) || 20;
+      document.documentElement.classList.toggle('spaced', ls > 0.5 || ws > 0.5 || lh > 21);
+    }
+    check();
+    if (window.ResizeObserver) new ResizeObserver(check).observe(pr);
+  })();
+  document.addEventListener('toggle', function () { reachScrollers(); }, true);
+  var detailBody = el('detail-body');
+  if (detailBody && window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(reachScrollers); }).observe(detailBody, { childList: true });
 })();

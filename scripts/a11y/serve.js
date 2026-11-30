@@ -1,0 +1,4 @@
+// shared static server for checks: require('./serve.js')(root) -> Promise<port>
+const http=require('http'),fs=require('fs'),path=require('path');
+const types={'.html':'text/html','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.json':'application/json','.xml':'application/xml'};
+module.exports=root=>new Promise(res=>{const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);let f=path.join(root,p);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end('404')}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,()=>res({port:s.address().port,close:()=>s.close()}))});

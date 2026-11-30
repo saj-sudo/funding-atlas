@@ -88,7 +88,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }   /* the sticky top bar (57px) never covers a focused control or an in-page jump (WCAG 2.4.11) */
 body {
   margin: 0;
   background: var(--bg);
@@ -175,7 +175,7 @@ ul, ol { margin: 0; padding: 0; }
 .brief-link[aria-pressed="true"] { text-decoration-color: var(--accent); color: var(--accent); }
 
 /* ---------- tabs ---------- */
-.tabs { display: flex; gap: var(--sp-2); border-bottom: 1px solid var(--line); margin: var(--sp-7) 0 var(--sp-6); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); border-bottom: 1px solid var(--line); margin: var(--sp-7) 0 var(--sp-6); }   /* wraps only when a reader's own text spacing makes the three too wide (1.4.12) */
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--sp-5) var(--sp-6); font-weight: 600; color: var(--muted); margin-bottom: -1px; border-radius: var(--r-sm) var(--r-sm) 0 0; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .tab .n { display: inline-block; min-width: 1.6em; padding: 0 var(--sp-3); margin-left: var(--sp-3); border-radius: 999px; background: var(--soft); font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
@@ -210,7 +210,7 @@ ul, ol { margin: 0; padding: 0; }
 .facet li label:hover { background: var(--soft); }
 .facet .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .facet .cnt { font-size: var(--t-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
-.facet li.zero label { color: var(--muted); opacity: .6; }
+.facet li.zero label { color: var(--muted); }   /* no opacity: the label is still a working control, so it keeps 4.5:1 */
 .facet li.zero label:hover { background: none; cursor: default; }
 .facets .clear { margin-top: var(--sp-5); }
 .filters-toggle { display: none; }
@@ -246,6 +246,7 @@ ul, ol { margin: 0; padding: 0; }
 /* long titles (2026-11-28): three lines at most on a card, display only; the button keeps the whole name as its text
    (what a screen reader reads) and a tooltip, and the detail panel and the program page show it in full */
 .card h3 button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+html.spaced .card h3 button { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }   /* a reader's own text spacing: the whole title (1.4.12) */
 .card h3 button:focus-visible { outline: none; }
 .card .meta { color: var(--muted); font-size: var(--t-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
 .card .meta .tier-likely { color: var(--likely); font-weight: 600; }
@@ -362,7 +363,7 @@ circle.cdot.m-fed, circle.cdot.m-st { fill-opacity: .85; }
 .ahead { margin-top: var(--sp-2); }
 .ahead summary { cursor: pointer; color: var(--accent); font: 600 var(--t-sm)/1.4 var(--f-body); }
 .ahead[open] { display: grid; gap: var(--sp-4); }
-.season { display: grid; gap: var(--sp-2); }
+.season { display: grid; gap: var(--sp-2); margin: 0; }
 .navlink { font-size: var(--t-sm); font-weight: 600; text-decoration: none; }
 .navlink:hover { text-decoration: underline; }
 main.about { padding-bottom: var(--sp-6); }
@@ -377,12 +378,14 @@ main.about { padding-bottom: var(--sp-6); }
 #tl-svg text { font: 12px var(--f-body); }
 .tl-t { fill: var(--muted); }
 .tl-n { fill: var(--ink); }
+.tl-lvl { fill: var(--muted); }
 .tl-grid { stroke: var(--line); }
 .tl-today { stroke: var(--closing); stroke-width: 1.5; }
 .tl-today-t { fill: var(--closing); }
 .tl-hit { fill: transparent; }
 .tl-row { cursor: pointer; outline: none; }
 .tl-row:hover .tl-hit, .tl-row:focus .tl-hit { fill: var(--soft); }
+.tl-row:focus-visible .tl-hit { stroke: var(--accent); stroke-width: 2; }   /* the row's focus ring: the fill alone is about 1.1:1 */
 .tl-bar.st, .tl-dot.st { fill: var(--s-state); }
 .tl-bar.fed, .tl-dot.fed { fill: var(--s-fed); }
 .tl-dot { stroke: var(--surface); stroke-width: 2; }
@@ -530,7 +533,7 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .index-hero h1 { font-size: var(--t-display); max-width: 18ch; }
 .index-hero .lede { font-size: var(--t-lg); max-width: 62ch; margin-top: var(--sp-5); color: var(--ink); }
 .map-wrap { margin: var(--sp-6) 0 var(--sp-4); }
-.map-side { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); align-content: start; }
+.map-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-6); align-content: start; }
 .map-side .hover, .map-side .legend, .map-side .goto { margin-top: 0; }
 @media (min-width: 900px) {
   .index-hero h1 { max-width: none; }
@@ -578,6 +581,10 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .claim > h2 { font: 700 var(--t-3xl)/1.2 var(--f-display); max-width: 32ch; text-wrap: balance; }
 .claim > p { max-width: 66ch; }
 .claim > .chart { margin-top: var(--sp-3); }
+/* the accessibility statement (2026-11-29): About's layout, plainer headings, a readable list */
+.statement .claim { margin-top: var(--sp-10); }
+.statement .claim > h2 { font-size: var(--t-2xl); }
+.statement-list { display: grid; gap: var(--sp-5); max-width: 66ch; padding-left: 1.1em; margin: 0; }
 .chart > h3 { font: 600 var(--t-xl)/1.25 var(--f-display); }
 /* the atlas (2026-11-27): the tile map of what each state's sources state, in the grammar */
 .atlas-fig { margin: var(--sp-9) 0 0; display: grid; gap: var(--sp-5); container-type: inline-size; min-width: 0; }
@@ -669,7 +676,7 @@ svg.hist circle.ev-code { stroke: var(--possible) !important; stroke-dasharray: 
 .hover { margin-top: var(--sp-6); min-height: 2.6em; padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .hover b { font-weight: 700; }
 .goto { display: flex; gap: var(--sp-4); align-items: center; flex-wrap: wrap; margin-top: var(--sp-7); }
-.goto select { border-radius: var(--r-lg); min-width: 220px; }
+.goto select { border-radius: var(--r-lg); min-width: min(220px, 100%); max-width: 100%; }   /* never wider than the column, even with a reader's own letter spacing */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
 
 /* ---------- footer ---------- */
@@ -744,8 +751,34 @@ footer.site code { overflow-wrap: anywhere; }   /* file paths wrap on the smalle
   .tab .n { margin-left: var(--sp-2); padding: 0 var(--sp-2); }
 }
 
+/* ---------- motion (2026-11-29, Saj's picks from the motion mockup) ----------
+   Every move answers something the reader did, lasts under a quarter of a second, and exists only for readers who
+   have not asked for reduced motion; the rule below it is the backstop. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the program panel comes in from the side it is attached to, the page dims with it; closing is immediate */
+  dialog.detail[open] { animation: fa-panel-in .16s cubic-bezier(.2, .7, .3, 1); }
+  dialog.detail[open]::backdrop { animation: fa-fade-in .16s ease-out; }
+  @keyframes fa-panel-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+  @keyframes fa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  /* the phone filter tray slides in from the edge it is fixed to, over 200ms; Show results closes it at once */
+  body.tray-open .facets:not([hidden]) { animation: fa-tray-in .2s cubic-bezier(.2, .7, .3, 1); }
+  body.tray-open .tray-backdrop:not([hidden]) { animation: fa-fade-in .2s ease-out; }
+  @keyframes fa-tray-in { from { transform: translateX(100%); } to { transform: none; } }
+  /* a card that a filter brings into the list settles in; the cards already there stay still */
+  .card.arrive { animation: fa-settle .14s ease-out both; }
+  @keyframes fa-settle { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  /* a state's tile on the map grows into its page's heading: the browser's own page transition, opted into here and
+     let through by app.js only for that one navigation (index tile to state page); others load as before */
+  @view-transition { navigation: auto; }
+  body[data-page="state"] #title { view-transition-name: fa-state; width: fit-content; }
+  /* the tile's own picture would stretch to the heading's shape, so it gives way and the heading grows from where
+     the tile was */
+  ::view-transition-old(fa-state) { display: none; }
+  ::view-transition-new(fa-state) { animation: none; height: 100%; object-fit: contain; object-position: left top; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+}
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 
 /* ---------- print ---------- */

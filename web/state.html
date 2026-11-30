@@ -7,13 +7,13 @@
 <a class="skip" href="#main">Skip to programs</a>
 
 <header class="topbar">
-  <div class="wrap">
+  <nav class="wrap" aria-label="Site">
     <a class="brand" href="{{ROOT}}">{{MARK}}Funding Atlas</a>
     <span class="spacer"></span>
     <a class="navlink" href="{{ROOT}}about/">About the data</a>
     <label class="switch"><span class="lbl">State</span> <select id="state-switch" aria-label="Switch state"></select></label>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Theme: automatic. Switch to dark."></button>
-  </div>
+  </nav>
 </header>
 
 <main id="main" class="wrap">
@@ -84,11 +84,12 @@
       </aside>
       <div class="tray-backdrop" id="tray-backdrop" hidden></div>
       <div class="results" id="results">
+        <p class="muted small" id="tl-phone" hidden>The timeline needs a wider screen, so this is the list.</p>
         <section class="group timeline" id="g-timeline" hidden aria-labelledby="g-timeline-h">
           <h2 id="g-timeline-h">Application windows, next 180 days <span class="n num" id="g-timeline-n">0</span></h2>
           <p class="d" id="g-timeline-d"></p>
           <div class="tl-legend"><span><i class="sw st"></i><span id="tl-state-l">State</span></span><span><i class="sw fed"></i>Federal</span><span><i class="sw dot"></i>Dot only: opening date not stated</span></div>
-          <div class="tl-scroll"><svg id="tl-svg" role="img" aria-labelledby="g-timeline-h"></svg></div>
+          <div class="tl-scroll"><svg id="tl-svg" role="list" aria-labelledby="g-timeline-h"></svg></div>
         </section>
         <section class="group" id="g-state" aria-labelledby="g-state-h">
           <h2 id="g-state-h"><span id="g-state-t"></span> <span class="n num" id="g-state-n">0</span></h2>
@@ -104,10 +105,10 @@
         <section class="group fold" id="g-between" aria-labelledby="g-between-h">
           <h2 id="g-between-h">Closed recently <span class="n num" id="g-between-n">0</span></h2>
           <p class="d" id="g-between-d"></p>
-          <div class="season" id="season" hidden>
-            <p class="small"><b id="season-h"></b> <span class="muted" id="season-d"></span></p>
+          <figure class="season" id="season" hidden>
+            <figcaption class="small"><b id="season-h"></b> <span class="muted" id="season-d"></span></figcaption>
             <div class="chart-scroll"><svg id="season-svg" role="img" aria-labelledby="season-h"></svg></div>
-          </div>
+          </figure>
           <button class="btn" id="between-toggle" aria-expanded="false" aria-controls="list-between">Show</button>
           <div class="list" id="list-between" hidden></div>
         </section>

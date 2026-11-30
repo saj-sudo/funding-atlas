@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- A program's link-preview image (2026-11-29, Saj's pick C): the name, agency and state, the stated deadline and
+     the stated maximum, each hatched when the source does not say, and no status word, so a preview a chat app keeps
+     for days never turns false. scripts/og/render.js opens this file once and calls draw() with each program's card
+     (scripts/build_site.py `og_card`), then screenshots 1200 by 630. Fixed light palette: a preview is a picture. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funding Atlas link preview</title>
+<style>
+@font-face { font-family: "Public Sans"; font-weight: 400 700; src: url("fonts/public-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600 700; src: url("fonts/source-serif-4-latin.woff2") format("woff2"); }
+:root { --bg: #f7f8fa; --ink: #14213d; --muted: #56607a; --edge: #818aa0; --hatch: rgba(154, 163, 184, .5); --accent: #1f3f8f; --state: #eb6834; --fed: #2a78d6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: "Public Sans", sans-serif; border-top: 14px solid var(--accent);
+  padding: 54px 64px 48px 72px; display: grid; grid-template-rows: auto 1fr auto; gap: 26px; }
+.brand { display: flex; align-items: center; gap: 16px; font: 600 32px/1 "Source Serif 4", serif; }
+.brand svg { width: 44px; height: 44px; color: var(--ink); }
+.where { margin-left: auto; font: 600 26px "Public Sans", sans-serif; color: var(--muted); }
+.mid { display: grid; gap: 26px; align-content: center; }
+.gone { justify-self: start; font: 700 22px "Public Sans", sans-serif; color: var(--muted); border: 2px dashed var(--edge); border-radius: 8px; padding: 4px 14px; }
+h1 { font: 700 56px/1.08 "Source Serif 4", serif; letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+h1.long { font-size: 48px; }
+.agency { font-size: 26px; color: var(--muted); margin-top: -12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 780px; }
+.slot { border: 2px solid var(--state); border-radius: 12px; padding: 14px 18px; min-height: 104px; display: grid; align-content: start; gap: 6px; }
+body.federal .slot { border-color: var(--fed); }
+.slot b { font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.slot span { font: 600 30px/1.2 "Public Sans", sans-serif; }
+.slot.no { border-color: var(--edge); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--hatch) 9px 11px); }
+.slot.no span { color: var(--muted); font-weight: 400; font-size: 24px; }
+.foot { font: 600 22px "Public Sans", sans-serif; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><clipPath id="mk"><rect x="2" y="2" width="28" height="12"/></clipPath><g clip-path="url(#mk)" stroke="currentColor" stroke-width="2.6"><line x1="-10" y1="14" x2="2" y2="2"/><line x1="-1" y1="14" x2="11" y2="2"/><line x1="8" y1="14" x2="20" y2="2"/><line x1="17" y1="14" x2="29" y2="2"/><line x1="26" y1="14" x2="38" y2="2"/></g><rect x="2" y="14" width="28" height="16" fill="currentColor"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/></svg>Funding Atlas<span class="where" id="where"></span></div>
+<div class="mid">
+  <p class="gone" id="gone" hidden>No longer listed</p>
+  <h1 id="name"></h1>
+  <p class="agency" id="agency"></p>
+  <div class="slots">
+    <div class="slot" id="s-deadline"><b>Deadline</b><span></span></div>
+    <div class="slot" id="s-amount"><b>Amount</b><span></span></div>
+  </div>
+</div>
+<div class="foot">saj-sudo.github.io/funding-atlas</div>
+<script>
+// card: {name, agency, where, federal, deadline, amount, gone}; a null value is drawn hatched, "Source does not say"
+window.draw = function (c) {
+  document.body.classList.toggle('federal', !!c.federal);
+  document.getElementById('where').textContent = c.where;
+  document.getElementById('gone').hidden = !c.gone;
+  var n = document.getElementById('name');
+  n.textContent = c.name; n.classList.toggle('long', c.name.length > 70);
+  document.getElementById('agency').textContent = c.agency || 'Agency not stated';
+  [['s-deadline', c.deadline], ['s-amount', c.amount]].forEach(function (s) {
+    var el = document.getElementById(s[0]);
+    el.classList.toggle('no', !s[1]);
+    el.querySelector('span').textContent = s[1] || 'Source does not say';
+  });
+  return document.fonts.ready.then(function () { return true; });
+};
+</script>
+</body>
+</html>

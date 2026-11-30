@@ -398,7 +398,7 @@ def test_program_pages(conn, tmp_path):
     feed = (out / build_site.program_feed_path(p["slug"])).read_text(encoding="utf-8")
     assert f'rel="alternate" href="{url}"' in feed or f'href="{url}" rel="alternate"' in feed or url in feed
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 1 + 51 + 1 + len(listed) and f"<loc>{url}</loc>" in sitemap
+    assert sitemap.count("<url>") == 1 + 51 + 1 + 1 + len(listed) and f"<loc>{url}</loc>" in sitemap   # index, states, About, accessibility, programs
     # the status words are the page script's
     js = (out / "app.js").read_text(encoding="utf-8")
     for k, v in build_site.STATUS_LABEL.items():
@@ -951,3 +951,33 @@ def test_summary_json_exists_for_every_state(conn, tmp_path):
     for code, _, _, _ in build_site.STATES:
         summary = json.loads((out / code.lower() / "summary.json").read_text(encoding="utf-8"))
         assert summary["state"]["code"] == code
+
+
+def test_accessibility_statement(conn, tmp_path):
+    """2026-11-29: the WCAG 2.2 AA statement has its own page, in the sitemap, linked from every page's footer
+    script, dated by A11Y_TESTED, and names its exception and what was not checked."""
+    out = build_site.write(conn, tmp_path / "site", generated_at=GEN)[0]
+    page = (out / "accessibility" / "index.html").read_text(encoding="utf-8")
+    assert "WCAG 2.2" in page and "level AA" in page
+    assert build_site.edition_label(build_site.A11Y_TESTED) in page
+    assert "The exception" in page and "What has not been checked yet" in page
+    assert "{{" not in page
+    assert build_site.SITE_URL + "accessibility/" in (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "accessibility/\">Accessibility</a>" in (out / "app.js").read_text(encoding="utf-8")
+
+
+def test_program_link_previews(conn, tmp_path):
+    """2026-11-29 (Saj's pick C): each program page names its own preview, og/<hash>.png, described in og/manifest.json
+    from stored fields with no status word; the export puts the site image under every name until render.js draws it;
+    the other pages keep the site image."""
+    site = build_site.build(conn, generated_at=GEN)
+    out = build_site.write(conn, tmp_path / "site", generated_at=GEN)[0]
+    manifest = json.loads((out / "og" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest and all((out / "og" / f"{k}.png").read_bytes() == (build_site.WEB / "share.png").read_bytes() for k in manifest)
+    assert all(set(c) == {"name", "agency", "where", "federal", "deadline", "amount", "gone"} for c in manifest.values())
+    data = site["program_pages"][0]
+    page = (out / build_site.program_page_path(data["program"]["slug"])).read_text(encoding="utf-8")
+    key = re.search(r'<meta property="og:image" content="[^"]+/og/([0-9a-f]{16})\.png">', page).group(1)
+    assert manifest[key]["name"] == data["program"]["name"] and "Deadline:" in page
+    assert build_site.SHARE_IMAGE in (out / "index.html").read_text(encoding="utf-8")
+    assert build_site.SHARE_ALT in (out / "about" / "index.html").read_text(encoding="utf-8")

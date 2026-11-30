@@ -7,3 +7,5 @@ __pycache__/
 export/
 site/
 editions/
+scripts/a11y/node_modules/
+scripts/og/node_modules/

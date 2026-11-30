@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Draws each program's link-preview image (scripts/og/render.js). Run by the daily site workflow; not a dependency of the site.",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

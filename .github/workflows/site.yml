@@ -96,6 +96,21 @@ jobs:
           touch site/.nojekyll
           du -sh site site/atlas.db.gz
 
+      # Link previews (2026-11-29): one image per program page, named by a hash of what it draws. Carried forward from
+      # the last build like the editions, so a normal day draws only the cards that changed. If this step fails, the
+      # export has already put the site image under every name, and the site still publishes.
+      - name: Draw the link previews
+        continue-on-error: true
+        run: |
+          mkdir -p og-cache
+          if git rev-parse -q --verify origin/gh-pages >/dev/null; then
+            git archive origin/gh-pages og 2>/dev/null | tar -x -C og-cache 2>/dev/null || echo "no previews on gh-pages yet"
+          fi
+          cd scripts/og
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node render.js ../../site ../../og-cache/og
+
       - name: Publish to gh-pages
         run: |
           cd site
