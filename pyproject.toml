@@ -13,6 +13,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "common-grants-sdk>=0.9",
     "pytest>=8.2",
     "ruff>=0.6",
 ]

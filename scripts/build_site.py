@@ -41,6 +41,7 @@ import typer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import db  # noqa: E402
+from pipeline import commongrants  # noqa: E402
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 DEFAULT_OUT = Path("site")
@@ -668,6 +669,141 @@ def summary_json(data: dict[str, Any]) -> str:
             for p in dated[:SUMMARY_SOON_N]
         ],
     }, ensure_ascii=False, indent=1)
+
+
+def _ics_text(value: str) -> str:
+    """Escape a TEXT value (RFC 5545 3.3.11): backslash, semicolon, comma, and newlines as a literal \\n."""
+    value = _CONTROL_RE.sub("", value or "")
+    return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n")
+
+
+def _ics_fold(line: str) -> str:
+    """Fold a content line at 75 octets (RFC 5545 3.1): continuation lines start with one space. Splits on
+    characters, never inside a multi-byte one."""
+    out, cur, size = [], "", 0
+    for ch in line:
+        n = len(ch.encode("utf-8"))
+        if size + n > 75:
+            out.append(cur)
+            cur, size = " ", 1
+        cur += ch
+        size += n
+    out.append(cur)
+    return "\r\n".join(out)
+
+
+def render_ics(data: dict[str, Any]) -> str:
+    """A state's stated deadlines as a calendar a clerk can subscribe to (<state>/deadlines.ics, 2026-11-29).
+
+    The same rows and the same rule as summary.json's closing_soon, without the cap of five: the state's own
+    rows on the page whose source states a date that is not past and not a placeholder. A rolling program, a
+    deadline given only in words and a federal notice are never events: nothing is put on a calendar that the
+    source did not date. The UID is the program's slug, so a deadline that moves updates its event in place."""
+    state, generated = data["state"], data["generated_at"]
+    stamp = re.sub(r"[-:]", "", generated)                    # 2026-11-29T06:00:00Z -> 20261129T060000Z
+    rows = [p for p in data["programs"]
+            if p["state"] is not None and p["closes_at"] and not p["deadline_placeholder"]
+            and p["days_to_close"] is not None and p["days_to_close"] >= 0]
+    rows.sort(key=lambda p: (p["closes_at"], p["name"]))
+    lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Funding Atlas//Deadlines//EN", "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{_ics_text('Funding Atlas: ' + state['name'] + ' deadlines')}",
+        f"X-WR-CALDESC:{_ics_text('Application deadlines that ' + state['name'] + ' agencies state for programs a local government can apply to. Read from each source daily; a date can move.')}",
+        "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D",
+    ]
+    for p in rows:
+        day = date.fromisoformat(p["closes_at"][:10])
+        page = program_url(p["slug"])
+        detail = [p["closes_text"] or "", f"Status: {STATUS_WORD.get(p['status'], p['status'])}.",
+                  f"Record and change history: {page}", f"Agency page: {p['source_url']}"]
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{_slug_part(p['slug'])}@funding-atlas",
+            f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{date.fromordinal(day.toordinal() + 1):%Y%m%d}",     # all-day: the end is exclusive
+            f"SUMMARY:{_ics_text('Deadline: ' + p['name'] + (' (' + p['agency'] + ')' if p['agency'] else ''))}",
+            f"DESCRIPTION:{_ics_text(chr(10).join(d for d in detail if d))}",
+            f"URL:{page}",
+            "TRANSP:TRANSPARENT",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
+
+
+def _briefing_deadline(r: dict[str, Any]) -> str:
+    if r["closes_at"]:
+        return f"{r['closes_at'][:10]} ({r['days_to_close']} days)"
+    if r["rolling"]:
+        return "rolling"
+    return (r["closes_at_text"] or "not stated").replace("|", "/").replace("\n", " ")
+
+
+def _briefing_award(r: dict[str, Any]) -> str:
+    lo, hi = r["amount_min"], r["amount_max"]
+    if lo is not None and hi is not None:
+        return f"${lo:,} to ${hi:,}"
+    if hi is not None:
+        return f"up to ${hi:,}"
+    return f"from ${lo:,}" if lo is not None else "not stated"
+
+
+def _briefing_match(r: dict[str, Any]) -> str:
+    if r["match_required"] is None:
+        return "not stated"
+    if not r["match_required"]:
+        return "none"
+    return f"{r['match_pct']:g}%" if r["match_pct"] is not None else "required"
+
+
+def render_briefing(conn: sqlite3.Connection, state: str, applicant: str, *, federal: bool = False) -> str:
+    """The table of a funding memo for one kind of applicant in one state (cli.py briefing, migration 0013).
+
+    Every cell is a stored value or the words "not stated": the memo's judgement (which of these fit this town's
+    plans) is the writer's to add. A municipality gets the page's rule (tier likely or possible); any other
+    applicant gets every record tagged for it, because no relevance tier exists for it yet."""
+    rows = [dict(r) for r in conn.execute("SELECT * FROM v_briefing WHERE applicant_type = ?", (applicant,))]
+    if applicant == "municipality":
+        rows = [r for r in rows if r["municipal_tier"] in ("likely", "possible")]
+    own = [r for r in rows if r["state"] == state]
+    fed = [r for r in rows if r["state"] is None]
+    last = conn.execute(
+        "SELECT MAX(last_seen) FROM program WHERE substr(jurisdiction, 1, 2) = ? AND jurisdiction != 'US'", (state,)
+    ).fetchone()[0]
+    who = applicant.replace("_", " ")
+    name = STATE_NAME.get(state, state)
+
+    def table(items: list[dict[str, Any]]) -> list[str]:
+        out = ["| Program | Agency | Status | Deadline | Award | Match | Type | Source |", "|---|---|---|---|---|---|---|---|"]
+        for r in items:
+            out.append("| " + " | ".join([
+                r["name"].replace("|", "/"), (r["administering_agency"] or "not stated").replace("|", "/"),
+                STATUS_WORD.get(r["status"], r["status"]), _briefing_deadline(r), _briefing_award(r), _briefing_match(r),
+                (r["funding_type"] or "not stated").replace("_", " ") + (", federal pass-through" if r["funding_source"] == "pass_through" else ""),
+                r["source_url"],
+            ]) + " |")
+        return out
+
+    lines = [f"# Funding open to a {who} in {name}", ""]
+    if last is None:
+        lines += [f"The registry reads no {name} state source, so there are no state programs to list.", ""]
+    else:
+        lines += [f"{len(own)} state programs are open or announced with a deadline that has not passed. "
+                  f"{name} sources last read {last[:10]}. Status, dates and amounts are what each source states; "
+                  "\"not stated\" means the source does not say.", ""]
+        if applicant != "municipality":
+            lines += [f"These are the records tagged for a {who}. Unlike the municipal pages, they are not graded for "
+                      "relevance, so a broad program that lists many applicant types is included.", ""]
+        if own:
+            lines += table(own) + [""]
+    if federal:
+        lines += [f"## Federal notices ({len(fed)})", ""] + (table(fed) + [""] if fed else [])
+    else:
+        lines += [f"{len(fed)} federal notices are also open to a {who} (add `--federal` to list them).", ""]
+    lines += [f"Source: Funding Atlas, {SITE_URL}{state.lower()}/ (records under ODbL). Check each agency page before relying on a date."]
+    return "\n".join(lines)
 
 
 def sources_for(codes: list[str], run_info: dict[str, dict[str, str | None]]) -> list[dict[str, Any]]:
@@ -1333,6 +1469,7 @@ def write(
                                                 alternate_url=base, updated=generated_at), encoding="utf-8")
         (d / "changes.json").write_text(changes_json(data["changes"], state=code, generated_at=generated_at, base=base), encoding="utf-8")
         (d / "summary.json").write_text(summary_json(data), encoding="utf-8")
+        (d / "deadlines.ics").write_bytes(render_ics(data).encode("utf-8"))   # bytes: the CRLF line ends are the format's
         (d / "changes.js").write_text(render_changes_js(split_changes(split_federal(data)[0])[1]), encoding="utf-8")
         counts[code] = len(data["programs"])
     about_tpl = template("about.html")
@@ -1373,6 +1510,13 @@ def write(
             urls.append(program_url(data["program"]["slug"]))
     (out / OG_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "sitemap.xml").write_text(render_sitemap(urls, generated_at[:10]), encoding="utf-8")
+    # Every stored state program, any status, as CommonGrants Opportunity records (docs/commongrants.md): one file
+    # per state at commongrants/<state>.json. A record with a page here links to it.
+    page_urls = {d["program"]["slug"]: program_url(d["program"]["slug"]) for d in site["program_pages"]}
+    (out / "commongrants").mkdir()
+    for code, payload in commongrants.state_files(conn, generated_at=generated_at, repo_url=REPO_URL, page_urls=page_urls).items():
+        (out / "commongrants" / f"{code.lower()}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return out, counts
 
 

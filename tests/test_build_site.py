@@ -953,6 +953,77 @@ def test_summary_json_exists_for_every_state(conn, tmp_path):
         assert summary["state"]["code"] == code
 
 
+# ---------- deadlines.ics (2026-11-29) ----------
+
+def _ics_row(**over):
+    base = {"state": "MD", "slug": "a-b-md-dhcd-1", "name": "Legacy; Round, One", "agency": "Maryland DHCD",
+            "closes_at": "2027-01-15", "closes_text": "Due January 15, 2027\nat 5 p.m.", "deadline_placeholder": False,
+            "days_to_close": 40, "status": "open", "source_url": "https://dhcd.example/x"}
+    base.update(over)
+    return base
+
+
+def _ics(rows):
+    return build_site.render_ics({"state": {"code": "MD", "name": "Maryland"}, "generated_at": "2026-11-29T06:00:00Z",
+                                  "programs": rows})
+
+
+def test_ics_lists_only_dated_state_deadlines():
+    text = _ics([
+        _ics_row(),
+        _ics_row(slug="federal", state=None),                                   # federal notices stay off
+        _ics_row(slug="rolling", closes_at=None, days_to_close=None),           # no date, no event
+        _ics_row(slug="placeholder", closes_at="2099-01-01", deadline_placeholder=True),
+        _ics_row(slug="past", closes_at="2026-11-01", days_to_close=-28),
+    ])
+    assert text.count("BEGIN:VEVENT") == 1
+    assert "UID:a-b-md-dhcd-1@funding-atlas\r\n" in text
+    assert "DTSTART;VALUE=DATE:20270115\r\n" in text and "DTEND;VALUE=DATE:20270116\r\n" in text
+    assert "DTSTAMP:20261129T060000Z\r\n" in text
+    assert f"URL:{build_site.SITE_URL}p/a-b-md-dhcd-1/\r\n" in text
+
+
+def test_ics_escapes_folds_and_ends_lines_with_crlf():
+    text = _ics([_ics_row(name="Ünïcödé " * 20)])
+    unfolded = text.replace("\r\n ", "")
+    assert r"SUMMARY:Deadline: Legacy\; Round\, One (Maryland DHCD)" in _ics([_ics_row()]).replace("\r\n ", "")
+    assert r"Due January 15\, 2027\nat 5 p.m." in _ics([_ics_row()]).replace("\r\n ", "")
+    assert "Ünïcödé " * 20 in unfolded.replace("\\,", ",")                     # folding never splits a character
+    assert all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n"))
+    assert "\n" not in text.replace("\r\n", "")                                 # no bare newline anywhere
+    assert text.startswith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n") and text.endswith("END:VCALENDAR\r\n")
+
+
+def test_ics_is_written_for_every_state_and_empty_is_valid(conn, tmp_path):
+    out, _ = build_site.write(conn, tmp_path / "site", generated_at=GEN)
+    for code, _, _, _ in build_site.STATES:
+        raw = (out / code.lower() / "deadlines.ics").read_bytes()
+        assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n")
+    assert b"BEGIN:VEVENT" not in (out / "wy" / "deadlines.ics").read_bytes()   # no state source: a calendar with no events
+
+
+# ---------- briefing (migration 0013, 2026-11-29) ----------
+
+def test_briefing_lists_a_states_open_rows_for_one_applicant(conn):
+    text = build_site.render_briefing(conn, "MD", "municipality")
+    assert text.startswith("# Funding open to a municipality in Maryland")
+    assert "Rolling State Thing" in text and "| rolling |" in text          # a rolling loan, no date invented
+    assert "Spring Round" not in text                                       # closed three months ago
+    assert "Virginia Towns Fund" not in text                                # another state
+    assert "Wildlife Crossings Pilot" not in text                           # federal, listed only on request
+    assert "federal notices are also open" in text
+    fed = build_site.render_briefing(conn, "MD", "municipality", federal=True)
+    assert "## Federal notices" in fed and "Wildlife Crossings Pilot" in fed and "up to $2,000,000" in fed
+    assert "Early-Onset Cancers" not in fed                                 # tier unlikely stays off a municipal briefing
+
+
+def test_briefing_for_another_applicant_says_it_is_ungraded_and_never_invents(conn):
+    text = build_site.render_briefing(conn, "MD", "nonprofit", federal=True)
+    assert "not graded for relevance" in text
+    assert "Early-Onset Cancers" in text                                    # tagged for every applicant, so it is in
+    assert "not stated" in text
+    empty = build_site.render_briefing(conn, "WY", "municipality")
+    assert "reads no Wyoming state source" in empty
 def test_accessibility_statement(conn, tmp_path):
     """2026-11-29: the WCAG 2.2 AA statement has its own page, in the sitemap, linked from every page's footer
     script, dated by A11Y_TESTED, and names its exception and what was not checked."""

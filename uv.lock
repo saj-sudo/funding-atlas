@@ -65,6 +65,21 @@ wheels = [
 ]
 
 [[package]]
+name = "common-grants-sdk"
+version = "0.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "marshmallow" },
+    { name = "pydantic" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1f/76/3344db7b58c33df685f7d85e70fe4e2db2a575d54d8dc1c92f9b67866ff0/common_grants_sdk-0.9.0.tar.gz", hash = "sha256:9aa43e80f5eb3c57a24af6890ecbbd230cb70d9f63fd80b53a09fcdb0f401d54", size = 87321, upload-time = "2026-10-23T17:37:18.888Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/f4/f350e9d27711d0e7ecec0b9a2ae1fc5ce1348a5dadfb549ec44440543447/common_grants_sdk-0.9.0-py3-none-any.whl", hash = "sha256:0e8270d52a6476989680c1791c6834fc13d7111752d53751d8c20af0aed49366", size = 119461, upload-time = "2026-10-23T17:37:19.918Z" },
+]
+
+[[package]]
 name = "funding-atlas"
 version = "0.1.0"
 source = { virtual = "." }
@@ -78,6 +93,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "common-grants-sdk" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -93,6 +109,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "common-grants-sdk", specifier = ">=0.9" },
     { name = "pytest", specifier = ">=8.2" },
     { name = "ruff", specifier = ">=0.6" },
 ]
@@ -162,6 +179,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz", hash = "sha256:04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49", size = 82454, upload-time = "2026-05-07T12:08:28.36Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl", hash = "sha256:9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a", size = 91687, upload-time = "2026-05-07T12:08:27.182Z" },
+]
+
+[[package]]
+name = "marshmallow"
+version = "3.26.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/79/de6c16cc902f4fc372236926b0ce2ab7845268dcc30fb2fbb7f71b418631/marshmallow-3.26.2.tar.gz", hash = "sha256:bbe2adb5a03e6e3571b573f42527c6fe926e17467833660bebd11593ab8dfd57", size = 222095, upload-time = "2025-12-22T06:53:53.309Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/2f/5108cb3ee4ba6501748c4908b908e55f42a5b66245b4cfe0c99326e1ef6e/marshmallow-3.26.2-py3-none-any.whl", hash = "sha256:013fa8a3c4c276c24d26d84ce934dc964e2aa794345a0f8c7e5a7191482c8a73", size = 50964, upload-time = "2025-12-22T06:53:51.801Z" },
 ]
 
 [[package]]

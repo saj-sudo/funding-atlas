@@ -238,7 +238,9 @@
       '<p>Subscribe to this page\'s change log: <a href="feed.xml" type="application/atom+xml">Atom feed</a> · <a href="changes.json" type="application/json">JSON</a>') +
       (PAGE === 'state' ? ' · <a href="' + h(ROOT) + 'feed.xml" type="application/atom+xml">every state (Atom)</a>' : '') +
       (PAGE === 'state' ? '. The feed carries the same rows as the Changes tab; its entry ids never change.</p>' : '. Feed entry ids never change.</p>') +
-      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a> · <a href="' + h(ROOT) + 'accessibility/">Accessibility</a></p></div>';
+      (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Deadlines in your calendar: subscribe to <a href="deadlines.ics" type="text/calendar">deadlines.ics</a> (in Google Calendar, Outlook or Apple Calendar, add a calendar "from URL"). It holds only the dates ' + h(DATA.state.name) + ' agencies state; rolling programs and deadlines given in words are not on it.</p>' : '') +
+      (PAGE === 'state' && DATA.coverage && DATA.coverage.state ? '<p>Every stored ' + h(DATA.state.name) + ' program, any status, as open-standard records: <a href="' + h(ROOT) + 'commongrants/' + h(DATA.state.code.toLowerCase()) + '.json" type="application/json">CommonGrants JSON</a> (<a href="' + h(DATA.repo_url) + '/blob/main/docs/commongrants.md">field mapping</a>).</p>' : '') +
+      '<p><a href="' + h(DATA.repo_url) + '">Source code and connector docs</a> · <a href="' + h(DATA.repo_url) + '/blob/main/docs/methodology_card.md">How the data is made and where it is weak</a> · <a href="' + h(DATA.repo_url) + '/blob/main/docs/data_dictionary.md">Data dictionary</a> · <a href="' + h(ROOT) + '">All states</a> · <a href="' + h(ROOT) + 'about/">About the data</a> · <a href="' + h(ROOT) + 'accessibility/">Accessibility</a></p></div>';
   }
 
   // =====================================================================================
@@ -392,10 +394,12 @@
     return s.name + ': ' + (s.note || 'no state source read.');
   }
   function drawAtlas(el, noteEl, atlas, fed, kinds) {
+    // Each tile's accessible name starts with the text it shows (WCAG 2.5.3, label in name), so a person using voice
+    // control can say what they see; the sentence about the state follows.
     var hh = '<div class="atlas">' + atlas.map(function (s, i) {
       var cls = atlasClass(s, kinds), p = share(s.date, s.n), fill = !kinds && cls === 't-read';
-      return '<button type="button" class="tile ' + cls + '" style="grid-row:' + (s.row + 1) + ';grid-column:' + (s.col + 1) + '" data-i="' + i + '" aria-label="' + h(atlasNote(s)) + '">' +
-        (fill ? '<span class="lv" style="height:' + p + '%"></span>' : '') + '<span class="cd">' + s.code + '</span>' + (fill ? '<span class="pc">' + p + '</span>' : '') + '</button>';
+      return '<button type="button" class="tile ' + cls + '" style="grid-row:' + (s.row + 1) + ';grid-column:' + (s.col + 1) + '" data-i="' + i + '" aria-label="' + h(s.code + (fill ? ' ' + p : '') + ', ' + atlasNote(s)) + '">' +
+        (fill ? '<span class="lv" style="height:' + p + '%"></span>' : '') + '<span class="cd">' + s.code + '</span>' + (fill ? ' <span class="pc">' + p + '</span>' : '') + '</button>';
     }).join('') + '</div>';
     if (!kinds && fed) {
       var fp = share(fed.date_stated, fed.n);

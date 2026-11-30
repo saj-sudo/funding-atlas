@@ -41,3 +41,8 @@ list of what is open. First reader: CivicRadar's state pages (decision 2026-11-1
 - **Nothing is invented.** Every value is a count or a field of a stored record.
 - **Additive only.** A reader may rely on the keys above; new keys can appear, these do not change meaning.
 - **Licence.** The records are ODbL 1.0: a reader that shows them credits Funding Atlas and links back.
+
+## See also
+
+`commongrants/<state>.json` (`docs/commongrants.md`): every stored program of the state as CommonGrants Opportunity
+records. `summary.json` is the page in numbers; that file is the records.
