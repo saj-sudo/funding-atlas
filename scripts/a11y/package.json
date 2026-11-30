@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "The accessibility audit behind site/accessibility/ (docs: scripts/a11y/README.md). Not a dependency of the site.",
+  "devDependencies": {
+    "axe-core": "4.10.2"
+  }
+}
