@@ -395,7 +395,7 @@
   }
   function drawAtlas(el, noteEl, atlas, fed, kinds) {
     // Each tile's accessible name starts with the text it shows (WCAG 2.5.3, label in name), so a person using voice
-    // control can say what they see; the sentence about the state follows. Found by scripts/a11y_scan.mjs.
+    // control can say what they see; the sentence about the state follows.
     var hh = '<div class="atlas">' + atlas.map(function (s, i) {
       var cls = atlasClass(s, kinds), p = share(s.date, s.n), fill = !kinds && cls === 't-read';
       return '<button type="button" class="tile ' + cls + '" style="grid-row:' + (s.row + 1) + ';grid-column:' + (s.col + 1) + '" data-i="' + i + '" aria-label="' + h(s.code + (fill ? ' ' + p : '') + ', ' + atlasNote(s)) + '">' +
