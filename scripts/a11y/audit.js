@@ -14,6 +14,9 @@ const isTomb = (d) => fs.readFileSync(path.join(root, 'p', d, 'index.html'), 'ut
 const prog = firstDir((d) => !isTomb(d)), tomb = firstDir(isTomb);
 const PAGES = [['index', ''], ['CA', 'ca/'], ['MD', 'md/'], ['DE', 'de/'], ['About', 'about/'], ['program', `p/${prog}/`]];
 if (tomb) PAGES.push(['tombstone', `p/${tomb}/`]);
+// a program the burden index coded (2026-12-01): its "What applying takes" section, every quote opened below
+const coded = firstDir((d) => !isTomb(d) && fs.readFileSync(path.join(root, 'p', d, 'index.html'), 'utf8').includes('"burden":'));
+if (coded && coded !== prog) PAGES.push(['coded program', `p/${coded}/`]);
 if (fs.existsSync(path.join(root, 'accessibility'))) PAGES.push(['statement', 'accessibility/']);
 const SPACING = '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
 

@@ -489,6 +489,14 @@ dialog.detail .body { overflow: auto; padding: var(--sp-7) var(--sp-8) var(--sp-
 .detail .facts .v.soon { color: var(--closing); }
 .detail .verbatim { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: var(--sp-6) var(--sp-6); border-radius: var(--r-md); font-size: var(--t-md); line-height: 1.55; max-height: 40vh; overflow: auto; }
 .detail .prose { line-height: 1.6; max-width: 65ch; overflow-wrap: anywhere; }
+/* what applying takes (2026-12-01): three groups, each item opening to the source's own words */
+.detail .burden { display: grid; gap: var(--sp-4); }
+.detail .b-k { font-weight: 600; }
+.detail .b-list { list-style: none; display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-3); padding: 0; }
+.detail .bq summary { cursor: pointer; padding: var(--sp-2) 0; line-height: 1.45; overflow-wrap: anywhere; }
+.detail .bq summary:hover { color: var(--accent); }
+.detail .bq blockquote { margin: var(--sp-2) 0 var(--sp-2); padding: var(--sp-4) var(--sp-6); background: var(--soft); border-left: 3px solid var(--edge); border-radius: var(--r-md); line-height: 1.55; overflow-wrap: anywhere; max-width: 65ch; }
+.detail .b-silent { line-height: 1.55; max-width: 65ch; }
 .detail .list { list-style: none; display: grid; gap: var(--sp-2); }
 .detail .list li { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
 .detail .list .aln { font-variant-numeric: tabular-nums; font-weight: 600; }

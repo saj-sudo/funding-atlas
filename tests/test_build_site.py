@@ -1052,3 +1052,50 @@ def test_program_link_previews(conn, tmp_path):
     assert manifest[key]["name"] == data["program"]["name"] and "Deadline:" in page
     assert build_site.SHARE_IMAGE in (out / "index.html").read_text(encoding="utf-8")
     assert build_site.SHARE_ALT in (out / "about" / "index.html").read_text(encoding="utf-8")
+
+
+def test_what_applying_takes(conn):
+    """2026-12-01: a program the burden index coded carries its codes in the payload (state page and its own page);
+    an uncoded one carries none; every scored item but ta_offered, in the shown order; a database without the burden
+    tables builds as before."""
+    site = build_site.build(conn, generated_at=GEN)
+    md = site["states"]["MD"]["programs"]
+    assert md and all("burden" not in p for p in md)
+    coded = md[0]
+    row = conn.execute("SELECT source_connector, source_id FROM program WHERE id = ?", (coded["id"],)).fetchone()
+    conn.execute("INSERT INTO burden_program (source_connector, source_id, state, name, read_as, source_url, guide_url, read_on) "
+                 "VALUES (?, ?, 'MD', 'x', 'agencies', 'https://x/p', 'https://x/g.pdf', '2026-12-01')", tuple(row))
+    codes = {"resolution": ("yes", "A resolution must accompany the application.", None),
+             "match": ("yes", "A 25% match is required.", 25), "audit": ("no", "No audit is required.", None),
+             "ta_offered": ("yes", "Call us.", None), "required_attachments": ("yes", "Checklist", 7)}
+    for item in ("sam_uei", "state_vendor", "portal_account", "audit", "match", "resolution", "letters",
+                 "pre_application", "plans_reports", "reimbursement", "required_attachments", "ta_offered"):
+        code, quote, value = codes.get(item, ("not_stated", None, None))
+        conn.execute("INSERT INTO program_burden (source_connector, source_id, item, code, value, quote, quote_url) "
+                     "VALUES (?, ?, ?, ?, ?, ?, ?)", (*row, item, code, value, quote, "https://x/g.pdf" if quote else None))
+    try:
+        site = build_site.build(conn, generated_at=GEN)
+        got = next(p for p in site["states"]["MD"]["programs"] if p["id"] == coded["id"])
+        b = got["burden"]
+        assert b["read_on"] == "2026-12-01" and b["guide"] is True and b["checked"] == build_site.BURDEN_CHECKED
+        assert [it[0] for it in b["items"]] == list(build_site.BURDEN_SHOWN)          # ta_offered left out, fixed order
+        assert b["items"][0] == ["resolution", "yes", "A resolution must accompany the application.", "https://x/g.pdf", None]
+        assert ["match", "yes", "A 25% match is required.", "https://x/g.pdf", 25] in b["items"]
+        assert all("burden" not in p for p in site["states"]["MD"]["programs"] if p["id"] != coded["id"])
+        page = next(d for d in site["program_pages"] if d["program"]["id"] == coded["id"])
+        assert page["program"]["burden"] == b
+    finally:
+        conn.execute("DELETE FROM program_burden")
+        conn.execute("DELETE FROM burden_program")
+    app_js = (build_site.WEB / "app.js").read_text(encoding="utf-8")
+    assert "sect('What applying takes', burdenHtml(p))" in app_js and "Not yet checked by a person." in app_js
+
+
+def test_burden_absent_tables_build():
+    c = db.connect(":memory:")
+    db.apply_schema(c)
+    c.execute("DROP VIEW v_burden_item")
+    c.execute("DROP VIEW v_burden_summary")
+    c.execute("DROP VIEW v_burden")
+    c.execute("DROP TABLE program_burden")
+    assert build_site.load_burden(c, {1, 2}) == {}

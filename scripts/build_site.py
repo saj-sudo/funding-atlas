@@ -47,9 +47,14 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 DEFAULT_OUT = Path("site")
 SITE_URL = "https://saj-sudo.github.io/funding-atlas/"
 REPO_URL = "https://github.com/saj-sudo/funding-atlas"
-# The day scripts/a11y/audit.js last ran clean bar the stated exception (2026-11-29); the accessibility page prints it.
-# Change it only after running the audit again on a build.
-A11Y_TESTED = "2026-11-29"
+# The day scripts/a11y/audit.js last ran clean bar the stated exception (2026-11-29; rerun 2026-12-01 with a coded
+# program page added, 218 checks); the accessibility page prints it. Change it only after running the audit again on a build.
+A11Y_TESTED = "2026-12-01"
+# What applying takes (2026-12-01): the burden index's codes are shown on the 44 coded programs with a label saying no
+# person has checked them. Set this to the date Saj's spot-check is recorded (docs/burden/spotcheck_2026-12.md) and
+# the label says so instead.
+BURDEN_CHECKED: str | None = None
+BURDEN_METHOD_URL = REPO_URL + "/blob/main/docs/burden/method.md"
 SHARE_IMAGE = SITE_URL + "share.png"   # web/share.png, 1200 by 630, from docs/design/share_image.html (13.23)
 SHARE_ALT = "Funding Atlas: open public funding for local governments, by state."
 # The mark (2026-11-28, Saj's pick C1 of mark C): one tile filled from the bottom, solid below and hatched above, the
@@ -326,6 +331,39 @@ def tombstone_for(row: dict[str, Any], today: date) -> dict[str, Any]:
 
 
 HISTORY_FIELDS = ("status", "closes_at", "opens_at")
+
+
+# The burden items shown, in the order a clerk meets them; ta_offered is left out (help is not a requirement).
+BURDEN_SHOWN = ("resolution", "plans_reports", "match", "pre_application", "portal_account", "sam_uei",
+                "state_vendor", "audit", "letters", "reimbursement", "required_attachments")
+
+
+def load_burden(conn: sqlite3.Connection, ids: set[int]) -> dict[int, dict[str, Any]]:
+    """What applying takes, for the programs the burden index coded (migration 0014, docs/burden/method.md).
+
+    {program_id: {"read_on", "checked", "guide": bool, "items": [[item, code, quote, quote_url, value], ...]}} in
+    BURDEN_SHOWN order. Empty when the database has no burden tables (a database older than 0014)."""
+    if not ids or not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'program_burden'").fetchone():
+        return {}
+    marks = ",".join("?" * len(ids))
+    rows = conn.execute(
+        f"SELECT p.id, b.read_on, b.guide_url, pb.item, pb.code, pb.quote, pb.quote_url, pb.value "
+        f"FROM program_burden pb "
+        f"JOIN burden_program b ON b.source_connector = pb.source_connector AND b.source_id = pb.source_id "
+        f"JOIN program p ON p.source_connector = pb.source_connector AND p.source_id = pb.source_id "
+        f"WHERE p.id IN ({marks})",
+        sorted(ids),
+    )
+    order = {k: i for i, k in enumerate(BURDEN_SHOWN)}
+    out: dict[int, dict[str, Any]] = {}
+    for pid, read_on, guide_url, item, code, words, quote_url, value in rows:
+        if item not in order:
+            continue
+        entry = out.setdefault(pid, {"read_on": read_on, "checked": BURDEN_CHECKED, "guide": bool(guide_url), "items": []})
+        entry["items"].append([item, code, words, quote_url, value])
+    for entry in out.values():
+        entry["items"].sort(key=lambda it: order[it[0]])
+    return out
 
 
 def load_history(conn: sqlite3.Connection, ids: set[int]) -> dict[int, list[list[Any]]]:
@@ -1102,8 +1140,11 @@ def build(conn: sqlite3.Connection, *, generated_at: str | None = None) -> dict[
     connectors = state_connectors(conn)
     history = load_history(conn, {p["id"] for p in programs + between + unstated + gone})
     stats = load_stats(conn)
+    burden = load_burden(conn, {p["id"] for p in programs + between + unstated + gone})
     for p in programs + between + unstated + gone:
         p["history"] = history.get(p["id"], [])
+        if p["id"] in burden:
+            p["burden"] = burden[p["id"]]
     unknown = sorted({p["state"] for p in programs if p["state"] and p["state"] not in STATE_NAME})
     if unknown:
         typer.echo(f"warning: records with a jurisdiction that is not a state page: {', '.join(unknown)}", err=True)
