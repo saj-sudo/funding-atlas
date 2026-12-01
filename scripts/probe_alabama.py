@@ -1,7 +1,8 @@
-"""One-off probe for Alabama's ADEM and ALDOT: read every page in each module's `PAGES` once, save them as fixtures, and
-print what the connectors see (one line per record, a page that holds several programs prints each).
-  uv run python scripts/probe_alabama.py [al_adem al_dot]
-Writes tests/fixtures/<connector>/<slug>.html with scripts, styles, menus and the page chrome removed."""
+"""One-off probe for Alabama's ADEM, ALDOT and ADECA: read every page in each module's `PAGES` once, save them as fixtures,
+and print what the connectors see (one line per record, a page that holds several programs prints each).
+  uv run python scripts/probe_alabama.py [al_adem al_dot al_adeca]
+Writes tests/fixtures/<connector>/<slug>.html with scripts, styles, menus and the page chrome removed. ADECA's title is in
+`header.entry-header` (WordPress), so that one header is kept."""
 
 from __future__ import annotations
 
@@ -19,8 +20,8 @@ from connectors import hand_list as hl  # noqa: E402
 from pipeline.models import RawRecord  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
-GONE = "script, style, svg, noscript, iframe, link, meta, header, footer, nav"
-ALL = ["al_adem", "al_dot"]
+GONE = "script, style, svg, noscript, iframe, link, meta, header:not(.entry-header), footer, nav"
+ALL = ["al_adem", "al_dot", "al_adeca"]
 
 
 def scrub(page_html: str) -> str:

@@ -148,6 +148,7 @@ CONNECTOR_LABEL = {
     "az_parks": "Arizona State Parks and Trails",
     "tn_ecd": "Tennessee Department of Economic and Community Development",
     "tn_tdot": "Tennessee Department of Transportation",
+    "al_adeca": "Alabama Department of Economic and Community Affairs",
     "al_adem": "Alabama Department of Environmental Management",
     "al_dot": "Alabama Department of Transportation",
     "ms_mda": "Mississippi Development Authority",

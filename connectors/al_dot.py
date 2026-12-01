@@ -7,8 +7,8 @@ kept as lines because they are all some pages say. The read stops at "SELECTED P
 project lists are dropped. No page dates a round except Industrial Access, whose table of board meetings and application
 deadlines is read into two lines (`deadline_lines`), so that the shared cycle rule finds the deadline still ahead. Status
 table and field mapping are the agency-page table in `connectors/hand_list.py`; the two sentences that name an applicant in
-ALDOT's own words are added here (`OWN_APPLICANT_RE`). ADECA (CDBG, LWCF, RTP) is not read: its robots.txt disallows
-`ClaudeBot`. See docs/connectors/alabama.md.
+ALDOT's own words are added here (`OWN_APPLICANT_RE`). ADECA (CDBG, LWCF, RTP) is read by `al_adeca` since 2026-12-01
+(the robots rule). See docs/connectors/alabama.md.
 """
 
 from __future__ import annotations

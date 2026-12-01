@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from types import ModuleType
 
 from connectors import (
+    al_adeca,
     al_adem,
     al_dot,
     ar_adem,
@@ -158,6 +159,7 @@ CONNECTORS: dict[str, ModuleType] = {
     "az_parks": az_parks,
     "tn_ecd": tn_ecd,
     "tn_tdot": tn_tdot,
+    "al_adeca": al_adeca,
     "al_adem": al_adem,
     "al_dot": al_dot,
     "ms_mda": ms_mda,

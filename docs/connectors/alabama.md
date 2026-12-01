@@ -339,6 +339,34 @@ p   Eligible Applicants:     li Wastewater Treatment Facilities in Alabama
 h3  Documents Required Along with Application/Actions to Take Before Application Submitted:   (the read stops)
 ```
 
+## Implemented (2026-12-01)
+
+`connectors/al_adeca.py` on `AgencyPageConnector`, a reader of its own (`div.entry-content`); `scripts/probe_alabama.py` saved
+the fixtures (`tests/fixtures/al_adeca/`, six pages; the scrub now keeps `header.entry-header`, where WordPress puts the
+`h1`). `tests/test_alabama.py`: 14 tests (five new for ADECA, and the fetch-and-fallback test, now counted per page so that a
+split page passes, runs for all three agencies). Wired into `pipeline/run.py`, the daily loop in `site.yml` and
+`CONNECTOR_LABEL`. `scripts/measure_fixtures.py`: 306 fixture records of the other agency-page connectors unchanged, 10 new;
+no shared rule was touched (`connectors/text.py` and `hand_list.py` are as they were).
+
+Two live reads through `cli.py run al_adeca` into a fresh database, 2026-12-01 at 18:15Z: run 1 fetched 10, added 10; run 2
+fetched 10, added 0, changed 0, missing 0. Six GETs a run, 3 s apart.
+
+| Record | Status on 2026-12-01 | Applicants tagged | Type, source, match |
+|---|---|---|---|
+| CDBG Competitive Fund | unknown: "Applications deadlines are announced during the annual workshop in the first quarter of the year." (kept) | municipality, county | grant, pass_through (HUD), null |
+| CDBG Community Enhancement Fund | unknown: the same sentence for its deadline (kept) | municipality | grant, pass_through, null |
+| CDBG Planning Fund | unknown | none (see the applicant mapping) | grant, pass_through, null |
+| CDBG Economic Development Fund | **open**, rolling: "The program is available on a continuous funding cycle." | municipality | grant, pass_through, **true** (20 percent local match) |
+| Land and Water Conservation Fund | unknown | municipality, county, state | grant, pass_through (NPS), null |
+| Recreational Trails Program | unknown | municipality, county | grant, pass_through (FHWA), null |
+| SEP Energy-Efficient Retrofits | **open**, closes 2026-12-18 ("deadline: 11:59 p.m. CST on Dec. 18, 2026") | municipality, county, school, nonprofit | grant, pass_through (DOE), null |
+| SEP Energy-Efficient Retrofits of Wastewater Treatment Facilities | **open**, closes 2026-12-18 | none ("Wastewater Treatment Facilities in Alabama") | grant, pass_through (DOE), null |
+| Emergency Solutions Grant | unknown | municipality, county, nonprofit | grant, pass_through (HUD), null |
+| STOP Violence Against Women Act Grant Program | unknown: "A Request for Applications will usually be issued mid-summer ..." (kept) | municipality, county, nonprofit, tribe, state | grant, pass_through, **true** (25 percent) |
+
+Requests to `adeca.alabama.gov` this session: 27 for the survey (robots included), 6 for the fixtures, 12 for the two live
+reads.
+
 ## Gaps (ADECA)
 
 - **Round dates in documents**: LWCF's and RTP's 2026 application packets, ESG's PY2026 deadline memo, VAWA's Request for
