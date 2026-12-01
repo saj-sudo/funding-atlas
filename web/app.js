@@ -547,6 +547,7 @@
       ' · read from ' + (SOURCES.filter(function (s) { return s.connector === p.connector; })[0] || { label: p.connector }).label;
     return '<div class="when">' + statusTag(p.status) + '<span class="muted">' + h(levelLabel(p)) + '</span>' + badges(p) + '</div>' +
       answers +
+      sect('What applying takes', burdenHtml(p)) +
       sect('Deadline, as written by the source', p.closes_text && p.closes_text.length > 120 ? '<div class="verbatim">' + h(p.closes_text) + '</div>' : '') +
       sect('Eligibility, as written by the source', p.eligibility ? '<div class="verbatim">' + h(p.eligibility) + '</div>' : '') +
       sect('Summary', p.summary ? '<p class="prose">' + h(p.summary) + '</p>' : '') +
@@ -574,6 +575,56 @@
     if (e[1] === 'closes_at' || e[1] === 'opens_at') return 'date';
     return e[1];
   }
+  // ---- what applying takes (2026-12-01): the burden index's codes, for the programs it read (docs/burden/method.md).
+  // Three groups: what the source says an applicant needs, what it says is not needed, and what it does not say.
+  // Each yes and no opens to the source's own words and where it says so. Nothing here is inferred.
+  var BURDEN_NEED = {
+    resolution: 'A resolution or vote from your governing body', plans_reports: 'A plan, engineering report, study or cost estimate already in hand',
+    match: 'A local match', pre_application: 'A pre-application, letter of intent or other required first step',
+    portal_account: 'An account on the agency’s online grants system', sam_uei: 'SAM.gov registration (a Unique Entity ID)',
+    state_vendor: 'Registration as a state vendor or payee', audit: 'An audit', letters: 'Letters of support or commitment',
+    reimbursement: 'Cash to front the costs: grant money is paid as reimbursement'
+  };
+  var BURDEN_NOT = {
+    resolution: 'A governing-body resolution', plans_reports: 'A plan or report in hand', match: 'A local match',
+    pre_application: 'A pre-application or required first step', portal_account: 'An online grants-system account',
+    sam_uei: 'SAM.gov registration', state_vendor: 'State vendor registration', audit: 'An audit', letters: 'Letters of support',
+    reimbursement: 'Paying first (grant money is not paid as reimbursement)'
+  };
+  var BURDEN_SILENT = {
+    resolution: 'a resolution', plans_reports: 'plans or reports', match: 'a match', pre_application: 'a pre-application',
+    portal_account: 'an online account', sam_uei: 'SAM.gov', state_vendor: 'vendor registration', audit: 'an audit',
+    letters: 'letters of support', reimbursement: 'reimbursement'
+  };
+  function burdenQuote(label, it) {
+    return '<li><details class="bq"><summary>' + h(label) + '</summary><blockquote>“' + h(it[2]) + '”</blockquote>' +
+      '<p class="small"><a href="' + h(it[3]) + '" target="_blank" rel="noopener">Where it says so: ' + h(host(it[3])) + '</a></p></details></li>';
+  }
+  function burdenHtml(p) {
+    var b = p.burden;
+    if (!b || !b.items || !b.items.length) return '';
+    var need = [], not = [], silent = [], attach = null;
+    b.items.forEach(function (it) {
+      if (it[0] === 'required_attachments') { if (it[1] === 'yes' && it[4]) attach = it; return; }
+      // the match's size stays in the source's own words (the quote): a stored percent may be a conversion
+      if (it[1] === 'yes') need.push(burdenQuote(BURDEN_NEED[it[0]], it));
+      else if (it[1] === 'no') not.push(burdenQuote(BURDEN_NOT[it[0]], it));
+      else silent.push(BURDEN_SILENT[it[0]]);
+    });
+    if (attach) need.push(burdenQuote('A list of ' + (+attach[4]) + ' required attachments', attach));
+    // the date and how it was read; who coded it and how it was checked is in the method (Saj, 2026-12-01)
+    var said = 'Read from the source’s page' + (b.guide ? ' and its guide' : '') + ' on ' + fmtDate(b.read_on, true) + '.';
+    var method = DATA.repo_url ? ' <a href="' + h(DATA.repo_url) + '/blob/main/docs/burden/method.md">How this was read</a>' : '';
+    return '<div class="burden">' +
+      '<p class="muted small">' + h(said) + method + '</p>' +
+      // no 'needs nothing' line: a source that names no requirement has said little, not that applying is easy
+      (need.length ? '<p class="b-k">The source says you need</p><ul class="b-list">' + need.join('') + '</ul>' : '') +
+      (not.length ? '<p class="b-k">The source says these are optional or not required</p><ul class="b-list">' + not.join('') + '</ul>' : '') +
+      (silent.length ? '<p class="b-silent"><span class="b-k">The source does not say</span> whether you need ' + h(listWords(silent)) + '.</p>' : '') +
+      '</div>';
+  }
+  function listWords(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' or ' + xs[xs.length - 1]; }
+
   function historyHtml(p) {
     var ev = p.history || [];
     if (!ev.length) return '';
@@ -1670,7 +1721,7 @@
   // named after the thing it holds; a box that fits is left out of the Tab order. Rechecked when the width
   // changes, a table is opened or the program panel is filled.
   function reachScrollers() {
-    Array.prototype.forEach.call(document.querySelectorAll('.c-table > div, .verbatim, .chart-scroll, .tl-scroll'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.c-table > div, .verbatim, .chart-scroll, .tl-scroll, .hist-list'), function (b) {
       var over = b.offsetParent !== null && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1);
       if (!over) { if (b.getAttribute('data-reach')) { b.removeAttribute('tabindex'); b.removeAttribute('role'); b.removeAttribute('aria-label'); b.removeAttribute('data-reach'); } return; }
       if (b.getAttribute('data-reach')) return;
@@ -1678,7 +1729,8 @@
         (b.closest('figure') && b.closest('figure').querySelector('h3, figcaption b'));
       var svg = b.querySelector('svg[aria-labelledby]'), svgName = svg && el(svg.getAttribute('aria-labelledby'));
       var name = (named || svgName) ? (named || svgName).textContent.trim().replace(/:$/, '') : 'Scrolling content';
-      b.setAttribute('tabindex', '0'); b.setAttribute('role', 'region'); b.setAttribute('aria-label', name + ' (scrolls)'); b.setAttribute('data-reach', '1');
+      b.setAttribute('tabindex', '0'); if (!/^(UL|OL)$/.test(b.tagName)) b.setAttribute('role', 'region');   // a list keeps its own role
+      b.setAttribute('aria-label', name + ' (scrolls)'); b.setAttribute('data-reach', '1');
     });
   }
   reachScrollers();

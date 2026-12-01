@@ -75,8 +75,64 @@ one reply, so the reply shapes them.
   feed), Main Street Improvement Grant (tagged nothing because the page never says "municipality"), MDOT's SHA
   programs on roads.maryland.gov (not read), MDEM's HMGP/BRIC/EMPG (not on its roster yet).
 
+## Permission asks: robots.txt (drafted 2026-12-01, not sent)
+
+Two agencies' `robots.txt` files refuse every general reader, ours included (decision 2026-12-01: ask first, keep
+reading while asking, drop on a refusal or no answer by **2026-12-15**). Saj picks the recipient from each agency's
+contact page and sends. No individual staff address is kept here.
+
+### VDOT, Local Assistance Division
+
+To: [VDOT Local Assistance Division, from its contact page]
+Subject: Permission to read the Local Assistance program pages once a day
+
+> Hello,
+>
+> I run Funding Atlas (https://saj-sudo.github.io/funding-atlas/), a free, open registry that lists the state and
+> federal funding programs a town or county can apply for, state by state, with deadlines and a log of what changed.
+> For Virginia it lists the Local Assistance programs, among them the Access Roads programs, each linking back to your
+> pages.
+>
+> To keep those entries current, a small script reads the Local Assistance page and the six program pages it links,
+> once a day, a few seconds apart. It identifies itself as `funding-atlas/0.1 (+https://github.com/saj-sudo/funding-atlas)`. I
+> found that www.vdot.virginia.gov/robots.txt asks general crawlers not to read the site, so I am writing to ask
+> whether that reading is acceptable to VDOT, or whether you would prefer another source (a feed, a list, or a person
+> to check with).
+>
+> If you would rather it stop, it will stop and the entries will point readers to your pages instead. I'll take no
+> answer by December 15 as a no.
+>
+> Thank you,
+> Saj Chandoo
+> Funding Atlas
+
+### Business Oregon
+
+To: [Business Oregon, from its contact page]
+Subject: Permission to read the Programs index once a day
+
+> Hello,
+>
+> I run Funding Atlas (https://saj-sudo.github.io/funding-atlas/), a free, open registry that lists the state and
+> federal funding programs a town or county can apply for, state by state, with deadlines and a log of what changed.
+> For Oregon it lists the programs on Business Oregon's Programs index, each linking back to your pages.
+>
+> To keep those entries current, a small script reads the Programs index and the program pages it links once a day,
+> a few seconds apart. It identifies itself as `funding-atlas/0.1 (+https://github.com/saj-sudo/funding-atlas)`. I
+> found that www.oregon.gov/robots.txt asks general crawlers not to read pages under /biz, so I am writing to ask
+> whether that reading is acceptable to Business Oregon, or whether you would prefer another source (a feed, a list,
+> or a person to check with).
+>
+> If you would rather it stop, it will stop and the entries will point readers to your pages instead. I'll take no
+> answer by December 15 as a no.
+>
+> Thank you,
+> Saj Chandoo
+> Funding Atlas
+
 ## Log
 
 | Date | Route | Who | Sent | Reply | What it changes |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-01 | Permission ask (robots.txt) | VDOT Local Assistance Division | drafted, not sent | | keep or drop `va_vdot` on 2026-12-15 |
+| 2026-12-01 | Permission ask (robots.txt) | Business Oregon | drafted, not sent | | keep or drop `or_biz` on 2026-12-15 |

@@ -63,3 +63,22 @@ Three consequences:
 - Whether the four state implementations publish complete catalogues or pilots.
 - OpenGrants' coverage outside Maryland, and the terms of its general API.
 - Any vendor's actual coverage of state programs. Their own counts disagree between pages.
+
+## Re-check for 14.1, the application burden index (2026-12-01)
+
+Three web searches before building, snippets only (no page opened): program-level application burden scoring;
+GAO on grant application burden for small and rural communities; Headwaters Economics' Rural Capacity Index.
+
+- **Headwaters Economics, Rural Capacity Index**: scores *communities* 0 to 100 on staffing, resources and expertise to
+  apply for and manage funding (12 indicators); used to steer funders toward low-capacity places, and in an analysis
+  of FEMA's BRIC awards. A community score, not a program score.
+- **GAO**: several 2025 products describe application and reporting requirements as a barrier (GAO-25-107674 on
+  Tribes, GAO-25-107455 on rural and tribal transit, a rural water report); they describe burden and recommend
+  technical assistance. None scores programs.
+- **Academic**: one study measures the burden of local match requirements on federal grants over time (one item, federal
+  awards); "Reducing Local Capacity Bias in Government Grantsmanship" argues access depends on state choices and local
+  capacity. Neither codes state programs item by item.
+- States publish their own scoring rubrics (how they rank applications), which is the reverse question.
+
+**Verdict, as before: none found** scoring individual state programs on what an applicant must have before applying.
+Built as `docs/burden/` (2026-12-01).

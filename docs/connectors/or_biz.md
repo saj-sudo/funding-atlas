@@ -27,7 +27,10 @@ an address or a phone number marks a contact line.
 ## The source
 
 `https://www.oregon.gov/biz/programs/` (SharePoint; `robots.txt` disallows `_layouts`, `_vti_bin`, the search pages
-and the style library, nothing under `/biz/programs/`). The page holds two views of one list inside its rich-text
+and the style library). **Correction, 2026-12-01:** the same `User-agent: *` group also has `Disallow: /biz`, which
+covers every page this reader fetches; the file is dated 2022-12-16, so it said so when the reader was built. Decision
+2026-12-01 (Saj): ask Business Oregon, keep reading while asking, drop the reader on a refusal or no answer by
+2026-12-15 (`docs/outreach.md`). The page holds two views of one list inside its rich-text
 field: `#programAlpha` (alphabetical, 95 links on 2026-11-04) and `#programTopic` (eight topic `h2`s: Arts and
 Culture, Business Finance, Business Incentives, COVID-19 Response Programs, Global Trade, Infrastructure and Land
 Programs, Innovation & Entrepreneurship, Other Business Services; 80 links, 78 unique). The union, on the agency's

@@ -59,6 +59,7 @@ jobs:
           fi
           uv run python cli.py init-db
           uv run python cli.py code-releases      # refilled from git each run (migration 0010)
+          uv run python cli.py burden-load        # the hand-coded burden index, from data/burden (migration 0014)
 
       # Dated editions of About (2026-11-27): frozen JSON that has to outlive the force-pushed gh-pages, so, like the
       # database, it is carried forward from the last build. Nothing generated is committed to main.
@@ -83,6 +84,13 @@ jobs:
             echo "::endgroup::"
           done
           echo "failed connectors:${failed:- none}"
+
+      # The robots rule (2026-12-01): our reader is bound by `*` and by a group naming it. A report, never a block: a
+      # host that starts refusing shows up as a warning in the run summary.
+      - name: Check robots.txt for every page host
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_connectors)
+        continue-on-error: true
+        run: uv run python scripts/robots_audit.py atlas.db
 
       - name: Freeze a dated edition
         if: github.event_name == 'workflow_dispatch' && inputs.make_edition

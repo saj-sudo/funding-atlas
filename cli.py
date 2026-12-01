@@ -170,5 +170,15 @@ def edition(
     typer.echo(f"edition written: {build_site.make_edition(conn, editions)}")
 
 
+@app.command("burden-load")
+def burden_load(db_path: DbOpt = db.DEFAULT_DB) -> None:
+    """Load the hand-coded application burden index (data/burden/*.csv) into program_burden (migration 0014)."""
+    from pipeline import burden
+    conn = db.connect(db_path)
+    db.apply_schema(conn)
+    programs, codes = burden.load(conn)
+    typer.echo(f"burden index: {programs} programs, {codes} codes loaded")
+
+
 if __name__ == "__main__":
     app()
