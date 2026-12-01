@@ -222,8 +222,9 @@ class HandListConnector:
     # -- the shared shape --
 
     def fetch(self, limit: int | None = None, prior: dict[str, dict[str, Any]] | None = None) -> list[RawRecord]:
-        """Every page in `PAGES`, in order, a pause between GETs. A slug whose page cannot be read falls back to
-        every stored record of that slug (`slug` or `slug#...`), or is skipped. Stops once `limit` records exist."""
+        """Every page in `PAGES`, in order, a pause between GETs. A slug whose page cannot be read (an error, a timeout, a
+        5xx) falls back to every stored record of that slug (`slug` or `slug#...`), or is skipped; a page the site says is
+        gone (404, 410) is skipped, so its records go missing. Stops once `limit` records exist."""
         prior = prior or {}
         records: list[RawRecord] = []
         first = True
@@ -238,7 +239,11 @@ class HandListConnector:
                             time.sleep(self.DELAY_S)
                         first = False
                         pages.append(self.parse_page(self.get_page(c, url)))
-                except httpx.HTTPError:
+                except httpx.HTTPError as e:
+                    # A page the site says is gone (404, 410) is not a bad day: its records go missing, so the run
+                    # counts them and they read `unknown`, instead of a stored copy passing as read (ct_demhs, 2026-12-01).
+                    if isinstance(e, httpx.HTTPStatusError) and e.response.status_code in (404, 410):
+                        continue
                     records += [RawRecord(source_connector=self.CONNECTOR, source_id=sid, payload=p)
                                 for sid, p in prior.items() if sid == slug or sid.startswith(slug + "#")]
                     continue

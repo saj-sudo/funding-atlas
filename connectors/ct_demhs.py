@@ -13,13 +13,13 @@ AGENCY = "Connecticut Division of Emergency Management and Homeland Security"
 AGENCY_CODE = "CT-DEMHS"
 CATEGORY_LABEL = "emergency management"
 PAGES: dict[str, str] = {
-    "mgp": "/demhs/grants/municipal-grant-program",
-    "fma": "/demhs/grants/flood-mitigation-assistance",
-    "bric": "/demhs/grants/building-resilient-infrastructure-and-communities",
-    "hmgp": "/demhs/grants/hazard-mitigation-grant-program",
-    "empg": "/demhs/grants/emergency-management-performance-grant",
-    "hsgp": "/demhs/grants/homeland-security-grant-program",
-    "slcgp": "/demhs/grants/state-and-local-cybersecurity-grant-program",
+    "mgp": "/demhs/demhs-archive/grants/municipal-grant-program",
+    "fma": "/demhs/demhs-archive/grants/flood-mitigation-assistance",
+    "bric": "/demhs/demhs-archive/grants/building-resilient-infrastructure-and-communities",
+    "hmgp": "/demhs/demhs-archive/grants/hazard-mitigation-grant-program",
+    "empg": "/demhs/demhs-archive/grants/emergency-management-performance-grant",
+    "hsgp": "/demhs/demhs-archive/grants/homeland-security-grant-program",
+    "slcgp": "/demhs/demhs-archive/grants/state-and-local-cybersecurity-grant-program",
 }
 
 

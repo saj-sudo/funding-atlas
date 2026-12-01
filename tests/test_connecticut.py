@@ -106,6 +106,29 @@ def test_fetch_and_fallback(monkeypatch):
     assert m.resolve_missing("oswa") == {"status": "unknown"}
 
 
+def test_a_page_the_site_says_is_gone_is_not_read_from_the_stored_copy(monkeypatch):
+    """404 and 410 send the slug's records to missing (counted by the run, `unknown`); a 5xx still falls back
+    (ct_demhs's pages answered 404 for days while their stored copies passed as read, 2026-12-01)."""
+    m = mod("ct_deep")
+    monkeypatch.setattr(hl.time, "sleep", lambda s: None)
+    gone = m.BASE + m.PAGES["oswa"]
+
+    def site(client, url, code=404):
+        if url == gone:
+            req = httpx.Request("GET", url)
+            raise httpx.HTTPStatusError("gone", request=req, response=httpx.Response(code, request=req))
+        slug = next(s for s, p in m.PAGES.items() if url == m.BASE + p)
+        return (FIX / "ct_deep" / f"{slug}.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u))
+    prior = {"oswa": {"page": {}}, "ugcg": {"page": {}}}
+    assert [r.source_id for r in m.fetch(prior=prior)] == ["ugcg"]
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, code=410))
+    assert [r.source_id for r in m.fetch(prior=prior)] == ["ugcg"]
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, code=503))
+    assert sorted(r.source_id for r in m.fetch(prior=prior)) == ["oswa", "ugcg"]
+
+
 @pytest.mark.parametrize("name", AGENCIES)
 def test_module_contract(name):
     m = mod(name)
