@@ -229,7 +229,7 @@ la_ocd,cwef,required_attachments,not_stated,,,
 la_ocd,cwef,ta_offered,not_stated,,,
 md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,sam_uei,not_stated,,,
 md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,state_vendor,not_stated,,,
-md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,portal_account,no,,Submit your application online,https://commerce.maryland.gov/financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund
+md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,portal_account,not_stated,,,
 md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,audit,not_stated,,,
 md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,match,not_stated,,,
 md_commerce,financial-incentives/grants/maryland-alcohol-manufacturing-and-promotion-fund,resolution,not_stated,,,
@@ -459,7 +459,7 @@ sc_ria,loans,sam_uei,not_stated,,,
 sc_ria,loans,state_vendor,not_stated,,,
 sc_ria,loans,portal_account,not_stated,,,
 sc_ria,loans,audit,yes,,Each loan recipient is required to conduct an annual audit and submit it to the Authority.,https://ria.sc.gov/wp-content/uploads/2026/10/FY27-CW-Loan-Policies-Clean-Final-10-1-26.pdf
-sc_ria,loans,match,no,,Up to 100% financing of all eligible project costs,https://ria.sc.gov/loans/
+sc_ria,loans,match,not_stated,,,
 sc_ria,loans,resolution,not_stated,,,
 sc_ria,loans,letters,not_stated,,,
 sc_ria,loans,pre_application,yes,,The application process involves technical and financial steps which begin with submission of a project questionnaire.,https://ria.sc.gov/loans/
@@ -470,7 +470,7 @@ sc_ria,loans,ta_offered,yes,,"Inquiries should be directed to the Office of Loca
 sc_commerce,cdbg#ready-to-go,sam_uei,yes,,Registrations in SAM and with a UEI  are therefore both required.,https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,state_vendor,not_stated,,,
 sc_commerce,cdbg#ready-to-go,portal_account,no,,The required number of copies of applications should be sent to the following address:,https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
-sc_commerce,cdbg#ready-to-go,audit,no,,"To determine local financial capacity, the State may require the submission of the recently completed audits of the applicant and/or water and sewer authority as appropriate.",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
+sc_commerce,cdbg#ready-to-go,audit,not_stated,,,
 sc_commerce,cdbg#ready-to-go,match,yes,9.1,"There must be a 10% match of the total CDBG request, unless otherwise approved",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,resolution,yes,,since the submission of any CDBG application requires approval by the governing body of the community.,https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,letters,yes,,"When other funds are committed to the project, either to meet the m inimum match requirement or as additional leveraging, a letter of commitment must be submitted with the application.",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz

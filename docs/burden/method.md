@@ -42,7 +42,9 @@ Two more fields, not scored:
 2. **Quotes are verbatim** and short (one sentence or a list line), whitespace aside. `scripts/burden_check.py`
    checks every quote against the saved text it names; a quote not found is re-read or recoded `not_stated`.
 3. **"Must", "required", "shall" are `yes`.** "Encouraged", "may", "preferred", "recommended", "strongly
-   recommended" are `no` for that item, with the quote, because the source chose not to require it.
+   recommended" are `no` for that item, with the quote, because the source chose not to require it. "May" counts as
+   `no` only when the choice is the applicant's: an agency's "the State may require" is `not_stated`. A `no` needs
+   words that say so; "up to 100% financing" or "submit your application online" settles nothing and is `not_stated`.
 4. **Law not cited is not read.** A requirement that applies through a statute or federal rule the source does not
    state (federal pass-through money usually carries a single-audit rule) is `not_stated`. This understates the
    burden of pass-through programs on purpose: the index measures what the applicant is told.
@@ -85,7 +87,8 @@ records and 31 guides were read (one Alabama PDF has no text layer and counts as
 or nine programs each from the saved texts with this method and no network; `scripts/burden_check.py` then found all quotes in
 the files they cite. A keyword sweep (SAM, UEI, vendor, W-9, audit, resolution, ordinance, reimburse) over every
 `not_stated` item, and a full read of ten programs, led to seven recodes, each named in its program's note: six to
-`yes` with a quote, and one `yes` to `not_stated` under rule 6. That review was also done by Claude. **No person
+`yes` with a quote, and one `yes` to `not_stated` under rule 6. Three more (`no` to `not_stated` under rule 3) came
+while building the program pages' display, when each `no` was read as a reader would read it. That review was also done by Claude. **No person
 has checked the codes yet**; a human spot-check of a few programs against their sources is the open step.
 
 ## Where it lives
