@@ -190,5 +190,15 @@ def usability_load(db_path: DbOpt = db.DEFAULT_DB) -> None:
     typer.echo(f"usability scan: {pages} pages, {rules} failed rules loaded")
 
 
+@app.command("coverage-load")
+def coverage_load(db_path: DbOpt = db.DEFAULT_DB) -> None:
+    """Load the Maryland coverage audit (data/coverage/maryland_*.csv) into coverage_maryland (migration 0016)."""
+    from pipeline import coverage
+    conn = db.connect(db_path)
+    db.apply_schema(conn)
+    counts = coverage.load(conn)
+    typer.echo("coverage audit: " + ", ".join(f"{s} {n} rows" for s, n in counts.items()) + " loaded")
+
+
 if __name__ == "__main__":
     app()
