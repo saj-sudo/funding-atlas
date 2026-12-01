@@ -53,6 +53,9 @@ def test_language_declared_and_offered():
     assert u.translation_offer(page('<a href="/es">Español</a>')) == (True, "a: Español")
     assert u.translation_offer(page('<select><option>Select Language</option></select>'))[0]
     assert u.translation_offer(page('<div id="google_translate_element"></div>'))[0]
+    # a disclaimer or a plan is not an offer; the widget after it is
+    assert u.translation_offer(page('<a>Title VI Plan and Language Access Plan</a>')) == (False, None)
+    assert u.translation_offer(page('<a>Translation Disclaimer</a><a>Translate</a>')) == (True, "a: Translate")
     # prose about language is not an offer
     assert u.translation_offer(page("<p>Applications must be written in plain language.</p>")) == (False, None)
 

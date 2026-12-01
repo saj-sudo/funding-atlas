@@ -37,6 +37,7 @@ LANG_RE = re.compile(r"^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$")
 TRANSLATE_LABEL = re.compile(r"\b(espa[ñn]ol|spanish|translate|translation|language|languages|idiomas?)\b", re.I)
 TRANSLATE_MARKUP = re.compile(r"google_translate_element|translate\.google\.com/translate_a|goog-te-|"
                               r"gtranslate|weglot|localizejs|userway.*translat", re.I)
+NOT_AN_OFFER = re.compile(r"disclaimer|\bplan\b|\bpolicy\b", re.I)   # a translation disclaimer, a language access plan
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 SENTENCE_END = re.compile(r"[.!?]+(?=\s|$)|\n\s*\n")
 
@@ -91,12 +92,12 @@ def html_lang(html: str) -> tuple[str | None, bool]:
 
 def translation_offer(html: str) -> tuple[bool, str | None]:
     """True and the evidence when the page offers another language; a page's own prose about 'language' in a
-    paragraph is not an offer, so only links, buttons, selects and options are read, plus known widget markup."""
+    paragraph is not an offer, nor is a link to a disclaimer or a language access plan, so only links, buttons, selects and options are read, plus known widget markup."""
     soup = BeautifulSoup(html, "html.parser")
     for el in soup.find_all(["a", "button", "select", "option"]):
         label = " ".join(el.get_text(" ").split()) or el.get("aria-label", "") or el.get("title", "")
         m = TRANSLATE_LABEL.search(label)
-        if m and len(label) <= 60:
+        if m and len(label) <= 60 and not NOT_AN_OFFER.search(label):
             return True, f"{el.name}: {label}"
     m = TRANSLATE_MARKUP.search(html)
     if m:
