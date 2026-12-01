@@ -180,5 +180,15 @@ def burden_load(db_path: DbOpt = db.DEFAULT_DB) -> None:
     typer.echo(f"burden index: {programs} programs, {codes} codes loaded")
 
 
+@app.command("usability-load")
+def usability_load(db_path: DbOpt = db.DEFAULT_DB) -> None:
+    """Load the page usability scan (data/usability/*.csv) into usability_page and usability_rule (migration 0015)."""
+    from pipeline import usability
+    conn = db.connect(db_path)
+    db.apply_schema(conn)
+    pages, rules = usability.load(conn)
+    typer.echo(f"usability scan: {pages} pages, {rules} failed rules loaded")
+
+
 if __name__ == "__main__":
     app()

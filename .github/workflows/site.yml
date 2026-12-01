@@ -60,6 +60,7 @@ jobs:
           uv run python cli.py init-db
           uv run python cli.py code-releases      # refilled from git each run (migration 0010)
           uv run python cli.py burden-load        # the hand-coded burden index, from data/burden (migration 0014)
+          uv run python cli.py usability-load     # the page usability scan, from data/usability (migration 0015)
 
       # Dated editions of About (2026-11-27): frozen JSON that has to outlive the force-pushed gh-pages, so, like the
       # database, it is carried forward from the last build. Nothing generated is committed to main.
