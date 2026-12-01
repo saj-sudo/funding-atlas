@@ -74,11 +74,17 @@ HOSTS: dict[str, tuple[str, str]] = {
                "&sortField=lastUpdatedDate&sortDir=desc&excludeClosed=1"),
     # 12.9 (2026-11-24): Ohio Development answered 404 from AmazonS3 on every path through the development network
     "OH": ("Ohio Department of Development (404 from S3 through the proxy)", "https://development.ohio.gov/"),
+    # 2026-12-01: ADECA reopened by the robots rule (its file names only `ClaudeBot`); WordPress on Pantheon
+    "AL-ADECA": ("ADECA Funding Opportunities (open rounds only)", "https://adeca.alabama.gov/about/funding-opportunities/"),
 }
 
 # state -> further URLs on the same host, probed after the first
 EXTRA: dict[str, list[str]] = {
     "OH": ["https://development.ohio.gov/community"],
+    # the program list, the season calendar and the six program pages `al_adeca` reads
+    "AL-ADECA": ["https://adeca.alabama.gov/programs-a-z/", "https://adeca.alabama.gov/grant-calendar/",
+                 "https://adeca.alabama.gov/cdbg/", "https://adeca.alabama.gov/lwcf/", "https://adeca.alabama.gov/trails/",
+                 "https://adeca.alabama.gov/sep/", "https://adeca.alabama.gov/esg/", "https://adeca.alabama.gov/vawa/"],
     # 12.8 (2026-11-17): the landing page and the find page's markup; DFA's sitemap (WordPress core or Yoast), to find
     # where it lists grants. Under a dozen requests a host (the Tennessee lesson).
     "MN": ["https://mn.gov/grants/"],
