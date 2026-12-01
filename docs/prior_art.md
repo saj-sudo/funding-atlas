@@ -60,7 +60,11 @@ Three consequences:
 
 - Whether Simpler.Grants.gov serves CommonGrants routes in production (a decision record of October 2025 said
   staging).
-- Whether the four state implementations publish complete catalogues or pilots.
+- Whether the four state implementations publish complete catalogues or pilots. **Checked 2026-12-01**
+  (`docs/commongrants_states.md`): neither. All four are Agile Six's proof-of-concept proxies on `a6lab.ai` over each
+  state's public portal, not state publications. Each serves its source's whole public catalogue (CA 2,013, MD 728,
+  PA 395, WA 129 state records), publicly with no key, but never deletes a record its source drops, and California's
+  had taken no new record since 2026-10-06. "Four state systems" above should be read that way.
 - OpenGrants' coverage outside Maryland, and the terms of its general API.
 - Any vendor's actual coverage of state programs. Their own counts disagree between pages.
 
