@@ -261,7 +261,7 @@ base's contact drops) and the agency-page table in `connectors/hand_list.py`; th
   session lines ("Virtual – Tuesday, December 8, 2026 at 10:00 a.m.": a meeting for last round's winners, not a round), the
   document and link lines of the news block (the sample resolution, the example map, the webinar, the year's PowerPoint and
   Q&A, the "Award List" lines back to 2015, "ARDOT Guidance", "FHWA Guidance", "To access and download forms", the "Link to
-  ..." lines). The read stops at "Resources" (the base) and at the "TAP Flyer" / "RTP Flyer" / "IIP Flyer" headings (local).
+  ..." lines) and the bold "TAP Flyer" / "RTP Flyer" line that ends the page. The read stops at "Resources" (the base).
 - `name`: the `<title>`, as the base: "Transportation Alternatives Program (TAP)", "Recreational Trails Program (RTP)", "Local
   Bridge Program", "Intersection Improvement Program (IIP)".
 - `summary`: the first paragraph after the "Program Information" heading (all four pages have one). The shared rule would
@@ -283,14 +283,21 @@ base's contact drops) and the agency-page table in `connectors/hand_list.py`; th
   - Local Bridge and IIP: sentences the module names itself (`OWN_APPLICANT_RE`, the `al_dot` pattern): "A Local Public
     Agency (LPA) must make the funding request ...", the ownership item "Owned by a county, town, township, city,
     municipality or other local agency, or federally recognized tribe" (the LPA that asks owns the bridge), and IIP's
-    "provides funds for projects in unincorporated areas and cities with less than 200,000 populations". "Unincorporated
-    areas" is not read as a county (the page names none); IIP's sentence sending municipalities inside a Transportation
-    Management Area to their MPO is an exclusion and is not read.
+    "provides funds for projects in unincorporated areas and cities with less than 200,000 populations" with the sentence
+    after it, "Municipalities within the urbanized boundary of a federally designated Transportation Management Area must
+    seek funding availabilities from the corresponding Metropolitan Planning Organization." Both IIP sentences are kept in
+    `eligibility_text` for the reader; the second is not tagged (it says who goes elsewhere), and the shared tagger reads
+    "projects in ... cities" as a place, not an applicant (its location rule, the Florida ORLP precedent), so **IIP carries
+    no applicant tag**. "Unincorporated areas" is not read as a county either: the page names none. IIP is built all the
+    same: the page names municipalities as the ones who seek the funding, and it is ARDOT's one open program (a call for
+    Saj if he would rather tag it, Gaps).
 - `funding_type`: `grant` for all four (TAP and RTP: "a reimbursement-type grant program"; Local Bridge and IIP have no
   keyword in the name and are federal-aid project funding, the shared default).
-- `funding_source`: `pass_through` for all four. TAP and RTP by the shared rule (FHWA); Local Bridge ("provides Federal-aid
-  funding", "ARDOT will provide 90% Federal-aid funding") and IIP ("80% Federal-aid, 10% State, and 10% Local match") set in
-  `FUNDING_SOURCES`: the shared rule knows "funded with federal aid", not "Federal-aid funding".
+- `funding_source`: `pass_through` for all four. RTP by the shared rule (it names the Federal Highway Administration); TAP
+  ("The program provides for an 80 percent federal share"; FHWA is named only on the "FHWA Guidance" link, which is
+  dropped), Local Bridge ("provides Federal-aid funding", "ARDOT will provide 90% Federal-aid funding") and IIP ("80%
+  Federal-aid, 10% State, and 10% Local match") set in `FUNDING_SOURCES`: the shared rule knows "funded with federal aid",
+  not these.
 - `match_required`: the shared rule. TAP's "a 20 percent match required from the eligible sponsor" reads `true`; RTP's "20%
   non-federal share", Local Bridge's "the LPA will provide the 10% local match" and IIP's "10% Local match" do not match the
   shared wording and stay null (see Gaps).
@@ -319,7 +326,7 @@ li  local governments, including city and county governments / regional transpor
     Metropolitan planning organizations that serve an urbanized area with a population of 200,000 of fewer / ...
 h   Safe Routes to School
 p   Safe Routes to School program funding has been incorporated into the TAP program. ...
-h   TAP Flyer                                                                     (the read stops)
+p   TAP Flyer                                                                     (dropped)
 
 IIP <title> Intersection Improvement Program (IIP) - Arkansas Department of Transportation
 h   Program Information
@@ -334,6 +341,29 @@ p   ArDOT prepares plans, awards the construction contract, and inspects each pr
 h   Resources                                                                     (the read stops)
 ```
 
+## Implemented (2026-12-01)
+
+`connectors/ar_ardot.py` on the Arkansas base (`ArAgency`, `connectors/arkansas_wordpress.py`; the base is unchanged) with
+`DELAY_S = 10`; `scripts/probe_arkansas.py` saved the fixtures (`tests/fixtures/ar_ardot/`, four pages; the only contact line
+on them is the division's). `tests/test_arkansas.py`: 17 tests (five new for ARDOT, and the fetch-and-fallback test now runs
+for `ar_ooo` and `ar_ardot`, both 10 s apart). Wired into `pipeline/run.py`, the daily loop in `site.yml` and
+`CONNECTOR_LABEL`; `scripts/probe_hosts.py` lists the hub as `AR-ARDOT`, to check the Actions runner is not walled by
+Cloudflare. `scripts/measure_fixtures.py`: 306 fixture records of the other agency-page connectors unchanged, 4 new; no
+shared rule was touched (`connectors/text.py`, `hand_list.py` and `arkansas_wordpress.py` are as they were).
+
+Two live reads through `cli.py run ar_ardot` into a fresh database, 2026-12-01 at 18:34Z: run 1 fetched 4, added 4; run 2
+fetched 4, added 0, changed 0, missing 0. Four GETs a run, 10 s apart.
+
+| Record | Status on 2026-12-01 | Applicants tagged | Type, source, match |
+|---|---|---|---|
+| Transportation Alternatives Program (TAP) | unknown: "The 2026 TAP application cycle closed on Thursday, April 30, 2026 at 4:00 p.m. CDT." (date kept) | municipality, county, school, tribe, special district, nonprofit | grant, pass_through, **true** (20 percent) |
+| Recreational Trails Program (RTP) | unknown: the same sentence for RTP (date kept) | municipality, county, school, tribe, special district, nonprofit | grant, pass_through (FHWA), null |
+| Local Bridge Program | unknown (no timing on the page) | municipality, county, tribe | grant, pass_through, null |
+| Intersection Improvement Program (IIP) | **open**, rolling: "Eligible sponsors can request this funding at any time." | none (see the applicant mapping) | grant, pass_through, null |
+
+Requests to `ardot.gov` this session: 22 for the survey (robots on both hosts included), 4 for the fixtures, 8 for the two
+live reads.
+
 ## Gaps (ARDOT)
 
 - **Transit (5311, 5310)**: the Public Transportation pages name "local public bodies" (5311, rural areas: "Application
@@ -345,6 +375,8 @@ h   Resources                                                                   
   only if Saj wants federal calls listed through a state page.
 - **Round dates in documents**: TAP and RTP's guidelines and fact sheet (PDFs on `media.ark.org`) are not read; the page's
   own cycle sentence is the only date.
+- **IIP's applicants**: no tag (above). If Saj reads "projects in ... cities with less than 200,000 populations" plus the MPO
+  sentence as naming municipalities, a local tag is one line.
 - **Shared-rule wishes** (not changed; a shared rule is measured on every record first): "application cycle closed on
   <date>" as a deadline; "can request this funding at any time" as rolling; "Eligible Sponsors" as an eligibility label;
   "Federal-aid funding" as federal; "20% non-federal share" and "will provide the 10% local match" as a match.

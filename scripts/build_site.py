@@ -142,6 +142,7 @@ CONNECTOR_LABEL = {
     "ar_adem": "Arkansas Division of Emergency Management",
     "ar_ooo": "Arkansas Office of Outdoor Recreation",
     "ar_aedc": "Arkansas Economic Development Commission",
+    "ar_ardot": "Arkansas Department of Transportation",
     "sd_goed": "South Dakota Governor's Office of Economic Development",
     "sd_dot": "South Dakota Department of Transportation",
     "sd_danr": "South Dakota Department of Agriculture and Natural Resources (Environmental Funding)",

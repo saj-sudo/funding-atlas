@@ -1,4 +1,5 @@
-"""Arkansas's agency connectors (ar_anrd, ar_adem, ar_ooo, ar_aedc) against saved pages, and the shared rules Arkansas added."""
+"""Arkansas's agency connectors (ar_anrd, ar_adem, ar_ooo, ar_aedc, 12.6h; ar_ardot, 2026-12-01 under the robots rule)
+against saved pages, and the shared rules Arkansas added."""
 
 from __future__ import annotations
 
@@ -7,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import httpx
+import pytest
 
 from connectors import hand_list as hl
 from pipeline.models import RawRecord
@@ -14,6 +16,7 @@ from pipeline.models import RawRecord
 FIX = Path(__file__).parent / "fixtures"
 TODAY = date(2026, 11, 14)
 AGENCIES = ["ar_anrd", "ar_adem", "ar_ooo", "ar_aedc"]
+ARDOT_DAY = date(2026, 12, 1)   # the day ARDOT's fixtures were read
 
 
 def mod(name: str):
@@ -167,8 +170,9 @@ def test_aedc_records():
     assert {"municipality", "county"} <= tags("ar_aedc", "site-development")
 
 
-def test_fetch_and_fallback(monkeypatch):
-    m = mod("ar_ooo")
+@pytest.mark.parametrize("name", ["ar_ooo", "ar_ardot"])
+def test_fetch_and_fallback(monkeypatch, name):
+    m = mod(name)
     slept: list[float] = []
     monkeypatch.setattr(hl.time, "sleep", slept.append)
 
@@ -176,16 +180,18 @@ def test_fetch_and_fallback(monkeypatch):
         if url in broken:
             raise httpx.ConnectError("down")
         slug = next(s for s, p in m.PAGES.items() if url == m.BASE + p)
-        return (FIX / "ar_ooo" / f"{slug}.html").read_text(encoding="utf-8")
+        return (FIX / name / f"{slug}.html").read_text(encoding="utf-8")
 
     monkeypatch.setattr(hl, "get", site)
     records = m.fetch()
     assert [r.source_id for r in records] == list(m.PAGES)
-    assert slept == [10.0, 10.0]
+    assert slept == [10.0] * (len(m.PAGES) - 1)          # both robots files' Crawl-delay
     prior = {r.source_id: r.payload for r in records}
-    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, broken=(m.BASE + m.PAGES["trails"],)))
-    assert {r.source_id: r.payload for r in m.fetch(prior=prior)}["trails"] == prior["trails"]
-    assert m.resolve_missing("trails") == {"status": "unknown"}
+    last = list(m.PAGES)[-1]
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, broken=(m.BASE + m.PAGES[last],)))
+    assert {r.source_id: r.payload for r in m.fetch(prior=prior)}[last] == prior[last]
+    assert [r.source_id for r in m.fetch()] == list(m.PAGES)[:-1]          # nothing stored: the page is skipped
+    assert m.resolve_missing(last) == {"status": "unknown"}
 
 
 def test_the_shared_rules_arkansas_added():
@@ -207,3 +213,85 @@ def test_the_shared_rules_arkansas_added():
     assert hl.APPLICANT_SENTENCE_RE.search("Applicants from incorporated towns of less than 3,000 in population are eligible.")
     assert not hl.APPLICANT_SENTENCE_RE.search("Applicants from previous rounds must reapply.")
     assert hl.clause_cut("cities and counties may apply for projects that will benefit non-profit groups.") == "cities and counties may apply for ."
+
+
+def test_ardot_four_records_named_from_the_pages():
+    got = every("ar_ardot", ARDOT_DAY)
+    assert {s: p.name for s, p in got.items()} == {
+        "tap": "Transportation Alternatives Program (TAP)",
+        "rtp": "Recreational Trails Program (RTP)",
+        "local-bridge": "Local Bridge Program",
+        "iip": "Intersection Improvement Program (IIP)",
+    }
+    for p in got.values():
+        assert p.agency_code == "AR-ARDOT" and p.jurisdiction == "AR" and p.funding_type == "grant"
+        assert p.source_url.startswith("https://ardot.gov/divisions/local-programs/local-funding-opportunities/")
+    # the state WordPress build: the base's reader, the `<title>` with the site's name cut
+    assert mod("ar_ardot").SITE.parse_page((FIX / "ar_ardot" / "iip.html").read_text(encoding="utf-8"))["title"] == \
+        "Intersection Improvement Program (IIP)"
+
+
+def test_ardot_where_the_read_stops_and_what_is_dropped():
+    tap = text("ar_ardot", "tap")
+    assert "The 2026 TAP application cycle closed on Thursday, April 30, 2026" in tap
+    assert "Safe Routes to School program funding has been incorporated into the TAP program" in tap
+    # the winners' kickoff meeting, the document links, the contact line and the flyer are not read
+    assert not any(w in tap for w in ("Kickoff", "December 8, 2026", "Award List", "Sample Resolution", "FHWA Guidance",
+                                      "Link to", "(479) 360-7161", "email protected", "TAP Flyer", "download forms"))
+    assert "Award Lis" not in text("ar_ardot", "rtp")                     # RTP's "2023 Award Lis t"
+    assert "Funding Request Letter Template" not in text("ar_ardot", "local-bridge")   # under "Resources"
+    assert "IIP Resolution Template" not in text("ar_ardot", "iip")
+    got = every("ar_ardot", ARDOT_DAY)
+    assert got["tap"].summary.startswith("The TAP and RTP were reauthorized")      # under "Program Information"
+    assert got["rtp"].summary.startswith("This program, administered by the Arkansas Department of Transportation")
+    assert got["iip"].summary.startswith("ARDOT’s Intersection Improvement Program provides funds")
+
+
+def test_ardot_status_and_dates():
+    got = every("ar_ardot", ARDOT_DAY)
+    # "The 2026 TAP application cycle closed on Thursday, April 30, 2026 at 4:00 p.m. CDT.": the past round, date kept
+    for sid in ("tap", "rtp"):
+        assert (got[sid].status, got[sid].opens_at, got[sid].closes_at) == ("unknown", None, date(2026, 4, 30))
+        assert got[sid].closes_at_text.startswith(f"The 2026 {sid.upper()} application cycle closed on")
+    # "Eligible sponsors can request this funding at any time."
+    iip = got["iip"]
+    assert (iip.status, iip.rolling, iip.closes_at) == ("open", True, None)
+    assert iip.closes_at_text == "Eligible sponsors can request this funding at any time."
+    lbp = got["local-bridge"]
+    assert (lbp.status, lbp.closes_at, lbp.closes_at_text, lbp.rolling) == ("unknown", None, None, None)
+    # the kickoff meeting's December dates are not a round
+    assert all(p.closes_at is None or p.closes_at < ARDOT_DAY for p in got.values())
+
+
+def test_ardot_cycle_rules_are_local_and_need_a_year():
+    m = mod("ar_ardot")
+
+    def status(lines):
+        payload = {"path": "/x/", "page": {"title": "X", "blocks": [["p", line] for line in lines]}}
+        return m.normalize(RawRecord(source_connector="ar_ardot", source_id="x", payload=payload), ARDOT_DAY)
+
+    assert status(["The application cycle closed on April 30."]).closes_at is None          # no year: no date
+    p = status(["The 2027 TAP application cycle is now open.", "The 2026 TAP application cycle closed on April 30, 2026."])
+    assert p.status == "open"                       # the shared open wording outranks the past cycle sentence
+    assert status(["Sponsors may write to the Director."]).status == "unknown"
+
+
+def test_ardot_applicants_sources_match_and_categories():
+    got = every("ar_ardot", ARDOT_DAY)
+    tagged = {s: {t.value for t in p.applicant_types} for s, p in got.items()}
+    assert tagged == {
+        # "Eligible Sponsors": local governments, school districts, tribal governments ...; nonprofits for RTP-eligible work
+        "tap": {"municipality", "county", "school", "tribe", "special_district", "nonprofit"},
+        "rtp": {"municipality", "county", "school", "tribe", "special_district", "nonprofit"},
+        # "Owned by a county, town, township, city, municipality or other local agency, or federally recognized tribe."
+        "local-bridge": {"municipality", "county", "tribe"},
+        # "provides funds for projects in unincorporated areas and cities ...": a place, not an applicant
+        "iip": set(),
+    }
+    assert got["tap"].eligibility_text.startswith("local governments, including city and county governments")
+    assert "A Local Public Agency (LPA) must make the funding request" in got["local-bridge"].eligibility_text
+    assert "must seek funding availabilities from the corresponding Metropolitan Planning Organization" in got["iip"].eligibility_text
+    assert {p.funding_source for p in got.values()} == {"pass_through"}
+    assert {s for s, p in got.items() if p.match_required} == {"tap"}      # "a 20 percent match required"
+    assert {s: [c.value for c in p.categories] for s, p in got.items()} == {
+        "tap": ["transportation"], "rtp": ["parks"], "local-bridge": ["transportation"], "iip": ["transportation"]}

@@ -76,6 +76,10 @@ HOSTS: dict[str, tuple[str, str]] = {
     "OH": ("Ohio Department of Development (404 from S3 through the proxy)", "https://development.ohio.gov/"),
     # 2026-12-01: ADECA reopened by the robots rule (its file names only `ClaudeBot`); WordPress on Pantheon
     "AL-ADECA": ("ADECA Funding Opportunities (open rounds only)", "https://adeca.alabama.gov/about/funding-opportunities/"),
+    # 2026-12-01, the robots rule: ARDOT (behind Cloudflare; robots disallows ClaudeBot, allows `*`, Crawl-delay 10) is read
+    # by `ar_ardot`; its Local Funding Opportunities hub, to see that the runner is not walled
+    "AR-ARDOT": ("ARDOT Local Funding Opportunities (Cloudflare; read by ar_ardot)",
+                 "https://ardot.gov/divisions/local-programs/local-funding-opportunities/"),
 }
 
 # state -> further URLs on the same host, probed after the first
