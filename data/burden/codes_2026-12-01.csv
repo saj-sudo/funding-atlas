@@ -335,7 +335,7 @@ ne_ded,cdbg,plans_reports,not_stated,,,
 ne_ded,cdbg,reimbursement,yes,,Enter payment requests (expense reimbursements),https://opportunity.nebraska.gov/wp-content/uploads/2026/03/2026-CDBG-Companion-Guide.pdf
 ne_ded,cdbg,required_attachments,not_stated,,,
 ne_ded,cdbg,ta_offered,yes,,This page will provide technical assistance on using AmpliFund to apply for and manage grants awarded by DED.,https://opportunity.nebraska.gov/programs/community/cdbg/
-webgrants,nh-42431,sam_uei,yes,,The Grantee shall comply with requirements established by the Office of Management and Budget (OMB) concerning the System for Award Management (SAM.gov.),https://resources.nhcdfa.org/wp-content/uploads/2025/11/CDFA-CDBG-Application-Program-Guide-2026.pdf
+webgrants,nh-42431,sam_uei,not_stated,,,
 webgrants,nh-42431,state_vendor,not_stated,,,
 webgrants,nh-42431,portal_account,yes,,All applications must be received by CDFA through its online grants management system (https://nhcdfagrants.org).,https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514590224|Opportunity
 webgrants,nh-42431,audit,not_stated,,,
@@ -473,7 +473,7 @@ sc_commerce,cdbg#ready-to-go,portal_account,no,,The required number of copies of
 sc_commerce,cdbg#ready-to-go,audit,not_stated,,,
 sc_commerce,cdbg#ready-to-go,match,yes,9.1,"There must be a 10% match of the total CDBG request, unless otherwise approved",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,resolution,yes,,since the submission of any CDBG application requires approval by the governing body of the community.,https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
-sc_commerce,cdbg#ready-to-go,letters,yes,,"When other funds are committed to the project, either to meet the m inimum match requirement or as additional leveraging, a letter of commitment must be submitted with the application.",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
+sc_commerce,cdbg#ready-to-go,letters,not_stated,,,
 sc_commerce,cdbg#ready-to-go,pre_application,yes,,Units of local government that are interested in applying for Community Development Programs must request an application from the State CDBG Program prior to the deadlines indicated below.,https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,plans_reports,yes,,"All required project activities leading up to bidding must be complete prior to submission of the application including but not limited to project design, environmental review, acquisition and permits.",https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-09/FINAL-2026-Application-Guidelines-with-attachments.pdf?VersionId=JaWQEBqIADzjb2SLCZpTbcXPEvuC7yIz
 sc_commerce,cdbg#ready-to-go,reimbursement,not_stated,,,

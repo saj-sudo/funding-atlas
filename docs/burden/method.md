@@ -88,8 +88,10 @@ or nine programs each from the saved texts with this method and no network; `scr
 the files they cite. A keyword sweep (SAM, UEI, vendor, W-9, audit, resolution, ordinance, reimburse) over every
 `not_stated` item, and a full read of ten programs, led to seven recodes, each named in its program's note: six to
 `yes` with a quote, and one `yes` to `not_stated` under rule 6. Three more (`no` to `not_stated` under rule 3) came
-while building the program pages' display, when each `no` was read as a reader would read it. That review was also done by Claude. **No person
-has checked the codes yet**; a human spot-check of a few programs against their sources is the open step.
+while building the program pages' display, when each `no` was read as a reader would read it. That review was also done by Claude. Then a separate agent re-coded five programs blind
+(without the first codes) from the same texts: 57 of 60 items agreed, two of the three that differed were corrected
+and one kept (`docs/burden/spotcheck_2026-12.md`). **No person has checked the codes.** The pages show only the reading
+date and a link here (Saj, 2026-12-01); this section is where how it was coded is said.
 
 ## Where it lives
 

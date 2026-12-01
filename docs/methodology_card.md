@@ -58,7 +58,8 @@ of 2026-11-29 and will drift; the site's About page carries the current ones.
 - **California dominates the state count** (2,036 of 4,118), because its portal publishes every past round.
 - **The application burden reading is a first pass.** What 44 state programs say an applicant needs before applying
   (`docs/burden/`) was coded by AI agents from saved page and guide text, every quote checked by script against its
-  source, and reviewed by AI; no person has checked the codes yet. It counts what the applicant is told, not every
+  source, reviewed by AI, and five programs re-coded blind by a second agent (57 of 60 items agreed; two
+  corrected); no person has checked the codes. The program pages show the reading date and link this method. It counts what the applicant is told, not every
   rule that applies.
 - **One person maintains it.** A source that changes shape is fixed when it is noticed in the daily run.
 
