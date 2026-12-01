@@ -138,6 +138,7 @@ CONNECTOR_LABEL = {
     "ne_ded": "Nebraska Department of Economic Development",
     "ne_dwee": "Nebraska Department of Water, Energy, and Environment",
     "ne_dot": "Nebraska Department of Transportation",
+    "ne_nifa": "Nebraska Investment Finance Authority",
     "ar_anrd": "Arkansas Department of Agriculture (Natural Resources Division)",
     "ar_adem": "Arkansas Division of Emergency Management",
     "ar_ooo": "Arkansas Office of Outdoor Recreation",

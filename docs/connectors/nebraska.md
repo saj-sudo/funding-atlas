@@ -343,6 +343,28 @@ address  Questions? Contact the Community Collaboration Team ... (not read)
 
 Agency code `NE-NIFA`; one GET, a 3 s delay set for any page added later. No query strings, nothing under `/archive/`.
 
+### Implemented (2026-12-01)
+
+`connectors/ne_nifa.py` on `AgencyPageConnector`, its own small reader (no other Nebraska agency shares the platform).
+Fixture `tests/fixtures/ne_nifa/c4h.html`, written by `scripts/probe_nebraska.py ne_nifa`; tests in `tests/test_nebraska.py`
+(reader, status, applicants, match and source, the robots paths, fetch and fallback). Wired into `pipeline/run.py`, the
+daily workflow's loop (after `ne_dot`) and `CONNECTOR_LABEL`. `text.py` and `hand_list.py` untouched; `measure_fixtures`:
+320 records unchanged, 1 new. Two live reads into an empty database: **1 added**, then **0 changed**.
+
+| Record | Status on 2026-12-01 | Applicants tagged | Type, source, match |
+|---|---|---|---|
+| Communities for Housing (C4H) | `unknown`: "APPLICATION CYCLE CLOSED AUGUST 15, 2025" (`closes_at` 2025-08-15, the sentence kept) | municipality, housing_authority, nonprofit | grant, direct, **true** (1:1) |
+
+### Gaps (NIFA)
+
+- The C4H page names no next cycle; when NIFA posts one the page changes and the status follows. The program's guidelines are
+  a PDF (`2025 Program Guidelines`) and are not read.
+- Two of the five lead organizations, "Local or Regional Planning Commission" and "Stand-Alone Commission", carry no tag:
+  the shared table has no tag for a commission. Not changed here (a shared rule is measured on every record first).
+- The Native American Community Impact Grant is left out by the keep rule (tribal housing entities and nonprofits, no local
+  government); if Saj counts a Tribally Designated Housing Entity as local, it is one line in `PAGES` (its last stated
+  deadline is February 5, 2024, so it would read `unknown`).
+
 ## Decisions on the way in
 
 1. **"Sept. 15" has no year.** Four of CDBG's six opportunities state a deadline with no year. The status rule is "what the source

@@ -1,4 +1,4 @@
-"""Nebraska's agency connectors (ne_ded, ne_dwee, ne_dot) against saved pages, and the shared rules Nebraska added."""
+"""Nebraska's agency connectors (ne_ded, ne_dwee, ne_dot, ne_nifa) against saved pages, and the shared rules Nebraska added."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pipeline.models import RawRecord
 
 FIX = Path(__file__).parent / "fixtures"
 TODAY = date(2026, 11, 14)
-AGENCIES = ["ne_ded", "ne_dwee", "ne_dot"]
+AGENCIES = ["ne_ded", "ne_dwee", "ne_dot", "ne_nifa"]
 
 
 def mod(name: str):
@@ -342,6 +342,77 @@ def test_dot_fetch_and_fallback(monkeypatch):
     again = {r.source_id: r.payload for r in m.fetch(prior=prior)}
     assert all(again[sid] == prior[sid] for sid in prior if sid.startswith("transit"))      # `transit` and `transit#...` all kept
     assert m.resolve_missing("hsip") == {"status": "unknown"}
+
+
+# ---------- Investment Finance Authority (2026-12-01) ----------
+
+
+def test_nifa_reader_takes_the_hero_title_and_the_program_text_only():
+    p = page("ne_nifa", "c4h")
+    assert p["title"] == "Communities for Housing (C4H)"
+    t = text("ne_nifa", "c4h")
+    assert t.startswith("Communities for Housing (C4H) APPLICATION CYCLE CLOSED AUGUST 15, 2025")
+    # the contact and the reservation-of-rights notice are `address` elements; the guidelines button is dropped
+    assert "@nifa.org" not in t and "402" not in t and "reserves the right" not in t and "Program Guidelines" not in t
+    assert "Sign Up for Our Newsletter" not in t and "1248 O Street" not in t
+
+
+def test_nifa_c4h_closed_cycle_is_a_past_deadline_not_a_status():
+    p = program("ne_nifa", "c4h", date(2026, 12, 1))
+    assert (p.status, p.opens_at, p.closes_at) == ("unknown", None, date(2025, 8, 15))
+    assert p.closes_at_text == "APPLICATION CYCLE CLOSED AUGUST 15, 2025"         # the page's words, not the title-cased copy
+    # a sentence with no year is not a date (the Nebraska rule)
+    assert program_from_blocks([("label", "APPLICATION CYCLE CLOSED AUGUST 15")]).closes_at is None
+
+
+def test_nifa_c4h_applicants_are_the_lead_organizations_listed():
+    p = program("ne_nifa", "c4h")
+    assert tags("ne_nifa", "c4h") == {"municipality", "housing_authority", "nonprofit"}
+    lines = p.eligibility_text.split("\n")
+    assert lines[0] == "Eligible Applicant: A Nebraska community with an identified lead organization."
+    assert lines[-5:] == ["Nonprofit 501(c)(3) Entity", "Local Housing Authority", "Local or Regional Planning Commission",
+                          "Stand-Alone Commission", "Local Municipality (or its instrumentality)"]
+
+
+def test_nifa_c4h_grant_match_source_and_category():
+    p = program("ne_nifa", "c4h")
+    assert (p.funding_type, p.funding_source, p.match_required) == ("grant", "direct", True)   # "Matching Requirement: 1:1 match"
+    assert [c.value for c in p.categories] == ["housing"]
+    assert p.summary.startswith("Communities for Housing (C4H) is an initiative")
+    assert p.source_url == "https://www.nifa.org/community-collaboration/c4h" and p.agency_code == "NE-NIFA"
+
+
+def test_nifa_reads_nothing_its_robots_refuse():
+    m = mod("ne_nifa")
+    # `User-agent: *` disallows `/archive/*` only
+    assert not any(p.startswith("/archive/") or "?" in p for p in m.PAGES.values())
+    assert m.SITE.DELAY_S == 3.0
+
+
+def test_nifa_fetch_and_fallback(monkeypatch):
+    m = mod("ne_nifa")
+    monkeypatch.setattr(hl.time, "sleep", lambda s: None)
+
+    def site(client, url, broken=()):
+        if url in broken:
+            raise httpx.ConnectError("down")
+        slug = next(s for s, p in m.PAGES.items() if url == m.BASE + p)
+        return (FIX / "ne_nifa" / f"{slug}.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(hl, "get", site)
+    records = m.fetch()
+    assert [r.source_id for r in records] == ["c4h"]
+    prior = {r.source_id: r.payload for r in records}
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, broken=(m.BASE + m.PAGES["c4h"],)))
+    assert {r.source_id: r.payload for r in m.fetch(prior=prior)}["c4h"] == prior["c4h"]
+    assert m.resolve_missing("c4h") == {"status": "unknown"}
+
+
+def program_from_blocks(blocks: list[tuple[str, str]]):
+    m = mod("ne_nifa")
+    payload = {"path": m.PAGES["c4h"], "page": {"title": "C4H", "blocks": blocks}}
+    return m.normalize(RawRecord(source_connector="ne_nifa", source_id="c4h", payload=payload), date(2026, 12, 1))
+
 
 @pytest.mark.parametrize("name", AGENCIES)
 def test_module_contract(name):
