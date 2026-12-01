@@ -13,7 +13,7 @@ are built one at a time, each its own commit; this doc grows with them.
 | Emergency Management (ADEM, a division of Public Safety) | `dps.arkansas.gov/emergency-management/adem/grants-funding/` | the same state WordPress | `User-agent: *` open, **`Crawl-delay: 10`** | **build**, ten seconds between GETs |
 | Office of Outdoor Recreation (Parks, Heritage and Tourism) | `adpht.arkansas.gov/office-of-outdoor-recreation/arkansas-outdoor-grants/` | the same state WordPress (its body is a Dynamic Content for Elementor widget, not the theme's post-content widget) | `User-agent: *` open, **`Crawl-delay: 10`** | **build**, ten seconds between GETs |
 | Economic Development Commission (AEDC: CDBG, Rural Services, Site Development) | `www.arkansasedc.com` | Sitefinity 15.2 (bare `div`s for paragraphs inside `.page-content`) | `User-agent: *`; disallows one loan page and `/_self` | **build**, its own reader (no second Sitefinity agency) |
-| Transportation (ARDOT: TAP, RTP, Safe Routes) | `ardot.gov` | | **`ClaudeBot: Disallow: /`** (with a list of AI crawlers) | **not read**, the ADECA rule (decision 2026-10-18), as Nebraska's Game and Parks and NIFA |
+| Transportation (ARDOT: TAP, RTP, Safe Routes) | `ardot.gov` | the same state WordPress (Hello Elementor, the child theme `hello-theme-child-master`, the theme's post-content widget; seen 2026-12-01) | **`ClaudeBot: Disallow: /`** (with a list of AI crawlers); `User-agent: *` allowed, a trailing `Crawl-delay: 10` | ~~**not read**, the ADECA rule (decision 2026-10-18), as Nebraska's Game and Parks and NIFA~~ **readable under the robots rule (2026-12-01)**, built: `ar_ardot` (see "ARDOT (2026-12-01)" below) |
 | Energy and Environment (ADEQ) | `adeq.state.ar.us`; `energy.arkansas.gov` redirects to the `portal.arkansas.gov` home page | | open | **defer**: the home page links one fund, the petroleum storage tank trust fund (tank owners, not local governments); no grants page found |
 | Heritage (historic preservation, county courthouse restoration grants) | `www.arkansasheritage.com` | not surveyed further | no robots file | **follow-up**: county courthouse grants name counties; a session of its own if a reader asks |
 
@@ -170,10 +170,181 @@ moves, 143 of 143 fixtures identical.**
 
 ### Gaps and follow-ups
 
-- **ARDOT is not read** (`ClaudeBot: Disallow: /`), so Arkansas's Transportation Alternatives, Recreational Trails and Safe
-  Routes rounds are missing. Reopen only if ARDOT changes its robots file or gives permission.
+- ~~**ARDOT is not read** (`ClaudeBot: Disallow: /`), so Arkansas's Transportation Alternatives, Recreational Trails and Safe
+  Routes rounds are missing. Reopen only if ARDOT changes its robots file or gives permission.~~ Superseded 2026-12-01 by the
+  robots rule (our reader is bound by `User-agent: *`, which allows it, not by the `ClaudeBot` group): built as `ar_ardot`;
+  its own scope and gaps are in the ARDOT section below.
 - The CDBG round's deadlines are in its guidelines PDF; the record stays `unknown` until the page states them.
 - BRIC: FEMA ended the program in 2025; the page does not say so, and the registry stores what the page says.
 - Not read, so neither in nor out: Heritage's county courthouse and historic preservation grants (`arkansasheritage.com`),
   Agriculture's "Water and Sewer Treatment Facility Grant Program (State Matching Grant)", named on the water page as
   coming, no page yet.
+
+# ARDOT (2026-12-01): survey and field mapping
+
+Reopened by the robots rule of 2026-12-01 (Start here, decisions log). Surveyed read-only with the connectors' User-Agent
+(`funding-atlas/0.1 (+https://github.com/saj-sudo/funding-atlas)`), 10 s apart, pages saved under `/tmp/ardot/` and read from
+disk: 22 requests (the robots file on both hosts, the home page, the Yoast sitemap index and page sitemap, the Local Programs
+and Local Funding Opportunities hubs, and 15 program or division pages).
+
+**robots.txt, re-read 2026-12-01** (200, served by Cloudflare; `www.ardot.gov` redirects to `ardot.gov`). A Cloudflare-managed
+block, then Yoast's. In substance:
+
+```
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+# Training crawlers
+User-agent: Amazonbot / Applebot-Extended / Bytespider / CCBot / ClaudeBot / ... / GPTBot / anthropic-ai / Claude-Web / ...
+Disallow: /                      (one group each, 31 agents)
+
+Crawl-delay: 10                  (after the last group, outside any `*` group)
+
+User-agent: *                    (the Yoast block)
+Disallow: /?s=  /page/*/?s=  /search/  /wp-json/  /?rest_route=
+```
+
+Under the rule, our reader is bound by the two `*` groups: everything is allowed except site search and the REST API
+(`/wp-json/`), neither of which the connector touches; the `ClaudeBot`, `anthropic-ai` and `GPTBot` groups are training
+crawlers' and do not bind it. `scripts/robots_audit.py`'s own `refused()` allows all four program pages and refuses
+`/wp-json/`. The `Content-Signal` line (Cloudflare's) says `search=yes, ai-train=no, use=reference`: the registry builds an
+index of program pages and links back to them, and trains nothing. The `Crawl-delay: 10` sits after the last training-crawler
+group, so a strict parser gives it to that group; the module waits 10 s between GETs all the same, as `ar_adem` and `ar_ooo`
+do.
+
+**Platform.** The state's WordPress build, the same as Agriculture's and Outdoor Recreation's: Hello Elementor with the child
+theme `hello-theme-child-master`, Elementor 4.3, Yoast 28.8, WP Rocket, behind Cloudflare. The page's text is the theme's
+post-content widget (`.elementor-widget-theme-post-content`), server-rendered; the `<title>` is "<page> - Arkansas Department of
+Transportation". No challenge or wall from here: every request answered 200 (one 404, an old Safe Routes path from the sitemap).
+So ARDOT goes on the Arkansas base, `connectors/arkansas_wordpress.py` (`ArAgency`), in a module of its own, `ar_ardot`.
+
+**Where ARDOT lists local funding.** The Local Programs Division's "Local Funding Opportunities" page
+(`/divisions/local-programs/local-funding-opportunities/`) lists nine programs, each with a page: ACTSEP, Economic Development
+Funding, FLAP, the Intersection Improvement Program, the Local Bridge Program, NEVI, RTP, TAP and TRWD. The hub is a list of
+links, not a record source; each program is read from its own page.
+
+## Pages surveyed, and the keep rule
+
+The rule of 12.11 (2026-11-25): a page is built only when it names who applies, and a local government among them.
+
+| Page (under `/divisions/local-programs/local-funding-opportunities/` unless shown) | Names a local applicant? | Verdict |
+|---|---|---|
+| `transportation-alternatives-program-tap/` | "Eligible Sponsors": "local governments, including city and county governments", school districts, tribal governments, MPOs ... | **built** |
+| `recreational-trails-program/` | "Who is Eligible": the same list plus "Nonprofit 501(c)(3)" | **built** |
+| `local-bridge-program-lbp/` | "A Local Public Agency (LPA) must make the funding request via letter to the ARDOT Director"; the bridge "Owned by a county, town, township, city, municipality or other local agency, or federally recognized tribe" | **built** |
+| `iip/` | "provides funds for projects in unincorporated areas and cities with less than 200,000 populations"; "Eligible sponsors can request this funding at any time" | **built** |
+| Safe Routes to School | no page: TAP's "Safe Routes to School program funding has been incorporated into the TAP program", its link goes to FHWA; the sitemap's old SRTS path answers 404 | in TAP, not a record |
+| `federal-lands-access-program-flap/` | the facility's owner is "a State, county, city, township, tribal, municipal, or local government"; the call for projects is FHWA Eastern Federal Lands' ("Please explore the EFL FLAP website ... to download the application"), and "The Federal Fiscal Years 2027-2029 FLAP application cycle is currently closed" | left out (applied for at FHWA, as ADECA's regional commissions; the next cycle is years off) |
+| `economic-development-funding/` | no application: AEDC asks for the release of funds, the Governor supports it, the Highway Commission authorizes it by Minute Order | left out (not applied for) |
+| `arkansas-commercial-truck-safety-and-education-program-actsep/` | names no applicant ("cooperative public private programs"); "The 2026 ACTSEP application cycle is now closed." | left out (names no applicant) |
+| `transportation-related-research-and-workforce-development-grant-program/` | "Eligible applicants include any publicly funded institution of higher education." | left out (no local government) |
+| `national-electric-vehicle-infrastructure-nevi-program/` | "Who is an Eligible Proposer": utilities, businesses, nonprofits, tribal organizations; the 2024 RFP closed in 2025 | left out (no local government) |
+| `/divisions/state-aid/` | the State Aid County Road and City Street programs, described as the division's work with counties and cities; no application or round on the page | left out (formula programs, not applied for) |
+| `/divisions/local-programs/public-transportation-programs/federal-programs-applications/` | six FTA programs in `details` accordions: 5339 ("Non-profit and public transit agencies"), 5310 ("Private nonprofit organizations and public entities"), 5303/5304 (MPO planning, by formula), 5311 ("state agencies, local public bodies, non-profit organizations, Indian Tribes ..."), SSO (rail safety oversight), 5307 (by formula) | left out for now: transit operators' programs, as ALDOT's transit pages (12.9); 5311 and 5310 are a follow-up for Saj (Gaps) |
+| `/divisions/local-programs/public-transportation-programs/state-programs-applications/` | TransLease (vans for 5310 and 5311 agencies) and the rental-vehicle tax program | left out (operators already funded; no local government named) |
+| `/programs/infrastructure-for-rebuilding-america-infra-grants/` | ARDOT's own INFRA applications to USDOT | left out (ARDOT is the applicant) |
+
+## Scope, one record per program
+
+`ar_ardot`, four pages, four records: **Transportation Alternatives Program (TAP)** (`tap`), **Recreational Trails Program
+(RTP)** (`rtp`), **Local Bridge Program** (`local-bridge`), **Intersection Improvement Program (IIP)** (`iip`). No page holds
+two programs, so no `SPLITS`. TAP and RTP share one application cycle ("they may apply to both the TAP and RTP in the same
+application cycle"), but each has its own page, advisory committee and eligibility list: two records.
+
+## Field mapping
+
+The Arkansas base (`ArAgency`: the post-content widget, the `<title>` with " - Arkansas Department of Transportation" cut, the
+base's contact drops) and the agency-page table in `connectors/hand_list.py`; the module adds its own drops and readings.
+
+- **Text**: the base reader. Dropped as well (local `DROP_RE`): the "Awarded Projects Kickoff Meeting" heading and its two
+  session lines ("Virtual – Tuesday, December 8, 2026 at 10:00 a.m.": a meeting for last round's winners, not a round), the
+  document and link lines of the news block (the sample resolution, the example map, the webinar, the year's PowerPoint and
+  Q&A, the "Award List" lines back to 2015, "ARDOT Guidance", "FHWA Guidance", "To access and download forms", the "Link to
+  ..." lines). The read stops at "Resources" (the base) and at the "TAP Flyer" / "RTP Flyer" / "IIP Flyer" headings (local).
+- `name`: the `<title>`, as the base: "Transportation Alternatives Program (TAP)", "Recreational Trails Program (RTP)", "Local
+  Bridge Program", "Intersection Improvement Program (IIP)".
+- `summary`: the first paragraph after the "Program Information" heading (all four pages have one). The shared rule would
+  take the news block's cycle sentence.
+- `status`, dates: the shared `round_for`, then two local readings:
+  - TAP and RTP: "The 2026 TAP application cycle closed on Thursday, April 30, 2026 at 4:00 p.m. CDT." The shared reader
+    does not take "closed on" as a deadline. The module reads a sentence "application cycle closed on <date with a year>" as
+    the round's deadline when the shared reader found none: `closes_at` 2026-04-30, the sentence kept, status `unknown` (a
+    past window, as Outdoor Recreation's). When ARDOT opens the 2027 cycle the page changes ("is now open" is the shared
+    open wording).
+  - IIP: "Eligible sponsors can request this funding at any time." The shared rolling rule reads "submitted ... any time"
+    and "accepted on a continuous basis", not this: the module reads it as `open` and `rolling`, the sentence kept, when
+    the page dates nothing else (the ADECA "continuous funding cycle" pattern, local).
+  - Local Bridge: no timing on the page (a request letter, "The number of projects per LPA may be limited per FFY"):
+    `unknown`.
+- `eligibility_text` and applicants: the shared reader (`applicant_lines`), plus:
+  - TAP: the list items under "Eligible Sponsors" (the shared label regex knows "Eligible Applicants" and "Who is
+    Eligible", not "Eligible Sponsors"; local `SPONSORS_LABEL_RE`).
+  - Local Bridge and IIP: sentences the module names itself (`OWN_APPLICANT_RE`, the `al_dot` pattern): "A Local Public
+    Agency (LPA) must make the funding request ...", the ownership item "Owned by a county, town, township, city,
+    municipality or other local agency, or federally recognized tribe" (the LPA that asks owns the bridge), and IIP's
+    "provides funds for projects in unincorporated areas and cities with less than 200,000 populations". "Unincorporated
+    areas" is not read as a county (the page names none); IIP's sentence sending municipalities inside a Transportation
+    Management Area to their MPO is an exclusion and is not read.
+- `funding_type`: `grant` for all four (TAP and RTP: "a reimbursement-type grant program"; Local Bridge and IIP have no
+  keyword in the name and are federal-aid project funding, the shared default).
+- `funding_source`: `pass_through` for all four. TAP and RTP by the shared rule (FHWA); Local Bridge ("provides Federal-aid
+  funding", "ARDOT will provide 90% Federal-aid funding") and IIP ("80% Federal-aid, 10% State, and 10% Local match") set in
+  `FUNDING_SOURCES`: the shared rule knows "funded with federal aid", not "Federal-aid funding".
+- `match_required`: the shared rule. TAP's "a 20 percent match required from the eligible sponsor" reads `true`; RTP's "20%
+  non-federal share", Local Bridge's "the LPA will provide the 10% local match" and IIP's "10% Local match" do not match the
+  shared wording and stay null (see Gaps).
+- `categories`: "transportation" (TAP, Local Bridge, IIP); RTP "parks and recreation", as ADECA's RTP and Outdoor
+  Recreation's trails grants.
+
+## Sample of the raw data (2026-12-01)
+
+```
+TAP  <title> Transportation Alternatives Program (TAP) - Arkansas Department of Transportation
+p   Local Programs Division Email: [email protected] Phone: (479) 360-7161          (dropped)
+h   News and Upcoming Events:
+h   2026 Awarded Projects Kickoff Meeting Registration Below                      (dropped, with its two session lines)
+p   The 2026 TAP application cycle closed on Thursday, April 30, 2026 at 4:00 p.m. CDT.
+p   2026 Award List ... 2015 Award List / ARDOT Guidance / FHWA Guidance          (dropped)
+h   Program Information
+p   The TAP and RTP were reauthorized under the current Federal transportation bill, the Infrastructure Investment and Jobs
+    Act (IIJA). ...
+h   Program Funding
+p   The Transportation Alternatives Program (TAP) is a reimbursement-type grant program. The program provides for an 80
+    percent federal share with a 20 percent match required from the eligible sponsor. ...
+h   Eligible Sponsors
+p   Applications for funding will be accepted from the following: [23 U.S.C. 133(h)(4)(B)]
+li  local governments, including city and county governments / regional transportation authorities / transit agencies /
+    natural resource or public land agencies / school districts, local education agencies, or schools / tribal governments /
+    Metropolitan planning organizations that serve an urbanized area with a population of 200,000 of fewer / ...
+h   Safe Routes to School
+p   Safe Routes to School program funding has been incorporated into the TAP program. ...
+h   TAP Flyer                                                                     (the read stops)
+
+IIP <title> Intersection Improvement Program (IIP) - Arkansas Department of Transportation
+h   Program Information
+p   ARDOT's Intersection Improvement Program provides funds for projects in unincorporated areas and cities with less than
+    200,000 populations. Municipalities within the urbanized boundary of a federally designated Transportation Management
+    Area must seek funding availabilities from the corresponding Metropolitan Planning Organization.
+h   Program Funding
+p   ... Projects are typically 80% Federal-aid, 10% State, and 10% Local match.
+p   ◆ $1,000,000 Maximum Federal-aid per project
+p   ArDOT prepares plans, awards the construction contract, and inspects each project as an eligible project expense.
+    Eligible sponsors can request this funding at any time.
+h   Resources                                                                     (the read stops)
+```
+
+## Gaps (ARDOT)
+
+- **Transit (5311, 5310)**: the Public Transportation pages name "local public bodies" (5311, rural areas: "Application
+  Period: Continuous") and "public entities" (5310: "The 2026 Application Cycle is now closed"). Alabama's ALDOT transit pages
+  were left out as operators' programs (12.9) while Nebraska's NDOT transit page was built (12.6g): a call for Saj. They sit
+  in `details` accordions inside one page, so building them is a `SPLITS` on `summary` headings, which the base reader does
+  not read today.
+- **FLAP**: the FY2027-2029 call ran April 30 to July 31, 2025; FHWA's Eastern Federal Lands takes the applications. A record
+  only if Saj wants federal calls listed through a state page.
+- **Round dates in documents**: TAP and RTP's guidelines and fact sheet (PDFs on `media.ark.org`) are not read; the page's
+  own cycle sentence is the only date.
+- **Shared-rule wishes** (not changed; a shared rule is measured on every record first): "application cycle closed on
+  <date>" as a deadline; "can request this funding at any time" as rolling; "Eligible Sponsors" as an eligibility label;
+  "Federal-aid funding" as federal; "20% non-federal share" and "will provide the 10% local match" as a match.
