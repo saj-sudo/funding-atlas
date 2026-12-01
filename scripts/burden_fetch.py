@@ -1,6 +1,6 @@
 """Fetch the burden sample's pages and guides as text (roadmap 14.1, `docs/burden/method.md`).
 
-One GET per address, the registry's User-Agent, `robots.txt` checked first (for `funding-atlas` and `ClaudeBot`),
+One GET per address, the registry's User-Agent, `robots.txt` checked first (our agent and `*`: the 2026-12-01 rule),
 at least 3 s between requests to one host. A refusal is recorded, never worked around. Text goes to an output folder
 outside the repository (the coding reads it there; only quotes from it are kept).
 
@@ -63,9 +63,9 @@ def allowed(c: httpx.Client, url: str) -> tuple[bool, str]:
     rp = _robots[host]
     if rp is None:
         return True, "robots.txt unreachable"
-    for agent in ("funding-atlas", "ClaudeBot"):
-        if not rp.can_fetch(agent, url):
-            return False, f"robots.txt disallows {agent}"
+    # The 2026-12-01 rule: bound by a group naming us, else by `*`; a group for an AI-training crawler is not ours.
+    if not rp.can_fetch("funding-atlas", url):
+        return False, "robots.txt disallows funding-atlas or *"
     return True, ""
 
 
