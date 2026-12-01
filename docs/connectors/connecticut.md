@@ -83,3 +83,23 @@ before and after the move.
 2. **The shared table moved to `hand_list.py`** at its second state; the Vermont base re-exports the moved names.
 3. **The formula entitlements are left out** (Saj, 2026-11-04).
 4. **OSWA's application date is `closes_at`**, not the appraisal or appraisal-review dates that follow it.
+
+## DEMHS moved, and a gone page now goes missing (2026-12-01)
+
+Found by the page usability scan (14.2): all seven `ct_demhs` pages under `/demhs/grants/` answered 404, and had for
+days, while the daily runs showed 7 fetched, 0 missing. The cause was the shared reader: `HandListConnector.fetch`
+treated any HTTP error as a bad day and served the stored copy, so a page the site had removed passed as read.
+
+- **Where they went**: DEMHS's own Topics A-Z (`/demhs/topics-a-z`) links each program at
+  `/demhs/demhs-archive/grants/<the same slug>`. All seven answer 200, and their text parses to exactly the stored
+  records (`parse_page` then `normalize` on the new pages and on the fixtures: no field differs). `PAGES` now points
+  there; `source_id`s are unchanged, so history, stars and feeds carry on. The first run logs 7 `changed` (the
+  `source_url` only); the second, none.
+- **"Archive" in the path is the agency's word.** DEMHS (now under DESPP, `portal.ct.gov/demhs` redirects to
+  `/despp/services/emergency-management-and-homeland-security`) files these pages as an archive, which may mean they
+  are no longer kept current. The records were already `unknown`; nothing about status changes. If the archive pages
+  disappear or a new grants page appears, repoint again.
+- **The rule, in `connectors/hand_list.py`**: a 404 or 410 skips the slug, so its records go missing (counted in the
+  run's `missing_count`, `resolve_missing` reads them `unknown`); a timeout, a connection error or a 5xx still falls back
+  to the stored copy. Test: `tests/test_connecticut.py::test_a_page_the_site_says_is_gone_is_not_read_from_the_stored_copy`.
+  `measure_fixtures.py`: only the seven DEMHS hashes move (the URL), 314 of 321 unchanged.
