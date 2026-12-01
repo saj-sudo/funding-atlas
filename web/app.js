@@ -612,8 +612,8 @@
       else silent.push(BURDEN_SILENT[it[0]]);
     });
     if (attach) need.push(burdenQuote('A list of ' + (+attach[4]) + ' required attachments', attach));
-    var said = 'Read from the source’s page' + (b.guide ? ' and its guide' : '') + ' on ' + fmtDate(b.read_on, true) + '. ' +
-      (b.checked ? 'Checked by a person on ' + fmtDate(b.checked, true) + '.' : 'Not yet checked by a person.');
+    // the date and how it was read; who coded it and how it was checked is in the method (Saj, 2026-12-01)
+    var said = 'Read from the source’s page' + (b.guide ? ' and its guide' : '') + ' on ' + fmtDate(b.read_on, true) + '.';
     var method = DATA.repo_url ? ' <a href="' + h(DATA.repo_url) + '/blob/main/docs/burden/method.md">How this was read</a>' : '';
     return '<div class="burden">' +
       '<p class="muted small">' + h(said) + method + '</p>' +

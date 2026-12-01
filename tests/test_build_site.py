@@ -1077,7 +1077,7 @@ def test_what_applying_takes(conn):
         site = build_site.build(conn, generated_at=GEN)
         got = next(p for p in site["states"]["MD"]["programs"] if p["id"] == coded["id"])
         b = got["burden"]
-        assert b["read_on"] == "2026-12-01" and b["guide"] is True and b["checked"] == build_site.BURDEN_CHECKED
+        assert b["read_on"] == "2026-12-01" and b["guide"] is True and "checked" not in b
         assert [it[0] for it in b["items"]] == list(build_site.BURDEN_SHOWN)          # ta_offered left out, fixed order
         assert b["items"][0] == ["resolution", "yes", "A resolution must accompany the application.", "https://x/g.pdf", None]
         assert ["match", "yes", "A 25% match is required.", "https://x/g.pdf", 25] in b["items"]
@@ -1088,7 +1088,8 @@ def test_what_applying_takes(conn):
         conn.execute("DELETE FROM program_burden")
         conn.execute("DELETE FROM burden_program")
     app_js = (build_site.WEB / "app.js").read_text(encoding="utf-8")
-    assert "sect('What applying takes', burdenHtml(p))" in app_js and "Not yet checked by a person." in app_js
+    assert "sect('What applying takes', burdenHtml(p))" in app_js and "How this was read" in app_js
+    assert "checked by a person" not in app_js.lower()
 
 
 def test_burden_absent_tables_build():

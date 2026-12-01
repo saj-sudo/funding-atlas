@@ -50,11 +50,6 @@ REPO_URL = "https://github.com/saj-sudo/funding-atlas"
 # The day scripts/a11y/audit.js last ran clean bar the stated exception (2026-11-29; rerun 2026-12-01 with a coded
 # program page added, 218 checks); the accessibility page prints it. Change it only after running the audit again on a build.
 A11Y_TESTED = "2026-12-01"
-# What applying takes (2026-12-01): the burden index's codes are shown on the 44 coded programs with a label saying no
-# person has checked them. Set this to the date Saj's spot-check is recorded (docs/burden/spotcheck_2026-12.md) and
-# the label says so instead.
-BURDEN_CHECKED: str | None = None
-BURDEN_METHOD_URL = REPO_URL + "/blob/main/docs/burden/method.md"
 SHARE_IMAGE = SITE_URL + "share.png"   # web/share.png, 1200 by 630, from docs/design/share_image.html (13.23)
 SHARE_ALT = "Funding Atlas: open public funding for local governments, by state."
 # The mark (2026-11-28, Saj's pick C1 of mark C): one tile filled from the bottom, solid below and hatched above, the
@@ -341,7 +336,7 @@ BURDEN_SHOWN = ("resolution", "plans_reports", "match", "pre_application", "port
 def load_burden(conn: sqlite3.Connection, ids: set[int]) -> dict[int, dict[str, Any]]:
     """What applying takes, for the programs the burden index coded (migration 0014, docs/burden/method.md).
 
-    {program_id: {"read_on", "checked", "guide": bool, "items": [[item, code, quote, quote_url, value], ...]}} in
+    {program_id: {"read_on", "guide": bool, "items": [[item, code, quote, quote_url, value], ...]}} in
     BURDEN_SHOWN order. Empty when the database has no burden tables (a database older than 0014)."""
     if not ids or not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'program_burden'").fetchone():
         return {}
@@ -359,7 +354,7 @@ def load_burden(conn: sqlite3.Connection, ids: set[int]) -> dict[int, dict[str, 
     for pid, read_on, guide_url, item, code, words, quote_url, value in rows:
         if item not in order:
             continue
-        entry = out.setdefault(pid, {"read_on": read_on, "checked": BURDEN_CHECKED, "guide": bool(guide_url), "items": []})
+        entry = out.setdefault(pid, {"read_on": read_on, "guide": bool(guide_url), "items": []})
         entry["items"].append([item, code, words, quote_url, value])
     for entry in out.values():
         entry["items"].sort(key=lambda it: order[it[0]])
