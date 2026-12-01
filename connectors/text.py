@@ -258,6 +258,10 @@ PORTAL_CATEGORIES: dict[str, tuple[str, ...]] = {
     "roads and bridges": ("transportation",), "behavioral health": ("health",),
     "law enforcement and public safety": ("public_safety",), "emergency": ("public_safety",),
     "corrections": ("public_safety",), "judicial": ("public_safety",),
+    # Washington FundHub's sectors (2026-12-01); Resilience, Climate, Environmental Justice, Agriculture, Manufacturing,
+    # Technology and Home & Vehicle Upgrades name none of ours and fall to `other`
+    "energy efficiency": ("energy",), "buildings and infrastructure": ("infrastructure",),
+    "land and water management": ("water",), "hazard and emergency management": ("public_safety",),
 }
 
 

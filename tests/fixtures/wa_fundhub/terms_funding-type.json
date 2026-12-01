@@ -1,0 +1,42 @@
+[
+ {
+  "id": 13,
+  "name": "Competition",
+  "slug": "competition"
+ },
+ {
+  "id": 14,
+  "name": "Cooperative Agreement",
+  "slug": "cooperative-agreement"
+ },
+ {
+  "id": 6,
+  "name": "Grant",
+  "slug": "grant"
+ },
+ {
+  "id": 17,
+  "name": "Incentive",
+  "slug": "incentive"
+ },
+ {
+  "id": 15,
+  "name": "Loan",
+  "slug": "loan"
+ },
+ {
+  "id": 16,
+  "name": "Rebate",
+  "slug": "rebate"
+ },
+ {
+  "id": 77,
+  "name": "Request For Information",
+  "slug": "request-for-information"
+ },
+ {
+  "id": 67,
+  "name": "Request For Proposal",
+  "slug": "request-for-proposal"
+ }
+]

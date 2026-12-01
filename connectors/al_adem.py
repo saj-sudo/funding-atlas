@@ -5,8 +5,8 @@ title is the page's `h1` (in the banner, outside `<main>`). Three records: the S
 Drinking Water loan funds, described together on one page), the Alabama Recycling Fund grants (the "Recycling Grants"
 section of the Recycling Program page; the rest of that page is facility regulation and is cut away as tails of the split,
 while the "Recycling Announcements" list above it dates the round and stays), and the Section 319(h) nonpoint source grant.
-Status table and field mapping are the agency-page table in `connectors/hand_list.py`. ADECA (CDBG, LWCF, RTP) is not read:
-its robots.txt disallows `ClaudeBot`. See docs/connectors/alabama.md.
+Status table and field mapping are the agency-page table in `connectors/hand_list.py`. ADECA (CDBG, LWCF, RTP) is read by
+`al_adeca` since 2026-12-01 (the robots rule). See docs/connectors/alabama.md.
 """
 
 from __future__ import annotations

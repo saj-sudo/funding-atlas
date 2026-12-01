@@ -1,0 +1,610 @@
+url,rule,impact,nodes,wcag21,tags
+https://www.dot.state.al.us/programs/ATRIPII.html,list,serious,2,1,wcag131 wcag2a
+https://www.dot.state.al.us/programs/IndustrialAccessProgram.html,list,serious,1,1,wcag131 wcag2a
+https://dps.arkansas.gov/emergency-management/adem/grants-funding/hazard-mitigation-grants/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://dps.arkansas.gov/emergency-management/adem/grants-funding/hazard-mitigation-grants/,frame-title,serious,1,1,wcag2a wcag412
+https://dps.arkansas.gov/emergency-management/adem/grants-funding/hazard-mitigation-grant-program/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://dps.arkansas.gov/emergency-management/adem/grants-funding/homeland-security-grant-program/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://www.arkansasedc.com/community-resources/community-development-block-grant,aria-required-parent,critical,94,1,wcag131 wcag2a
+https://www.arkansasedc.com/community-resources/community-development-block-grant,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.arkansasedc.com/community-resources/community-development-block-grant,link-in-text-block,serious,5,1,wcag141 wcag2a
+https://www.arkansasedc.com/community-resources/community-development-block-grant,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://www.arkansasedc.com/community-resources/community-development-block-grant,list,serious,16,1,wcag131 wcag2a
+https://www.arkansasedc.com/community-resources/community-development-block-grant,nested-interactive,serious,4,1,wcag2a wcag412
+https://www.arkansasedc.com/community-resources/community-development-block-grant,target-size,serious,2,0,wcag22aa wcag258
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,aria-required-parent,critical,94,1,wcag131 wcag2a
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,list,serious,16,1,wcag131 wcag2a
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.arkansasedc.com/community-resources/arkansas-site-development-program,target-size,serious,2,0,wcag22aa wcag258
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,aria-required-parent,critical,94,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,link-in-text-block,serious,3,1,wcag141 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,list,serious,16,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-services-block-grant,target-size,serious,2,0,wcag22aa wcag258
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-community-grant,aria-required-parent,critical,94,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-community-grant,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-community-grant,list,serious,16,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-community-grant,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.arkansasedc.com/Rural-Services/division/grants/rural-community-grant,target-size,serious,2,0,wcag22aa wcag258
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,aria-required-parent,critical,94,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,list,serious,16,1,wcag131 wcag2a
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.arkansasedc.com/Rural-Services/division/grants/wildlife-education-grant,target-size,serious,2,0,wcag22aa wcag258
+https://adpht.arkansas.gov/office-of-outdoor-recreation/arkansas-outdoor-grants/fun-park-grants/,list,serious,2,1,wcag131 wcag2a
+https://adpht.arkansas.gov/office-of-outdoor-recreation/arkansas-outdoor-grants/matching-grants/,list,serious,2,1,wcag131 wcag2a
+https://adpht.arkansas.gov/office-of-outdoor-recreation/arkansas-outdoor-grants/trails-grants/,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/competitive-LWCF-grants,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/competitive-LWCF-grants,nested-interactive,serious,8,1,wcag2a wcag412
+https://azstateparks.com/competitive-LWCF-grants,svg-img-alt,serious,3,1,wcag111 wcag2a
+https://azstateparks.com/competitive-LWCF-grants,target-size,serious,3,0,wcag22aa wcag258
+https://azstateparks.com/off-highway-vehicle-fund-grants,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/off-highway-vehicle-fund-grants,nested-interactive,serious,3,1,wcag2a wcag412
+https://azstateparks.com/off-highway-vehicle-fund-grants,svg-img-alt,serious,3,1,wcag111 wcag2a
+https://azstateparks.com/off-highway-vehicle-fund-grants,target-size,serious,3,0,wcag22aa wcag258
+https://azstateparks.com/recreational-trails-program-grants,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/recreational-trails-program-grants,svg-img-alt,serious,3,1,wcag111 wcag2a
+https://azstateparks.com/recreational-trails-program-grants,target-size,serious,3,0,wcag22aa wcag258
+https://azstateparks.com/lwcf-grants,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/lwcf-grants,nested-interactive,serious,7,1,wcag2a wcag412
+https://azstateparks.com/lwcf-grants,svg-img-alt,serious,3,1,wcag111 wcag2a
+https://azstateparks.com/lwcf-grants,target-size,serious,3,0,wcag22aa wcag258
+https://azstateparks.com/route-66-historic-revitalization-grant,list,serious,1,1,wcag131 wcag2a
+https://azstateparks.com/route-66-historic-revitalization-grant,svg-img-alt,serious,3,1,wcag111 wcag2a
+https://azstateparks.com/route-66-historic-revitalization-grant,target-size,serious,3,0,wcag22aa wcag258
+https://portal.ct.gov/doh/doh-1/programs/small-cities-program,target-size,serious,1,0,wcag22aa wcag258
+https://deldot.gov/Programs/srts/index.shtml,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://deldot.gov/Programs/srts/index.shtml,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://deldot.gov/Programs/srts/index.shtml,target-size,serious,10,0,wcag22aa wcag258
+https://deldot.gov/Programs/tap/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://deldot.gov/Programs/tap/,frame-title,serious,1,1,wcag2a wcag412
+https://deldot.gov/Programs/tap/,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://deldot.gov/Programs/tap/,target-size,serious,10,0,wcag22aa wcag258
+https://dema.delaware.gov/about/grants/index.shtml?dc=preparednessgrants#EMPG,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dema.delaware.gov/recovery/individualAssistance/,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.fema.gov/grants/mitigation/learn/building-resilient-infrastructure-communities,target-size,serious,1,0,wcag22aa wcag258
+https://www.fema.gov/grants/mitigation/learn/pre-disaster/fy24-congressionally-directed-spending,target-size,serious,1,0,wcag22aa wcag258
+https://www.fema.gov/grants/mitigation/learn/hazard-mitigation,target-size,serious,1,0,wcag22aa wcag258
+https://dema.delaware.gov/about/grants/index.shtml?dc=preparednessgrants#NSGP,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dema.delaware.gov/recovery/publicAssistance/,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.fema.gov/grants/mitigation/learn/flood-mitigation-assistance,target-size,serious,1,0,wcag22aa wcag258
+https://dema.delaware.gov/about/grants/index.shtml?dc=preparednessgrants#HSGP,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dema.delaware.gov/about/grants/index.shtml?dc=preparednessgrants#SLCGP,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/land-conservation/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/planning-advances/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/estuary-programs/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/asset-management/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/asset-management/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/asset-management/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/asset-management/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/asset-management/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/asset-management/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/asset-management/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/surface-water-planning-grants/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/septic-rehabilitation/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/water-quality-improvement/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/stormwater-infrastructure/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/wastewater-treatment/,target-size,serious,4,0,wcag22aa wcag258
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,aria-allowed-attr,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,aria-required-children,critical,4,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,color-contrast,serious,1,1,wcag143 wcag2aa
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,label,critical,1,1,wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,link-name,serious,8,1,wcag244 wcag2a wcag412
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,listitem,serious,40,1,wcag131 wcag2a
+https://dnrec.delaware.gov/environmental-finance/non-point-source-funding/,target-size,serious,4,0,wcag22aa wcag258
+https://floridadep.gov/wra/wra/content/wastewater-grant-program,frame-title,serious,1,1,wcag2a wcag412
+https://www.dosgrants.com/Program,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.dosgrants.com/Program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dosgrants.com/Program,link-in-text-block,serious,3,1,wcag141 wcag2a
+https://www.dosgrants.com/Program,link-name,serious,5,1,wcag244 wcag2a wcag412
+https://dca.georgia.gov/financing-tools/small-business/downtown-development-revolving-loan-fund-ddrlf,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/immediate-threat-and-danger,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/immediate-threat-and-danger,target-size,serious,145,0,wcag22aa wcag258
+https://dca.georgia.gov/affordable-housing/housing-development/home-investment-partnerships-program-home/community-home,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/onegeorgia-authority/equity-fund/workforce-housing-initiative,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/annual-cdbg-competition,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/annual-cdbg-competition,target-size,serious,145,0,wcag22aa wcag258
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/redevelopment-fund,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/onegeorgia-authority/equity-fund,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dca.georgia.gov/financing-tools/infrastructure/onegeorgia-authority/equity-fund,target-size,serious,146,0,wcag22aa wcag258
+https://dca.georgia.gov/financing-tools/infrastructure/community-development-block-grants-cdbg/employment-incentive-program,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1791572458039|Opportunity,color-contrast,serious,10,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1791572458039|Opportunity,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1791572458039|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1791572458039|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1777929662433|Opportunity,color-contrast,serious,9,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1777929662433|Opportunity,link-in-text-block,serious,3,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1777929662433|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1777929662433|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1789654310577|Opportunity,color-contrast,serious,14,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1789654310577|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1789654310577|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1790789288236|Opportunity,color-contrast,serious,7,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1790789288236|Opportunity,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1790789288236|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1790789288236|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1795022239878|Opportunity,color-contrast,serious,11,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1795022239878|Opportunity,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1795022239878|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1776272416221|Opportunity,color-contrast,serious,10,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1776272416221|Opportunity,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1776272416221|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1776272416221|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1506540313360|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1506540313360|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1506540313360|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1745428254219|Opportunity,color-contrast,serious,6,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1745428254219|Opportunity,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1745428254219|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1745428254219|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1785440283039|Opportunity,color-contrast,serious,12,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1785440283039|Opportunity,link-in-text-block,serious,3,1,wcag141 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1785440283039|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1785440283039|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1505139540371|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1505139540371|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.iowagrants.gov/viewStorefrontOpportunity.do?OIDString=1505139540371|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://il.amplifund.com/Public/Opportunities/Details/d0e57dda-c91f-4b43-b28d-69e9180e2c52,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://il.amplifund.com/Public/Opportunities/Details/baa5b77a-2c30-47b5-b01a-098252911e29,target-size,serious,4,0,wcag22aa wcag258
+https://il.amplifund.com/Public/Opportunities/Details/09596b7a-10d5-4fa6-b958-492f4c9556ce,target-size,serious,4,0,wcag22aa wcag258
+https://il.amplifund.com/Public/Opportunities/Details/ac0984e2-4d9d-497e-82c1-ec28233889c4,color-contrast,serious,1,1,wcag143 wcag2aa
+https://omb.illinois.gov/public/gata/csfa/Opportunity.aspx?nofo=4355,html-has-lang,serious,1,1,wcag2a wcag311
+https://omb.illinois.gov/public/gata/csfa/Opportunity.aspx?nofo=4338,html-has-lang,serious,1,1,wcag2a wcag311
+https://www.in.gov/ocra/cdbg/cdbg-construction-grants,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.in.gov/ocra/bscc,image-alt,critical,1,1,wcag111 wcag2a
+https://www.in.gov/ocra/cdbg/planning-grants,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.in.gov/ocra/cdbg/owner-occupied-rehabilitation-program,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://www.in.gov/ocra/cdbg/owner-occupied-rehabilitation-program,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/water-sewer/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/water-sewer/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/small-grants/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/small-grants/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/commercial-rehab/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/commercial-rehab/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/blueprint-to-build/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/blueprint-to-build/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/urgent-need/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/urgent-need/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/youth-job-training/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/youth-job-training/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/regional-water/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/regional-water/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/economic-development/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/economic-development/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/large-grants/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/large-grants/,select-name,critical,2,1,wcag2a wcag412
+https://www.kansascommerce.gov/cdbg/housing/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.kansascommerce.gov/cdbg/housing/,select-name,critical,2,1,wcag2a wcag412
+https://dlg.ky.gov/grants/federal/rhp/Pages/default.aspx,target-size,serious,1,0,wcag22aa wcag258
+https://kia.ky.gov/FinancialAssistance/Pages/Cleaner-Water-Program-Grant.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Cleaner-Water-Program-Grant.aspx,color-contrast,serious,10,1,wcag143 wcag2aa
+https://kia.ky.gov/FinancialAssistance/Pages/Cleaner-Water-Program-Grant.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-C---Governmental.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-C---Governmental.aspx,color-contrast,serious,10,1,wcag143 wcag2aa
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-C---Governmental.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-F---Drinking-Water.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-F---Drinking-Water.aspx,color-contrast,serious,10,1,wcag143 wcag2aa
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-F---Drinking-Water.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-B---Infrastructure.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-B---Infrastructure.aspx,color-contrast,serious,10,1,wcag143 wcag2aa
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-B---Infrastructure.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-A---Wastewater.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-A---Wastewater.aspx,color-contrast,serious,10,1,wcag143 wcag2aa
+https://kia.ky.gov/FinancialAssistance/Pages/Fund-A---Wastewater.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://transportation.ky.gov/LocalPrograms/Pages/CMAQ.aspx,label,critical,1,1,wcag2a wcag412
+https://transportation.ky.gov/LocalPrograms/Pages/CMAQ.aspx,target-size,serious,4,0,wcag22aa wcag258
+https://transportation.ky.gov/LocalPrograms/Pages/TAP.aspx,target-size,serious,6,0,wcag22aa wcag258
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#real-estate-services,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#real-estate-services,list,serious,1,1,wcag131 wcag2a
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#brownfields-funding,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#brownfields-funding,list,serious,1,1,wcag131 wcag2a
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#tdi-equity-investment-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.massdevelopment.com/products-and-services/community-development/grant-programs/#tdi-equity-investment-program,list,serious,1,1,wcag131 wcag2a
+https://dnr.maryland.gov/forests/Pages/programapps/forestlegacy.aspx,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://dnr.maryland.gov/forests/Pages/programapps/forestlegacy.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/forests/Pages/programapps/forestlegacy.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/forests/Pages/fire/otheragencies-rcfp.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/forests/Pages/fire/otheragencies-rcfp.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/forests/Pages/fire/otheragencies-rcfp.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/boating/Pages/pumpout/grants.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/boating/Pages/pumpout/grants.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/boating/Pages/pumpout/grants.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/ccs/Pages/funding/intechfund.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/ccs/Pages/funding/intechfund.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/ccs/Pages/funding/grantsgateway.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/ccs/Pages/funding/grantsgateway.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/ccs/Pages/funding/grantsgateway.aspx,link-name,serious,3,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/ccs/Pages/funding/grantsgateway.aspx,list,serious,3,1,wcag131 wcag2a
+https://dnr.maryland.gov/wildlife/Pages/habitat/milo.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/wildlife/Pages/habitat/milo.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/wildlife/Pages/habitat/milo.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/land/Pages/crep.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/land/Pages/crep.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/land/Pages/crep.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://dnr.maryland.gov/met/Pages/Grant-EE-CI-CU.aspx,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://dnr.maryland.gov/met/Pages/tax_benefits.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/land/Pages/RuralLegacy/home.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://dnr.maryland.gov/land/Pages/RuralLegacy/home.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://dnr.maryland.gov/land/Pages/RuralLegacy/home.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_ws.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_ws.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_ws.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_enr.aspx,aria-prohibited-attr,serious,2,1,wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_enr.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/water/WQFA/Pages/wqfa_enr.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,link-name,serious,4,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,list,serious,6,1,wcag131 wcag2a
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,listitem,serious,1,1,wcag131 wcag2a
+https://mde.maryland.gov/programs/Water/BayRestorationFund/OnsiteDisposalSystems/Pages/index.aspx,target-size,serious,1,0,wcag22aa wcag258
+https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx,color-contrast,serious,1,1,wcag143 wcag2aa
+https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/water/WQFA/Pages/index.aspx,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/water_quality_fund.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/water_quality_fund.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/water/WQFA/Pages/water_quality_fund.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/drinking_water_fund.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/water/WQFA/Pages/drinking_water_fund.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/water/WQFA/Pages/drinking_water_fund.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mde.maryland.gov/programs/Water/StormwaterManagementProgram/Pages/floodmgmt.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mde.maryland.gov/programs/Water/StormwaterManagementProgram/Pages/floodmgmt.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mde.maryland.gov/programs/Water/StormwaterManagementProgram/Pages/floodmgmt.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mdem.maryland.gov/Pages/rlf-fund.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mdem.maryland.gov/Pages/rlf-fund.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mdem.maryland.gov/Pages/rlf-fund.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mdem.maryland.gov/Pages/Nonprofit-Security-Grant-Program.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mdem.maryland.gov/Pages/Nonprofit-Security-Grant-Program.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mdem.maryland.gov/Pages/Nonprofit-Security-Grant-Program.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mdem.maryland.gov/community/Pages/Public-Assistance-Program.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mdem.maryland.gov/community/Pages/Public-Assistance-Program.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mdem.maryland.gov/community/Pages/Public-Assistance-Program.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mdem.maryland.gov/community/Pages/Mitigation.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://mdem.maryland.gov/community/Pages/Mitigation.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://mdem.maryland.gov/community/Pages/Mitigation.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.mdot.maryland.gov/tso/pages/Index.aspx?PageId=217,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.mdot.maryland.gov/tso/pages/Index.aspx?PageId=28,aria-required-children,critical,1,1,wcag131 wcag2a
+https://www.mdot.maryland.gov/tso/pages/Index.aspx?PageId=28,nested-interactive,serious,7,1,wcag2a wcag412
+https://energy.maryland.gov/Pages/MegawattsForMaryland.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/Pages/MegawattsForMaryland.aspx,color-contrast,serious,2,1,wcag143 wcag2aa
+https://energy.maryland.gov/Pages/MegawattsForMaryland.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/Pages/MegawattsForMaryland.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/Pages/MegawattsForMaryland.aspx,list,serious,1,1,wcag131 wcag2a
+https://energy.maryland.gov/Pages/Commercial%26CommunityBuildingsGrantProgram.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/Pages/Commercial%26CommunityBuildingsGrantProgram.aspx,color-contrast,serious,2,1,wcag143 wcag2aa
+https://energy.maryland.gov/Pages/Commercial%26CommunityBuildingsGrantProgram.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/Pages/Commercial%26CommunityBuildingsGrantProgram.aspx,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/Pages/Commercial%26CommunityBuildingsGrantProgram.aspx,target-size,serious,1,0,wcag22aa wcag258
+https://energy.maryland.gov/business/Pages/Maryland-RISE.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/business/Pages/Maryland-RISE.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/business/Pages/Maryland-RISE.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/business/Pages/Commercial-Solar.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/business/Pages/Commercial-Solar.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/business/Pages/Commercial-Solar.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/residential/Pages/MDGroundSourceHeatPump.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/residential/Pages/MDGroundSourceHeatPump.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/residential/Pages/MDGroundSourceHeatPump.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/Pages/ElectrifyingCommunityBuildings.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/Pages/ElectrifyingCommunityBuildings.aspx,color-contrast,serious,2,1,wcag143 wcag2aa
+https://energy.maryland.gov/Pages/ElectrifyingCommunityBuildings.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/Pages/ElectrifyingCommunityBuildings.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/govt/Pages/janeelawton.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/govt/Pages/janeelawton.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/govt/Pages/janeelawton.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/govt/Pages/smartenergycommunities.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/govt/Pages/smartenergycommunities.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/govt/Pages/smartenergycommunities.aspx,list,serious,3,1,wcag131 wcag2a
+https://energy.maryland.gov/Pages/ResidentialEnergyEquity.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/Pages/ResidentialEnergyEquity.aspx,color-contrast,serious,2,1,wcag143 wcag2aa
+https://energy.maryland.gov/Pages/ResidentialEnergyEquity.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/Pages/ResidentialEnergyEquity.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://energy.maryland.gov/Pages/ResidentialEnergyEquity.aspx,list,serious,1,1,wcag131 wcag2a
+https://energy.maryland.gov/transportation/Pages/incentives_evserebate.aspx,aria-prohibited-attr,serious,1,1,wcag2a wcag412
+https://energy.maryland.gov/transportation/Pages/incentives_evserebate.aspx,color-contrast,serious,2,1,wcag143 wcag2aa
+https://energy.maryland.gov/transportation/Pages/incentives_evserebate.aspx,image-alt,critical,1,1,wcag111 wcag2a
+https://energy.maryland.gov/transportation/Pages/incentives_evserebate.aspx,link-in-text-block,serious,6,1,wcag141 wcag2a
+https://energy.maryland.gov/transportation/Pages/incentives_evserebate.aspx,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://ded.mo.gov/programs/community/community-development-block-grants-competitive-cycle,target-size,serious,1,0,wcag22aa wcag258
+https://ded.mo.gov/programs/community/community-development-block-grants-economic-development,target-size,serious,1,0,wcag22aa wcag258
+https://ded.mo.gov/programs/community/community-development-block-grants-waterwastewater,target-size,serious,1,0,wcag22aa wcag258
+https://ded.mo.gov/programs/community/community-development-block-grants-emergency-long-term-recovery,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/multipurpose-water-resource-program-fund,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/energy/financial-assistance-opportunities/loans,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/drinking-water-state-revolving-fund-dwsrf-engineering-report-grants,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/clean-drinking-water-small-borrower-loan,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/section-319-nonpoint-source-subgrants,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/energy/financial-assistance-opportunities/audit-reimbursements,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/clean-water-state-revolving-fund-cwsrf-integrated-management-plan-grants,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/clean-water-state-revolving-fund-cwsrf-regionalization-incentive-grant,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/drinking-water-state-revolving-fund-dwsrf-lead-service-line,target-size,serious,1,0,wcag22aa wcag258
+https://dnr.mo.gov/water/financial-assistance-opportunities/source-water-protection-project-grant,target-size,serious,1,0,wcag22aa wcag258
+https://www.modot.org/transportation-alternatives-program-tap,button-name,critical,2,1,wcag2a wcag412
+https://www.modot.org/transportation-alternatives-program-tap,color-contrast,serious,1,1,wcag143 wcag2aa
+https://www.modot.org/partnership-development,button-name,critical,2,1,wcag2a wcag412
+https://www.modot.org/partnership-development,color-contrast,serious,3,1,wcag143 wcag2aa
+https://mostateparks.com/page/grant-opportunities,color-contrast,serious,2,1,wcag143 wcag2aa
+https://mostateparks.com/page/grant-opportunities,link-in-text-block,serious,8,1,wcag141 wcag2a
+https://mostateparks.com/page/grant-opportunities,target-size,serious,6,0,wcag22aa wcag258
+https://mostateparks.com/page/missouri-state-parks-bus-grant-program,color-contrast,serious,7,1,wcag143 wcag2aa
+https://mostateparks.com/page/missouri-state-parks-bus-grant-program,link-in-text-block,serious,3,1,wcag141 wcag2a
+https://mostateparks.com/page/missouri-state-parks-bus-grant-program,target-size,serious,1,0,wcag22aa wcag258
+https://mostateparks.com/page/recreational-trails-program-rtp-grants,color-contrast,serious,2,1,wcag143 wcag2aa
+https://mostateparks.com/page/recreational-trails-program-rtp-grants,link-in-text-block,serious,2,1,wcag141 wcag2a
+https://mostateparks.com/page/recreational-trails-program-rtp-grants,target-size,serious,3,0,wcag22aa wcag258
+https://mostateparks.com/page/state-historic-preservation-office/historic-preservation-fund-grants,color-contrast,serious,2,1,wcag143 wcag2aa
+https://mostateparks.com/page/state-historic-preservation-office/historic-preservation-fund-grants,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://mostateparks.com/page/state-historic-preservation-office/historic-preservation-fund-grants,target-size,serious,5,0,wcag22aa wcag258
+https://mostateparks.com/basic-page/land-and-water-conservation-fund-lwcf-grants,color-contrast,serious,16,1,wcag143 wcag2aa
+https://mostateparks.com/basic-page/land-and-water-conservation-fund-lwcf-grants,link-in-text-block,serious,117,1,wcag141 wcag2a
+https://mostateparks.com/basic-page/land-and-water-conservation-fund-lwcf-grants,target-size,serious,1,0,wcag22aa wcag258
+https://sema.dps.mo.gov/programs/mitigation_management.php,color-contrast,serious,1,1,wcag143 wcag2aa
+https://sema.dps.mo.gov/programs/mitigation_management.php,target-size,serious,27,0,wcag22aa wcag258
+https://sema.dps.mo.gov/programs/state_public_assistance.php,color-contrast,serious,1,1,wcag143 wcag2aa
+https://sema.dps.mo.gov/programs/state_public_assistance.php,target-size,serious,14,0,wcag22aa wcag258
+https://sema.dps.mo.gov/programs/empg.php,color-contrast,serious,1,1,wcag143 wcag2aa
+https://sema.dps.mo.gov/programs/empg.php,target-size,serious,14,0,wcag22aa wcag258
+https://sema.dps.mo.gov/programs/mdag/index.html,color-contrast,serious,1,1,wcag143 wcag2aa
+https://sema.dps.mo.gov/programs/mdag/index.html,target-size,serious,14,0,wcag22aa wcag258
+https://mississippi.org/community-resources/incentives/,button-name,critical,1,1,wcag2a wcag412
+https://mississippi.org/community-resources/incentives/,color-contrast,serious,8,1,wcag143 wcag2aa
+https://mississippi.org/community-resources/incentives/,html-has-lang,serious,1,1,wcag2a wcag311
+https://mississippi.org/community-resources/incentives/,select-name,critical,1,1,wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908433475|Opportunity,color-contrast,serious,11,1,wcag143 wcag2aa
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908433475|Opportunity,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908433475|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908433475|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784906209056|Opportunity,color-contrast,serious,14,1,wcag143 wcag2aa
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784906209056|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784906209056|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816537443|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816537443|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816537443|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816166316|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816166316|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793816166316|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1789489787964|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1789489787964|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1789489787964|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1781794293903|Opportunity,color-contrast,serious,7,1,wcag143 wcag2aa
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1781794293903|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1781794293903|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908515548|Opportunity,color-contrast,serious,8,1,wcag143 wcag2aa
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908515548|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtagr.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1784908515548|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793815809003|Opportunity,color-contrast,serious,5,1,wcag143 wcag2aa
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793815809003|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1793815809003|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1794601140369|Opportunity,color-contrast,serious,9,1,wcag143 wcag2aa
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1794601140369|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1794601140369|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1790363929890|Opportunity,color-contrast,serious,11,1,wcag143 wcag2aa
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1790363929890|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://mtfwp.webgrantscloud.com/viewStorefrontOpportunity.do?OIDString=1790363929890|Opportunity,meta-refresh,critical,1,1,wcag221 wcag2a
+https://www.des.nd.gov/recovery-mitigation/unified-hazard-mitigation-grant-assistance,aria-required-children,critical,1,1,wcag131 wcag2a
+https://www.des.nd.gov/recovery-mitigation/unified-hazard-mitigation-grant-assistance,target-size,serious,3,0,wcag22aa wcag258
+https://www.des.nd.gov/recovery-mitigation/public-assistance,aria-required-children,critical,1,1,wcag131 wcag2a
+https://www.des.nd.gov/recovery-mitigation/public-assistance,target-size,serious,3,0,wcag22aa wcag258
+https://grants.nd.gov/viewStorefrontOpportunity.do?OIDString=1781617792015|Opportunity,color-contrast,serious,9,1,wcag143 wcag2aa
+https://grants.nd.gov/viewStorefrontOpportunity.do?OIDString=1781617792015|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://grants.nd.gov/viewStorefrontOpportunity.do?OIDString=1751307700421|Opportunity,color-contrast,serious,9,1,wcag143 wcag2aa
+https://grants.nd.gov/viewStorefrontOpportunity.do?OIDString=1751307700421|Opportunity,link-in-text-block,serious,4,1,wcag141 wcag2a
+https://grants.nd.gov/viewStorefrontOpportunity.do?OIDString=1751307700421|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://opportunity.nebraska.gov/programs/housing/rcrp/,button-name,critical,1,1,wcag2a wcag412
+https://opportunity.nebraska.gov/programs/housing/rcrp/,color-contrast,serious,2,1,wcag143 wcag2aa
+https://opportunity.nebraska.gov/programs/housing/rcrp/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://opportunity.nebraska.gov/programs/community/cdbg/,color-contrast,serious,2,1,wcag143 wcag2aa
+https://opportunity.nebraska.gov/programs/community/cdbg/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://opportunity.nebraska.gov/programs/community/cccff/,button-name,critical,2,1,wcag2a wcag412
+https://opportunity.nebraska.gov/programs/community/cccff/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://opportunity.nebraska.gov/programs/community/cccff/,image-alt,critical,1,1,wcag111 wcag2a
+https://opportunity.nebraska.gov/programs/community/cccff/,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://opportunity.nebraska.gov/programs/community/cccff/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://opportunity.nebraska.gov/programs/community/cccff/,target-size,serious,5,0,wcag22aa wcag258
+https://opportunity.nebraska.gov/programs/business/sbdf/,button-name,critical,1,1,wcag2a wcag412
+https://opportunity.nebraska.gov/programs/business/sbdf/,color-contrast,serious,2,1,wcag143 wcag2aa
+https://opportunity.nebraska.gov/programs/business/sbdf/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://opportunity.nebraska.gov/programs/housing/nahtf/,color-contrast,serious,2,1,wcag143 wcag2aa
+https://opportunity.nebraska.gov/programs/housing/nahtf/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://dot.nebraska.gov/public-transit/funding-applications/,label,critical,1,1,wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514590224|Opportunity,color-contrast,serious,10,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514590224|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514590224|Opportunity,target-size,serious,1,0,wcag22aa wcag258
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1664806768714|Opportunity,color-contrast,serious,14,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1664806768714|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1791373846885|Opportunity,color-contrast,serious,19,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1791373846885|Opportunity,link-in-text-block,serious,7,1,wcag141 wcag2a
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1791373846885|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1734367207721|Opportunity,color-contrast,serious,12,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1734367207721|Opportunity,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1734367207721|Opportunity,target-size,serious,1,0,wcag22aa wcag258
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514544433|Opportunity,color-contrast,serious,11,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1792514544433|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1734375345213|Opportunity,color-contrast,serious,18,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1734375345213|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1767717177286|Opportunity,color-contrast,serious,17,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1767717177286|Opportunity,link-in-text-block,serious,6,1,wcag141 wcag2a
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1767717177286|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1767717177286|Opportunity,target-size,serious,3,0,wcag22aa wcag258
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1782839288008|Opportunity,color-contrast,serious,13,1,wcag143 wcag2aa
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1782839288008|Opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDString=1782839288008|Opportunity,target-size,serious,2,0,wcag22aa wcag258
+https://dcasage.intelligrants.com/RFPMailingRequest_List.asp,html-has-lang,serious,1,1,wcag2a wcag311
+https://dcasage.intelligrants.com/RFPMailingRequest_List.asp,image-alt,critical,17,1,wcag111 wcag2a
+https://dcasage.intelligrants.com/RFPMailingRequest_List.asp,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://www.okcommerce.gov/reporting-compliance/oklahoma-disaster-mitigation-and-recovery-matching-fund-program/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://www.okcommerce.gov/reporting-compliance/oklahoma-disaster-mitigation-and-recovery-matching-fund-program/,link-name,serious,3,1,wcag244 wcag2a wcag412
+https://www.okcommerce.gov/reporting-compliance/oklahoma-disaster-mitigation-and-recovery-matching-fund-program/,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.okcommerce.gov/reporting-compliance/oklahoma-disaster-mitigation-and-recovery-matching-fund-program/,target-size,serious,2,0,wcag22aa wcag258
+https://www.okcommerce.gov/community-development/local-governments-edos/community-development-block-grant-programs/,link-in-text-block,serious,12,1,wcag141 wcag2a
+https://www.okcommerce.gov/community-development/local-governments-edos/community-development-block-grant-programs/,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.okcommerce.gov/community-development/local-governments-edos/community-development-block-grant-programs/,nested-interactive,serious,1,1,wcag2a wcag412
+https://www.okcommerce.gov/community-development/local-governments-edos/community-development-block-grant-programs/,target-size,serious,2,0,wcag22aa wcag258
+https://www.pa.gov/grants/search/grant-details/dep/6,frame-title,serious,1,1,wcag2a wcag412
+https://www.pa.gov/grants/search/grant-details/pda/10,frame-title,serious,1,1,wcag2a wcag412
+https://www.pa.gov/grants/search/grant-details/pccd/57,frame-title,serious,1,1,wcag2a wcag412
+https://www.pa.gov/grants/search/grant-details/phmc/1,frame-title,serious,1,1,wcag2a wcag412
+https://www.sccommerce.com/incentives-grants/grants/southeast-crescent-regional-commission-scrc,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://ria.sc.gov/loans/,color-contrast,serious,7,1,wcag143 wcag2aa
+https://ria.sc.gov/grants/,color-contrast,serious,7,1,wcag143 wcag2aa
+https://ria.sc.gov/utility-viability/vip/,color-contrast,serious,3,1,wcag143 wcag2aa
+https://ria.sc.gov/utility-viability/vip/,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://danr.sd.gov/Funding/EnviromentalFunding/DrinkingWater.aspx,html-has-lang,serious,1,1,wcag2a wcag311
+https://danr.sd.gov/Funding/EnviromentalFunding/SolidWaste.aspx,link-in-text-block,serious,1,1,wcag141 wcag2a
+https://danr.sd.gov/Funding/EnviromentalFunding/Sanitary.aspx,html-has-lang,serious,1,1,wcag2a wcag311
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,color-contrast,serious,5,1,wcag143 wcag2aa
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,image-alt,critical,4,1,wcag111 wcag2a
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,label,critical,1,1,wcag2a wcag412
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,link-name,serious,10,1,wcag244 wcag2a wcag412
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://dot.sd.gov/doing-business/local-governments/transportation-economic-development-grants/,target-size,serious,30,0,wcag22aa wcag258
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,color-contrast,serious,5,1,wcag143 wcag2aa
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,image-alt,critical,4,1,wcag111 wcag2a
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,label,critical,1,1,wcag2a wcag412
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,link-name,serious,10,1,wcag244 wcag2a wcag412
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://dot.sd.gov/programs-services/programs/transportation-alternatives/,target-size,serious,19,0,wcag22aa wcag258
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,color-contrast,serious,5,1,wcag143 wcag2aa
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,image-alt,critical,4,1,wcag111 wcag2a
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,label,critical,1,1,wcag2a wcag412
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,link-name,serious,11,1,wcag244 wcag2a wcag412
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,meta-viewport,critical,1,1,wcag144 wcag2aa
+https://dot.sd.gov/doing-business/local-governments/bridge-improvement-grants/,target-size,serious,30,0,wcag22aa wcag258
+https://www.tn.gov/ecd/rural-development/tennessee-main-street/downtown-improvement-grant-program.html,color-contrast,serious,80,1,wcag143 wcag2aa
+https://www.tn.gov/ecd/rural-development/tennessee-main-street/downtown-improvement-grant-program.html,target-size,serious,121,0,wcag22aa wcag258
+https://www.tn.gov/ecd/rural-development/threestar.html,target-size,serious,7,0,wcag22aa wcag258
+https://www.tn.gov/ecd/community-development-block-grant/cdbg/cdbg-community-development-regular-round.html,target-size,serious,7,0,wcag22aa wcag258
+https://egrants.gov.texas.gov/fundingopp/page/violence-against-women-justice-and-training-program-fy2027,color-contrast,serious,33,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/violence-against-women-justice-and-training-program-fy2027,link-name,serious,2,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/project-safe-neighborhoods-grant-program-eastern-district-of-texas-fy2024,color-contrast,serious,24,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/crime-victim-notification-systems-program-fy2027,color-contrast,serious,26,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/juvenile-justice-truancy-prevention-grant-program-fy2024,color-contrast,serious,23,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/state-and-local-cybersecurity-grant-program-slcgp-assessment-and-evaluation-projects-fy-2026,color-contrast,serious,31,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/state-and-local-cybersecurity-grant-program-slcgp-assessment-and-evaluation-projects-fy-2026,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/internet-crimes-against-children-grant-program-fy2026,color-contrast,serious,25,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/internet-crimes-against-children-grant-program-fy2026,link-name,serious,6,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/statewide-solutions-to-address-commercial-sexual-exploitation-fy2025,color-contrast,serious,28,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/statewide-solutions-to-address-commercial-sexual-exploitation-fy2025,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/body-worn-camera-grant-program-fy2027,color-contrast,serious,32,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/body-worn-camera-grant-program-fy2027,link-name,serious,4,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/internet-crimes-against-children-grant-program-fy2025,color-contrast,serious,26,1,wcag143 wcag2aa
+https://egrants.gov.texas.gov/fundingopp/page/internet-crimes-against-children-grant-program-fy2025,link-name,serious,7,1,wcag244 wcag2a wcag412
+https://egrants.gov.texas.gov/fundingopp/page/border-zone-fire-departments-bzfd-fy-2025,color-contrast,serious,25,1,wcag143 wcag2aa
+https://www.dcjs.virginia.gov/grants/programs/fy2025-combating-hate-crimes-grant-program-funding-opportunity,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/fy2025-combating-hate-crimes-grant-program-funding-opportunity,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/fy-2027-victim-witness-grant-program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/fy-2027-victim-witness-grant-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/fiscal-year-2026-accreditation-enhancement-grant-program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/fiscal-year-2026-accreditation-enhancement-grant-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/fy2026-srosso-incentive-grant-program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/fy2026-srosso-incentive-grant-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/sfy-2027-comprehensive-community-corrections-act-ccca-and-pretrial-services-act-psa,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/sfy-2027-comprehensive-community-corrections-act-ccca-and-pretrial-services-act-psa,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/cy-26-virginia-services-training-officers-prosecution-vstop-grant-program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/cy-26-virginia-services-training-officers-prosecution-vstop-grant-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/cy-26-unmanned-aircraft-trade-and-replace-program,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/cy-26-unmanned-aircraft-trade-and-replace-program,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/2027-combating-hate-crimes-grant-program-round-2,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/2027-combating-hate-crimes-grant-program-round-2,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/cy-27-28-invitation-concept-proposals-prevent-and-respond-family-and-domestic,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/cy-27-28-invitation-concept-proposals-prevent-and-respond-family-and-domestic,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcjs.virginia.gov/grants/programs/operation-ceasefire-grant-cy-2026-2027-forensic-and-analytical-technology,image-alt,critical,1,1,wcag111 wcag2a
+https://www.dcjs.virginia.gov/grants/programs/operation-ceasefire-grant-cy-2026-2027-forensic-and-analytical-technology,link-name,serious,1,1,wcag244 wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/orlp,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/orlp,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/orlp,list,serious,1,1,wcag131 wcag2a
+https://www.dcr.virginia.gov/recreational-planning/trailfnd,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/trailfnd,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/trail-access-program,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/trail-access-program,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/lwcf,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/lwcf,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/abpp-grants,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/recreational-planning/abpp-grants,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/land-conservation/vlcf,input-button-name,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/land-conservation/vlcf,label,critical,1,1,wcag2a wcag412
+https://www.dcr.virginia.gov/land-conservation/vlcf,list,serious,2,1,wcag131 wcag2a
+https://www.dhcd.virginia.gov/eharp,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/eharp,color-contrast,serious,11,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/eharp,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/home-funds,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/home-funds,color-contrast,serious,11,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/home-funds,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/wx,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/wx,color-contrast,serious,9,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/wx,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/verp,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/verp,color-contrast,serious,9,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/verp,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/verp,target-size,serious,1,0,wcag22aa wcag258
+https://www.dhcd.virginia.gov/mh,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/mh,color-contrast,serious,13,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/mh,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/cdbg-economic-development-entrepreneurship-fund,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/cdbg-economic-development-entrepreneurship-fund,color-contrast,serious,14,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/cdbg-economic-development-entrepreneurship-fund,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/lhr,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/lhr,color-contrast,serious,10,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/lhr,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/cdbg-community-improvement-grants,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/cdbg-community-improvement-grants,color-contrast,serious,11,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/cdbg-community-improvement-grants,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/cbl,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/cbl,color-contrast,serious,10,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/cbl,image-alt,critical,2,1,wcag111 wcag2a
+https://www.dhcd.virginia.gov/hopwa,button-name,critical,1,1,wcag2a wcag412
+https://www.dhcd.virginia.gov/hopwa,color-contrast,serious,13,1,wcag143 wcag2aa
+https://www.dhcd.virginia.gov/hopwa,image-alt,critical,2,1,wcag111 wcag2a
+https://vtrans.vermont.gov/highway/local-projects/transport-alt,target-size,serious,5,0,wcag22aa wcag258

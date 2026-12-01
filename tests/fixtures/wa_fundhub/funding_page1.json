@@ -1,0 +1,616 @@
+[
+ {
+  "id": 2231,
+  "date_gmt": "2026-10-13T19:42:17",
+  "modified_gmt": "2026-10-13T19:42:17",
+  "slug": "anaerobic-dairy-digester-program",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/anaerobic-dairy-digester-program/",
+  "title": {
+   "rendered": "Anaerobic Dairy Digester Program"
+  },
+  "funding-type": [
+   6
+  ],
+  "funding-audience": [
+   65,
+   19,
+   20,
+   22,
+   23,
+   8,
+   25
+  ],
+  "funding-sector": [
+   4
+  ],
+  "funding-disbursement-method": [
+   39
+  ],
+  "funding-activity": [
+   55
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "active",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW2231",
+   "external_reference_id": "",
+   "application_open_date": "20261012",
+   "application_close_date": "20261201",
+   "application_close_time": "",
+   "expiry_date": "20261206",
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "state",
+   "source": "Washington State Department of Commerce ",
+   "total_amount": "10,544,325",
+   "number_of_awards": "",
+   "award_start": "",
+   "ending_amount": "",
+   "disbursement_notes": "",
+   "cost_share": "no",
+   "description": "The Anaerobic Dairy Digester Program has $10,544,325 available for grants to build, repair or upgrade systems that capture methane from dairy manure and other organic waste. These systems reduce greenhouse gas emissions while producing renewable energy, fertilizer and other useful products.",
+   "pre_application": "no",
+   "eligibility": "All projects must meet each of the following criteria:\r\n<ul>\r\n \t<li>Project cannot be a feasibility study.</li>\r\n \t<li>Project must be located in the state of Washington at or adjacent to an existing dairy.</li>\r\n \t<li>Project must meet all relevant laws and regulations for Washington state-funded public works projects, including but not limited to prevailing wage requirements.</li>\r\n \t<li>Project must measurably reduce greenhouse gas emissions and/or untreated effluent.</li>\r\n \t<li>The anaerobic digester must be primarily used for dairy biomass processing, with no more than 50% of biomass coming from other sources.</li>\r\n \t<li>Project should be complete within 36 months of contract execution.</li>\r\n \t<li>Project must be one of the following types:\r\n<ul>\r\n \t<li>New construction of an anaerobic digester.</li>\r\n \t<li>Repair of an existing anaerobic digester.</li>\r\n \t<li>Upgrades to an existing anaerobic digester.</li>\r\n</ul>\r\n</li>\r\n \t<li>Digesters should do one of the following:\r\n<ul>\r\n \t<li>Reduce methane emissions.</li>\r\n \t<li>Reduce untreated effluent.</li>\r\n</ul>\r\n</li>\r\n</ul>",
+   "application_link": {
+    "title": "https://app.smartsheet.com/b/form/01a0ceb4427f7a77a371ec61eefde861",
+    "url": "https://app.smartsheet.com/b/form/01a0ceb4427f7a77a371ec61eefde861",
+    "target": "_blank"
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 2230,
+  "date_gmt": "2026-10-12T21:55:39",
+  "modified_gmt": "2026-10-13T15:31:45",
+  "slug": "diesel-reduction-combined-funding-program",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/diesel-reduction-combined-funding-program/",
+  "title": {
+   "rendered": "Diesel Reduction Combined Funding Program"
+  },
+  "funding-type": [
+   6
+  ],
+  "funding-audience": [
+   19,
+   20,
+   22,
+   24,
+   8,
+   25
+  ],
+  "funding-sector": [
+   83
+  ],
+  "funding-disbursement-method": [],
+  "funding-activity": [
+   55,
+   42
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "active",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW2230",
+   "external_reference_id": "",
+   "application_open_date": "20260908",
+   "application_close_date": "20261210",
+   "application_close_time": "",
+   "expiry_date": "20261215",
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "state",
+   "source": "Washington State Department of Ecology",
+   "total_amount": "18,500,000",
+   "number_of_awards": "",
+   "award_start": "400000",
+   "ending_amount": "1500000",
+   "disbursement_notes": "",
+   "cost_share": "",
+   "description": "Washington State Department of Ecology is offering $18.5 million to scrap and replace old diesel vehicles and equipment with all electric vehicles and equipment. Funding is also available to install charging infrastructure to support the projects.",
+   "pre_application": "no",
+   "eligibility": "<h3>Who is eligible to apply?</h3>\r\n<ul>\r\n \t<li>Businesses licensed in Washington</li>\r\n \t<li>Non-profit 501(c)(3) organizations</li>\r\n \t<li>Public organizations</li>\r\n \t<li>Tribal governments</li>\r\n</ul>",
+   "application_link": "",
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 2213,
+  "date_gmt": "2026-10-02T18:23:22",
+  "modified_gmt": "2026-10-02T18:23:22",
+  "slug": "hard-to-decarbonize-projects-request-for-information",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/hard-to-decarbonize-projects-request-for-information/",
+  "title": {
+   "rendered": "Hard to Decarbonize Projects &#8211; Request for Information"
+  },
+  "funding-type": [
+   77
+  ],
+  "funding-audience": [
+   65,
+   19,
+   20,
+   22,
+   23,
+   8,
+   25
+  ],
+  "funding-sector": [
+   4,
+   26,
+   53,
+   5,
+   63
+  ],
+  "funding-disbursement-method": [],
+  "funding-activity": [
+   51,
+   55,
+   58,
+   42,
+   45
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "expired",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW2213",
+   "external_reference_id": "",
+   "application_open_date": "20261002",
+   "application_close_date": "20261030",
+   "application_close_time": "",
+   "expiry_date": "20261031",
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": "20261002",
+   "open_date": "20261002",
+   "federal_or_state": "state",
+   "source": "Washington State Department of Commerce - Office of Economic Development and Competitiveness ",
+   "total_amount": "",
+   "number_of_awards": "NA",
+   "award_start": "",
+   "ending_amount": "",
+   "disbursement_notes": "",
+   "cost_share": "",
+   "description": "The Washington State Department of Commerce is requesting input to identify potential projects that foster economic development through decarbonization of hard-to-decarbonize sectors of the economy. Release of this RFI in no way obligates the State of Washington to award a contract. \r\n",
+   "pre_application": "",
+   "eligibility": "",
+   "application_link": {
+    "title": "WEBS link to RFI",
+    "url": "https://pr-webs-vendor.des.wa.gov/Search_BidDetails.aspx?ID=57600",
+    "target": "_blank"
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 715,
+  "date_gmt": "2024-09-24T17:51:57",
+  "modified_gmt": "2024-09-24T17:51:57",
+  "slug": "public-works-board-pre-construction-funding",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/public-works-board-pre-construction-funding/",
+  "title": {
+   "rendered": "Public Works Board Pre-Construction Funding"
+  },
+  "funding-type": [
+   6,
+   15
+  ],
+  "funding-audience": [
+   22,
+   25
+  ],
+  "funding-sector": [
+   26,
+   5
+  ],
+  "funding-disbursement-method": [
+   39
+  ],
+  "funding-activity": [
+   42
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "closed",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW715",
+   "external_reference_id": "",
+   "application_open_date": "20240408",
+   "application_close_date": "20250331",
+   "application_close_time": "",
+   "expiry_date": null,
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "",
+   "source": "WA State Public Works Board",
+   "total_amount": "1,000,000",
+   "number_of_awards": "",
+   "award_start": "1000000",
+   "ending_amount": "1000000",
+   "disbursement_notes": "",
+   "cost_share": "no",
+   "description": "Pre-Construction activities include but are not limited to: design engineering, bid-document preparation, environmental studies, right-of-way acquisition, value planning, permits, cultural and historic resources, and public notification. Pre-construction funding may also be used for capital facilities planning.",
+   "pre_application": "no",
+   "eligibility": "Eligible Applicants: Cities, Counties, Special Purpose Districts, Quasi-Municipal Organizations for public works projects including: Domestic Water, Roads/Streets, Bridges, Sanitary Sewer, Solid Waste/Recycling/Organics, Stormwater",
+   "application_link": {
+    "title": "zoomgrants.com",
+    "url": "https://www.zoomgrants.com/gprop.asp?donorid=2142&limited=5237",
+    "target": "_blank"
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 1796,
+  "date_gmt": "2026-03-09T17:38:43",
+  "modified_gmt": "2026-03-09T17:38:43",
+  "slug": "community-wood-grant-program",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/community-wood-grant-program/",
+  "title": {
+   "rendered": "Community Wood Grant Program"
+  },
+  "funding-type": [
+   6
+  ],
+  "funding-audience": [
+   65,
+   19,
+   20,
+   22,
+   23,
+   24,
+   8,
+   25
+  ],
+  "funding-sector": [
+   4,
+   70,
+   33
+  ],
+  "funding-disbursement-method": [
+   72
+  ],
+  "funding-activity": [],
+  "funding-location": [
+   48
+  ],
+  "acf": {
+   "funding_status": "closed",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW1796",
+   "external_reference_id": "",
+   "application_open_date": "20260218",
+   "application_close_date": "20260422",
+   "application_close_time": "",
+   "expiry_date": null,
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "",
+   "source": "U.S. Department of Agriculture - Forest Services under the Infrastructure and Investment Jobs Act",
+   "total_amount": "15,000,000",
+   "number_of_awards": "25",
+   "award_start": "",
+   "ending_amount": "1,000,000",
+   "disbursement_notes": "",
+   "cost_share": "no",
+   "description": "Community Wood Grants issued through the Community Wood Energy and Wood Innovation Program award funding to shovel-ready projects to install a community wood energy system or build or expand an innovative wood product facility. Healthy forests depend on a vibrant forest products economy and forest products processing infrastructure. These projects will directly support forest health and stimulate local economies by expanding renewable wood energy and innovative wood products manufacturing capacity.",
+   "pre_application": "no",
+   "eligibility": "<h4>Eligible Entities</h4>\r\n• Not-for-profit organizations\r\n• Local, state, and tribal governments\r\n• Higher education institutions\r\n• Businesses, companies, corporations (for profit)\r\n• Indian tribes\r\n• Special purpose districts (e.g. public utilities districts, fire districts, school districts,\r\nconservation districts and ports)\r\n<h4>Eligible Activities</h4>\r\nPreference will be given to projects that:\r\n• Will aid forest restoration.\r\n• Are located where markets are needed for low-value or low-quality wood.\r\n• Use or retrofit existing sawmill facilities located in areas of high unemployment.\r\n• Use the most stringent control technology that has been required or achieved in practice for a wood-fired boiler and will operate in a location with limited access to natural gas pipelines.\r\n• Note: Projects that satisfy one or more of the above priorities will be more competitive. However, projects that do not address any of the priorities can still be competitive. For example, a project using wood residues to offset natural gas for heating can still be highly competitive even if it is located where there is an abundance of natural gas.\r\n• Proposals incorporating commercially proven technologies will be most competitive.\r\n\r\nThis program supports agency priorities to reduce commodity loss to wildfire, increase timber production, retain American energy production, and expand rural economies.",
+   "application_link": {
+    "title": "Apply Now",
+    "url": "https://grants.gov/search-results-detail/360601",
+    "target": ""
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 2240,
+  "date_gmt": "2026-11-05T23:39:01",
+  "modified_gmt": "2026-11-05T23:39:01",
+  "slug": "grid-supply-chain-alternatives-to-lead-energy-dominance-scaled",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/grid-supply-chain-alternatives-to-lead-energy-dominance-scaled/",
+  "title": {
+   "rendered": "Grid Supply Chain Alternatives to Lead Energy Dominance (SCALED)"
+  },
+  "funding-type": [
+   14
+  ],
+  "funding-audience": [
+   19,
+   20,
+   22,
+   23,
+   24,
+   8
+  ],
+  "funding-sector": [
+   26,
+   63,
+   84
+  ],
+  "funding-disbursement-method": [
+   39
+  ],
+  "funding-activity": [
+   55,
+   58
+  ],
+  "funding-location": [
+   48
+  ],
+  "acf": {
+   "funding_status": "expired",
+   "featured_funding": true,
+   "internal_reference_id": "WAFHW2240",
+   "external_reference_id": "",
+   "application_open_date": "20261030",
+   "application_close_date": "20270208",
+   "application_close_time": "",
+   "expiry_date": "20260213",
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": "20261030",
+   "open_date": "20261030",
+   "federal_or_state": "federal",
+   "source": "Department of Energy - National Energy Technology Lab",
+   "total_amount": "237,000,000",
+   "number_of_awards": "70",
+   "award_start": "1",
+   "ending_amount": "237000000",
+   "disbursement_notes": "",
+   "cost_share": "yes",
+   "description": "Grid Supply Chain Alternatives to Lead Energy Dominance (SCALED) This initiative will deploy a multi-faceted approach to bolster domestic capabilities to withstand supply chain shocks, ensure a reliable energy infrastructure, and position the U.S. as a global leader in foundational grid technologies.",
+   "pre_application": "yes",
+   "eligibility": "DOE strongly encourages applicants to form teaming partnerships of multiple eligible entities. For Topic Area 1 (Refurbishment and Reuse of Critical Grid Equipment), partnerships could comprise any number of teaming utilities, grid component refurbishment facilities, other relevant private sector entities, and research institutions with complementary knowledge and expertise. For Topic Area 2 (Alternative Materials and Subcomponents), partnerships could comprise multiple innovators, technology developers, supply chain providers, grid equipment and component manufacturers, and others involved in the supply chain and manufacturing of grid components.\r\n1. Domestic Entities\r\nThe following types of domestic entities are eligible to participate as a recipient or subrecipient of this NOFO:\r\n• Institutions of higher education (as defined in Title 20 U.S.C. § 1001)\r\n• For-profit organizations\r\n• Nonprofit organizations\r\n• State and local government entities\r\n• Indian Tribes (as defined in section 4 of the Indian Self-Determination and Education Assistance Act, 25 U.S.C. § 5304)1\r\nTo qualify as a domestic entity, the entity must be legally formed in the U.S. and have a physical location for business operations in the U.S.",
+   "application_link": {
+    "title": "https://exchange.energy.gov/FoaDetails.aspx?FoaId=86bb74cf-3a06-4085-89be-d40758492be9",
+    "url": "https://exchange.energy.gov/FoaDetails.aspx?FoaId=86bb74cf-3a06-4085-89be-d40758492be9",
+    "target": "_blank"
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 877,
+  "date_gmt": "2025-01-01T01:25:49",
+  "modified_gmt": "2025-01-04T00:20:59",
+  "slug": "community-development-block-grants",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/community-development-block-grants/",
+  "title": {
+   "rendered": "Community Development Block Grants"
+  },
+  "funding-type": [
+   6
+  ],
+  "funding-audience": [
+   22
+  ],
+  "funding-sector": [
+   26,
+   53,
+   29,
+   32,
+   5,
+   33
+  ],
+  "funding-disbursement-method": [
+   39
+  ],
+  "funding-activity": [
+   41,
+   51,
+   55,
+   58,
+   43
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "active",
+   "featured_funding": true,
+   "internal_reference_id": "WAFHW877",
+   "external_reference_id": "",
+   "application_open_date": null,
+   "application_close_date": null,
+   "application_close_time": "",
+   "expiry_date": null,
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "state",
+   "source": "WA Department of Commerce",
+   "total_amount": "2,000,000",
+   "number_of_awards": "Varies",
+   "award_start": "1",
+   "ending_amount": "2000000",
+   "disbursement_notes": "",
+   "cost_share": "no",
+   "description": "Funding is to assist eligible Washington State small cities, towns, and counties in carrying out community development projects that principally benefit low-and moderate-income persons. Eligible General Purpose grant activities include: Public facilities, such as water, wastewater, streets and sidewalks, Community facilities, such as community centers, fire stations, homeless shelters, and childcare facilities, Infrastructure in support of affordable housing and housing rehabilitation, and Economic development such as micro-enterprise assistance.",
+   "pre_application": "no",
+   "eligibility": "Special purpose districts, public housing authorities, community action agencies, economic development councils, other non-profit organizations, and Indian tribes are <strong>not eligible </strong>to apply directly to the state CDBG Program for funding but may be a sub-recipient and partner with an eligible city, town or county applicant.",
+   "application_link": {
+    "title": "Community Development Block Grants Application",
+    "url": "https://app.smartsheet.com/b/form/ae0d944d3887439486e5fc4aa79bce1b",
+    "target": ""
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 536,
+  "date_gmt": "2024-09-10T09:00:23",
+  "modified_gmt": "2024-09-11T22:58:13",
+  "slug": "financial-assistance-for-wildfire-resilience-and-forest-health",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/financial-assistance-for-wildfire-resilience-and-forest-health/",
+  "title": {
+   "rendered": "Financial Assistance for Wildfire Resilience and Forest Health"
+  },
+  "funding-type": [
+   6
+  ],
+  "funding-audience": [
+   21,
+   23
+  ],
+  "funding-sector": [
+   4,
+   5
+  ],
+  "funding-disbursement-method": [
+   39
+  ],
+  "funding-activity": [
+   58
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "active",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW536",
+   "external_reference_id": "",
+   "application_open_date": "20240601",
+   "application_close_date": "20261231",
+   "application_close_time": "",
+   "expiry_date": null,
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "state",
+   "source": "WA Department of Natural Resources",
+   "total_amount": "20,000",
+   "number_of_awards": "",
+   "award_start": "0",
+   "ending_amount": "5000",
+   "disbursement_notes": "",
+   "cost_share": "yes",
+   "description": "This program focuses on technical and financial assistance to implement forest health or wildfire mitigation treatments or to help landowners write forest management plans. Reducing overcrowding in forests, through thinning or pruning back ladder fuels, reduces competition for light, water, and nutrients among remaining trees, improving forest health and reducing risks of catastrophic fire.",
+   "pre_application": "",
+   "eligibility": "Non-federal owners of forestland who own less than 5,000 forested acres in Washington state are eligible to participate in the cost-share program.",
+   "application_link": {
+    "title": "dnr.wa.gov",
+    "url": "https://www.dnr.wa.gov/cost-share",
+    "target": "_blank"
+   },
+   "score": 0,
+   "score_reason": ""
+  }
+ },
+ {
+  "id": 2028,
+  "date_gmt": "2026-07-10T21:07:55",
+  "modified_gmt": "2026-08-26T18:40:48",
+  "slug": "research-development-and-demonstration-program-grants",
+  "status": "publish",
+  "type": "funding",
+  "link": "https://fundhub.wa.gov/funding/research-development-and-demonstration-program-grants/",
+  "title": {
+   "rendered": "Research Development and Demonstration Program Grants"
+  },
+  "funding-type": [
+   67
+  ],
+  "funding-audience": [
+   19,
+   20,
+   22,
+   23,
+   24,
+   8
+  ],
+  "funding-sector": [
+   70,
+   53,
+   29,
+   63,
+   33
+  ],
+  "funding-disbursement-method": [
+   72
+  ],
+  "funding-activity": [
+   51
+  ],
+  "funding-location": [
+   11
+  ],
+  "acf": {
+   "funding_status": "closed",
+   "featured_funding": false,
+   "internal_reference_id": "WAFHW2028",
+   "external_reference_id": "commercewagov_276124",
+   "application_open_date": null,
+   "application_close_date": "20260903",
+   "application_close_time": "16:00",
+   "expiry_date": null,
+   "period_of_performance_start": null,
+   "period_of_performance_end": null,
+   "fund_published_date": null,
+   "open_date": null,
+   "federal_or_state": "state",
+   "source": "WA Department of Commerce",
+   "total_amount": "10,000,000",
+   "number_of_awards": "Undisclosed",
+   "award_start": "150000",
+   "ending_amount": "2000000",
+   "disbursement_notes": "",
+   "cost_share": "yes",
+   "description": "Commerce’s Clean Energy Fund is opening a new round of the Research, Development and Demonstration (RDD) Program. In November 2025, Commerce released a Request for Information (RFI) to assess needs and demand of the program. Respondents to the RFI made it clear this funding will help further innovation in Washington’s clean energy sector. \r\n\r\nApproximately $10 million in Climate Commitment Act funding is available for strategic research and development of new and emerging clean energy technologies that will help achieve climate goals. These grants will fund clean energy projects that align with the 2021 State Energy Strategy. The Clean Energy Fund RD&D program is supported with funding from Washington’s Climate Commitment Act. The CCA supports Washington’s climate action efforts by putting cap-and-invest dollars to work reducing climate pollution, creating jobs, and improving public health.",
+   "pre_application": "yes",
+   "eligibility": "<h4>Eligible Entities</h4>\r\n• Washington-based for-profit business\r\n• Nonprofit\r\n• Local government\r\n• Research institution\r\n• Federally recognized tribe\r\n• Higher education institution\r\n• National lab\r\n• State agency\r\n• Organizations based outside Washington that benefit the state and have a significant presence in Washington through investments or research\r\n<h4>Eligible Activities</h4>\r\n• Strategic research\r\n• Development and demonstration of new and emerging clean energy technologies\r\n• Projects aligning with the 2021 State Energy Strategy",
+   "application_link": {
+    "title": "Apply Now",
+    "url": "https://deptofcommerce.app.box.com/s/cdfea1gsfmp03mq7ajq5n7mcyrn68bpq",
+    "target": "_blank"
+   },
+   "score": 10,
+   "score_reason": "This opportunity is highly applicable to Washington's clean energy sector, focusing on strategic research, innovation, development, and demonstration of new energy technologies that advance decarbonization, resilience, energy efficiency, and environmental justice. Substantial funding, state-level strategy alignment, and a wide eligible audience provide significant impact potential."
+  }
+ }
+]

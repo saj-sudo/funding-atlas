@@ -74,11 +74,34 @@ HOSTS: dict[str, tuple[str, str]] = {
                "&sortField=lastUpdatedDate&sortDir=desc&excludeClosed=1"),
     # 12.9 (2026-11-24): Ohio Development answered 404 from AmazonS3 on every path through the development network
     "OH": ("Ohio Department of Development (404 from S3 through the proxy)", "https://development.ohio.gov/"),
+    # 2026-12-01: ADECA reopened by the robots rule (its file names only `ClaudeBot`); WordPress on Pantheon
+    "AL-ADECA": ("ADECA Funding Opportunities (open rounds only)", "https://adeca.alabama.gov/about/funding-opportunities/"),
+    # 2026-12-01, the robots rule: ARDOT (behind Cloudflare; robots disallows ClaudeBot, allows `*`, Crawl-delay 10) is read
+    # by `ar_ardot`; its Local Funding Opportunities hub, to see that the runner is not walled
+    "AR-ARDOT": ("ARDOT Local Funding Opportunities (Cloudflare; read by ar_ardot)",
+                 "https://ardot.gov/divisions/local-programs/local-funding-opportunities/"),
+    # 2026-12-01, the robots rule: WIFA's robots.txt allows `*` (Cloudflare's managed file: `ClaudeBot` and 30 other
+    # training crawlers disallowed, Content-Signal `ai-train=no`); its pages answered a Cloudflare challenge through the
+    # development proxy on 2026-12-01 (robots.txt itself served), so the runner decides whether `az_wifa` can be built
+    "AZ-WIFA": ("Water Infrastructure Finance Authority (Cloudflare challenge on pages, 2026-12-01)", "https://www.azwifa.gov/"),
+    # 2026-12-01, the robots rule: Nebraska Game and Parks (robots allows `*`, disallows ClaudeBot and thirty other training
+    # crawlers); every page answered a Cloudflare challenge through the development proxy, so the runner is asked once
+    "NE-NGPC": ("Nebraska Game and Parks (Cloudflare challenge through the proxy)", "https://outdoornebraska.gov/"),
+    # 2026-12-01, the robots rule: NIFA (robots disallows ClaudeBot and Amazonbot; `*` only `/archive/*`), read by `ne_nifa`;
+    # the page it reads, to see that the runner is served
+    "NE-NIFA": ("NIFA Communities for Housing (read by ne_nifa)", "https://www.nifa.org/community-collaboration/c4h"),
 }
 
 # state -> further URLs on the same host, probed after the first
 EXTRA: dict[str, list[str]] = {
     "OH": ["https://development.ohio.gov/community"],
+    # the grants hub and the two federal pass-throughs Game and Parks is expected to administer (paths guessed: the sitemap
+    # was walled too)
+    "NE-NGPC": ["https://outdoornebraska.gov/grants/", "https://outdoornebraska.gov/recreational-trails-program/"],
+    # the program list, the season calendar and the six program pages `al_adeca` reads
+    "AL-ADECA": ["https://adeca.alabama.gov/programs-a-z/", "https://adeca.alabama.gov/grant-calendar/",
+                 "https://adeca.alabama.gov/cdbg/", "https://adeca.alabama.gov/lwcf/", "https://adeca.alabama.gov/trails/",
+                 "https://adeca.alabama.gov/sep/", "https://adeca.alabama.gov/esg/", "https://adeca.alabama.gov/vawa/"],
     # 12.8 (2026-11-17): the landing page and the find page's markup; DFA's sitemap (WordPress core or Yoast), to find
     # where it lists grants. Under a dozen requests a host (the Tennessee lesson).
     "MN": ["https://mn.gov/grants/"],

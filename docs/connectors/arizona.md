@@ -11,7 +11,7 @@ two pages a host, 3 s apart. The five walled hosts were then probed once each fr
 | Transportation (ADOT) | `azdot.gov` | not served (challenge) | Cloudflare challenge | Cloudflare challenge | **blocked** |
 | Emergency and Military Affairs (DEMA) | `dema.az.gov` | not served (challenge) | Cloudflare challenge | Cloudflare challenge | **blocked** |
 | Commerce Authority | `www.azcommerce.com` | not served (challenge) | Cloudflare challenge | Cloudflare challenge | **blocked** |
-| Water Infrastructure Finance Authority (WIFA) | `www.azwifa.gov` | **`ClaudeBot: Disallow: /`** (Content-Signal `ai-train=no`) | 200 | not probed | **not read**, the ADECA rule |
+| Water Infrastructure Finance Authority (WIFA) | `www.azwifa.gov` | **`ClaudeBot: Disallow: /`** (Content-Signal `ai-train=no`); `User-agent: *` allowed | 200 (2026-11-17); **Cloudflare challenge (2026-12-01)** | not probed (`AZ-WIFA` added 2026-12-01) | ~~**not read**, the ADECA rule~~ **readable under the robots rule (2026-12-01), but walled from the development proxy**: not built (see "WIFA (2026-12-01)" below) |
 | State Parks and Trails, WebGrants storefront | `www.azparkgrants.com` | not served (challenge) | Cloudflare challenge | Cloudflare challenge | **blocked** (would have been one line in `connectors/webgrants.py`) |
 | State Parks and Trails, program pages | `azstateparks.com` | `User-agent: * / Disallow:` | 200 (nginx) | not probed | **readable** |
 
@@ -91,4 +91,49 @@ California CDFA rounds that say "local, state, and federal government entities" 
 - SLIF and both Heritage Fund pages: restore their `PAGES` lines when the FY28 pages name an amount.
 - Round dates live in the WebGrants storefront (walled): a page that never dates its round stays `unknown`.
 - Housing (CDBG), ADOT (TA, safety), DEMA (mitigation) and Commerce are Arizona's municipal core and are all walled; WIFA
-  disallows `ClaudeBot`. Reopen only if a runner probe gets through or the state gives permission.
+  disallows `ClaudeBot`. Reopen only if a runner probe gets through or the state gives permission. (WIFA: the `ClaudeBot`
+  reason is superseded 2026-12-01 by the robots rule; it is now walled by Cloudflare instead, see below.)
+
+# WIFA (2026-12-01): reopened by the robots rule, walled by Cloudflare
+
+Reopened by the robots rule of 2026-12-01 (Start here, decisions log): the registry's reader (`funding-atlas/0.1
+(+https://github.com/saj-sudo/funding-atlas)`) is bound by `User-agent: *` and by groups that name it, not by a group for an
+AI-training crawler. The 2026-11-17 verdict above ("not read, the ADECA rule") is superseded. Wanted: the Clean Water and
+Drinking Water SRF loans, the technical assistance grants and any other financing a city, town, county or district applies to.
+
+**robots.txt, re-read 2026-12-01** (200, served by Cloudflare, `cf-mitigated: challenge` in its headers but the file in the
+body). Cloudflare's managed file, the same as ARDOT's (`docs/connectors/arkansas.md`). In substance:
+
+```
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+# Training crawlers
+User-agent: Amazonbot / Applebot-Extended / Bytespider / CCBot / ClaudeBot / Diffbot / Google-Extended / GPTBot /
+            anthropic-ai / Claude-Web / cohere-ai / meta-externalagent / ... / CitibotSiteCrawler
+Disallow: /                      (31 groups, 32 agents: the two Awario agents share one)
+```
+
+No group names `funding-atlas`; the `*` group allows everything, and `scripts/robots_audit.py`'s `refused()` allows the home
+page, the sitemap and a program path. The `ClaudeBot`, `anthropic-ai` and `Claude-Web` groups are training crawlers' and do
+not bind the reader. **The `Content-Signal` line does not bind it either**: `ai-train=no` reserves training or fine-tuning
+AI models, and the registry trains nothing; it builds an index of program pages that links back to each (`search=yes`).
+`ai-input` is not set (the file's own clause (c): neither granted nor restricted). No `Crawl-delay`.
+
+**The pages: a Cloudflare challenge.** Every page request answered `403` with `cf-mitigated: challenge` and "Just a
+moment..." (a script challenge), with the connectors' User-Agent through httpx, 3 s apart: `https://www.azwifa.gov/` (four
+times, once with curl), `/sitemap.xml`, `/wp-sitemap.xml` and `https://azwifa.gov/`. Nine requests in all, `robots.txt` twice. On
+2026-11-17 the same home page answered 200 through the same proxy, so the challenge is new (or address-dependent); no page
+of the site was saved then. The CMS is unknown: no page body was served.
+
+**Verdict: not built.** No page text was read, so there is no sample of the raw data and no field mapping; nothing is
+invented. The CLAUDE.md rule applies: a source that walls the reader is recorded and the session stops; no headless browser.
+`scripts/probe_hosts.py` now lists the home page as `AZ-WIFA`, so the next `probe-hosts` run from the Actions runner
+(`states: AZ-WIFA`, which saves the bodies) shows whether the runner gets through, as ARDOT's Cloudflare front lets it.
+
+**If the runner gets a 200**: a build session surveys the program pages from the saved bodies (the keep rule of 12.11: a page
+is built only when it names a local applicant), writes the field mapping here, and builds `az_wifa` on `AgencyPageConnector`
+(SRF loans as `loan`; status only from what a page says; dates only with a year). Fixtures would have to be saved through the
+runner too (`scripts/probe_arizona.py` cannot reach the site from here). **If the runner is challenged as well**: WIFA joins
+Housing, ADOT, DEMA and Commerce as walled for good (the GOCPP rule), unless the authority allows the reader.
