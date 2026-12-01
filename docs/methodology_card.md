@@ -56,6 +56,10 @@ of 2026-11-29 and will drift; the site's About page carries the current ones.
 - **Dates come from pages written for people.** A page that changes its layout can stop yielding a date; the
   reader then records `unknown`, and the change log shows the day it happened.
 - **California dominates the state count** (2,036 of 4,118), because its portal publishes every past round.
+- **The application burden reading is a first pass.** What 44 state programs say an applicant needs before applying
+  (`docs/burden/`) was coded by AI agents from saved page and guide text, every quote checked by script against its
+  source, and reviewed by AI; no person has checked the codes yet. It counts what the applicant is told, not every
+  rule that applies.
 - **One person maintains it.** A source that changes shape is fixed when it is noticed in the daily run.
 
 ## Appropriate and inappropriate use

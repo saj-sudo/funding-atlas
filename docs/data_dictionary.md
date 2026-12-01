@@ -53,6 +53,8 @@ Every column a reader of `atlas.db` meets, in plain words. The schema is `db/sch
 | `program_change` | One logged event on one record | `change_type` (`added`, `changed`, `missing`), `changed_fields` (JSON: each field's old and new value), `changed_at`, `run_id` |
 | `raw_record` | The latest raw payload per source record, as received | `payload` (JSON), `fetched_at` |
 | `code_release` | Commits that changed how a reader works, so a change can be told apart from a change at the source | see migration 0010 |
+| `burden_program` | One state program in the application burden reading (2026-12-01, 44 programs) | source key, `state`, `read_as` (`portal`, `agencies`), `funding_source`, `guide_url` (NULL: page or record only), `read_on`, `note` |
+| `program_burden` | One item of that reading: what the source says an applicant needs | `item` (ten scored: `sam_uei`, `state_vendor`, `portal_account`, `audit`, `match`, `resolution`, `letters`, `pre_application`, `plans_reports`, `reimbursement`; two recorded: `required_attachments`, `ta_offered`), `code` (`yes`, `no`, `not_stated`), `value` (match percent or attachment count), verbatim `quote`, `quote_url`. Loaded from `data/burden/*.csv` by `cli.py burden-load`; method in `docs/burden/method.md` |
 
 ## Views worth knowing
 
@@ -66,5 +68,7 @@ Every column a reader of `atlas.db` meets, in plain words. The schema is `db/sch
 | `v_municipal_relevance` | Why is a record graded likely, possible or unlikely for a municipality? Every rule is a column |
 | `v_change_cause` | Was a logged change the source's, or possibly ours (a reader was edited)? |
 | `v_briefing` | What is open for one kind of applicant? (`cli.py briefing`) |
+| `v_burden` | Per coded program: the ten burden codes, `burden_count` (requirements stated) and `stated_count` (items the source settles); read the two together |
+| `v_burden_summary`, `v_burden_item` | The burden reading by how the state is read, funding source and guide; each item's yes, no and not-stated counts (`docs/burden/memo_2026-12.md`) |
 
 The same records in the CommonGrants open standard: `docs/commongrants.md`.
