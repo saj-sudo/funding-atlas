@@ -15,8 +15,11 @@ nothing between rounds from VDOT). Found while writing the parser: the site's ed
 
 ## The source
 
-`https://www.vdot.virginia.gov` (the old `virginiadot.org` redirects here) is a custom site whose `robots.txt` names
-only Googlebot rules for asset and archive directories; nothing for other agents. The Local Assistance Division page,
+`https://www.vdot.virginia.gov` (the old `virginiadot.org` redirects here) is a custom site whose `robots.txt` opens with Googlebot
+rules for asset and archive directories. **Correction, 2026-12-01:** the same file ends `User-agent: *` /
+`Disallow: /`, which refuses the whole site to every reader it does not name, ours included; the 2026-11-03 survey read
+only the top of the file. Decision 2026-12-01 (Saj): ask VDOT, keep reading while asking, drop the reader on a refusal
+or no answer by 2026-12-15 (`docs/outreach.md`). The Local Assistance Division page,
 `https://www.vdot.virginia.gov/doing-business/for-localities/local-assistance/`, sits under the site's "For
 localities" section and lists its programs as resource cards:
 

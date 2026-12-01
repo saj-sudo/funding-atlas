@@ -72,7 +72,9 @@ state portals and 28 from agency pages. The draw is written to `data/burden/samp
 
 Three drawn programs could not be read and are not coded, so the index holds **44 programs in 26 states** (19 portal,
 25 agency pages): Oregon's Levee Project Grant Fund (`www.oregon.gov/robots.txt` disallows `/biz` for every agent)
-and Vermont's VOREC and Municipal Planning Grant (the Vermont agency hosts disallow `ClaudeBot`). They are not
+and Vermont's VOREC and Municipal Planning Grant (the Vermont agency hosts disallow `ClaudeBot`, which the fetch
+script then honoured; under the robots rule of 2026-12-01 a training-crawler group does not bind the registry, so these
+two can be coded in a follow-up). They are not
 replaced: Oregon and Vermont have no other qualifying program.
 
 ## How the coding was done (2026-12-01)

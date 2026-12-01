@@ -39,7 +39,9 @@ Every agency site is vermont.gov's Drupal 10 USWDS theme: the page title is the 
 body field of the main content block, `.block-system-main-block .field--name-body`. (Other `.field--name-body`
 elements sit in sidebar blocks, often empty; the first one on the page is not the body.) Inside the body the agencies
 write `h2`-`h4`, `p` and `li`, with bold one-line paragraphs as labels. `robots.txt` on all four hosts is Drupal's
-standard file (admin paths only). Two kinds of block are not the program: VTrans's accessibility notice ("The Agency of
+standard file (admin paths only). Since then (seen 2026-12-01) all four add groups refusing AI-training crawlers
+(`ClaudeBot`, `anthropic-ai` and others); the `*` group is unchanged, so under the 2026-12-01 robots rule the reader,
+which names itself `funding-atlas`, keeps reading. Two kinds of block are not the program: VTrans's accessibility notice ("The Agency of
 Transportation is committed to ensuring accessibility ...") at the top of every page, and contact lines (a name with
 "Telephone:" or an `@vermont.gov` address). Both are dropped before anything is read.
 
