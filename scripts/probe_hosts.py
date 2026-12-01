@@ -87,6 +87,9 @@ HOSTS: dict[str, tuple[str, str]] = {
     # 2026-12-01, the robots rule: Nebraska Game and Parks (robots allows `*`, disallows ClaudeBot and thirty other training
     # crawlers); every page answered a Cloudflare challenge through the development proxy, so the runner is asked once
     "NE-NGPC": ("Nebraska Game and Parks (Cloudflare challenge through the proxy)", "https://outdoornebraska.gov/"),
+    # 2026-12-01, the robots rule: NIFA (robots disallows ClaudeBot and Amazonbot; `*` only `/archive/*`), read by `ne_nifa`;
+    # the page it reads, to see that the runner is served
+    "NE-NIFA": ("NIFA Communities for Housing (read by ne_nifa)", "https://www.nifa.org/community-collaboration/c4h"),
 }
 
 # state -> further URLs on the same host, probed after the first

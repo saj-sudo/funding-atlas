@@ -14,7 +14,7 @@ agency state. Agencies are built one at a time, each its own commit; this doc gr
 | Transportation (NDOT) | `dot.nebraska.gov` | Umbraco | no `robots.txt` (404) | **build**: Transportation Alternatives, HSIP, Off-System Bridge, County Bridge Match and the other local programs each have a page |
 | Emergency Management (NEMA) | `nema.nebraska.gov` | not a CMS generator I can name: `.php` pages, Bootstrap, no generator tag | no `robots.txt` (404) | **defer**: its grants page links FEMA's own pages (EMPG, HSGP) and the Hazard Mitigation page is a program overview with a Notice of Interest form, not a round; revisit when the 2024/2025 BRIC round text is read |
 | Game and Parks | `outdoornebraska.gov` | not known: every page answers a Cloudflare challenge (2026-12-01) | `*` allows everything, but **`ClaudeBot` is `Disallow: /`** (with a list of AI crawlers) | ~~**not read** (Saj, 2026-11-14: recommendation accepted), the ADECA precedent (decision 2026-10-18); reopen if outreach names a town that needs it~~ superseded 2026-12-01 by the robots rule; then **walled**: a Cloudflare challenge on every page, see "Game and Parks (2026-12-01)" below |
-| NIFA (housing finance) | `www.nifa.org` | not surveyed further | **`ClaudeBot` is `Disallow: /`**; `*` blocks `/archive/*` | **not read**, same rule (Saj, 2026-11-14); mostly developer tax credits |
+| NIFA (housing finance) | `www.nifa.org` | Apache; a hosted CMS with no generator tag (2026-12-01) | **`ClaudeBot` is `Disallow: /`**; `*` blocks `/archive/*` | ~~**not read**, same rule (Saj, 2026-11-14); mostly developer tax credits~~ superseded 2026-12-01 by the robots rule; surveyed, **one program built** (C4H), `ne_nifa`: see "NIFA (2026-12-01)" below |
 | Natural Resources (DNR) | now `dwee.nebraska.gov` | | | covered by DWEE |
 
 Four agencies, three or four platforms: there is no Nebraska base, each agency's reader is its own (the third-case rule
@@ -120,7 +120,9 @@ Connecticut, North Dakota, Kentucky, Missouri) compared by `record_hash`. **Ever
 - **In (five pages, ten records):** the pages that name local governments as applicants: CDBG, CCCFF, NAHTF, RCRP, SBDF.
 - **Out, applicants are nonprofits, developers or CHDOs:** HOME, the Housing Trust Fund, the Rural Workforce Housing Fund and
   the Middle Income Workforce Housing Fund. The Housing Trust Fund also lists public housing authorities; with NIFA's
-  `ClaudeBot` disallow (above) its CRANE category is NIFA's to describe.
+  `ClaudeBot` disallow (above) its CRANE category is NIFA's to describe. (2026-12-01: NIFA was read under the robots rule.
+  CRANE is a track into the 9% LIHTC round that the development's sponsor applies for, paused for new entries since
+  2026-01-08; it is not built, see "NIFA (2026-12-01)".)
 - **Out, not a program that takes applications:** the Municipal Inland Port Authority Act (a statute that lets towns create
   authorities; its money is an SBDF subaccount, already read through SBDF), CDAA, Enterprise Zones, EDCC, LCC, LB840.
 - **Out, one-time ARPA pages that accept "public and private entities" with no local government named:** Multi-Purpose
@@ -272,6 +274,75 @@ address range is the one a connector runs from; if the runner is served pages, t
 runner answer was the same challenge). Nebraska's LWCF and RTP rounds stay missing from the registry meanwhile; the federal
 listings (`sam_assistance_listings`) carry the programs, not Nebraska's rounds.
 
+## NIFA (2026-12-01)
+
+Reopened by the robots rule of 2026-12-01. Surveyed read-only from the development network with the connectors' User-Agent,
+one GET a page, 3 s apart (the file sets no `Crawl-delay`; DED's pace), pages saved to `/tmp` and read from disk: robots, the
+home page, `sitemap.xml` (404) and seventeen pages under Community Collaboration and Developers & Property Managers.
+
+**robots.txt** (200, Apache): `User-agent: ClaudeBot` / `Disallow: /`, `User-agent: Amazonbot` / `Disallow: /`, `User-agent: *` /
+`Disallow: /archive/*`. The reader is bound by `*` only: every path is allowed but `/archive/*`, which it never requests
+(the one page it reads is `/community-collaboration/c4h`).
+
+**Platform.** Apache, no generator tag: stylesheets under `/_resources/.../csscrf/`, a `MenuBean.css`, files on an S3 bucket
+(`www-nifa-org-files`) keyed with `pfvId`. Server-rendered HTML. The page title is the `h1` in the hero banner
+(`div.hero_content`); the program text is `div#column2 .text` (a `div` on C4H, an `article` on the older program pages); the
+contact and the reservation-of-rights notice are `address` elements in it, which the reader does not take.
+
+### Pages surveyed, and the keep rule (12.11: built only when the page names a local applicant)
+
+| Page | What it is | Local applicant named? | Verdict |
+|---|---|---|---|
+| `/community-collaboration/c4h`, **Communities for Housing (C4H)** | up to $10,000 a year for three years, a cohort of up to five communities, technical assistance; "APPLICATION CYCLE CLOSED AUGUST 15, 2025" | **yes**: "Eligible Applicant: A Nebraska community with an identified lead organization. The lead organization can be one of the following:" Nonprofit 501(c)(3) Entity, Local Housing Authority, Local or Regional Planning Commission, Stand-Alone Commission, **Local Municipality (or its instrumentality)** | **built** |
+| `/community-collaboration/housing-study-grant` | "This program is closed and is no longer accepting applications"; a "Historical Program Description" | no: "housing and economic development entities" | out (ended; points to C4H) |
+| `/community-collaboration/outreach-program` | the same closed notice | no: nonprofits | out (ended; nonprofits) |
+| `/community-collaboration/native-american-grant` | $30,000 a year, "The Fiscal Year 2024 Application Deadline was February 5, 2024." | no: "Tribally Designated Housing Entities or any nonprofit housing, community development or economic development entity" | out (no local government; a TDHE is not a political subdivision under the keep rule, a call for Saj) |
+| `/community-collaboration/workforce-housing` | the Rural (RWH) and Urban (NUW-HOM) Workforce Housing Match Programs, match money for DED's RWHF and MWHF awards | no: nonprofit development organizations (2021 award tables) | out (nonprofits; "Applications are closed at this time") |
+| `/developers-property-managers/lihtc-apply` (LIHTC, AHTC, CRANE) | 9% and 4% tax-credit and bond rounds (2027 cycle dated); CRANE paused for new entries "Effective, January 8, 2026" | no: developers | out (tax credits to a development's owner) |
+| `/developers-property-managers/development-financing`, `/community-development` | index pages: multi-family tax-exempt bonds, industrial development bonds, outreach | no | out (bonds for developers and firms; no program text) |
+| `/community-collaboration` (`/overview`, `/outreach-support`, `/education-training`, `/housing-resources`), `/housing-framework`, `/data-research/programs` | indexes, webinars, a directory of other agencies' resources, the state housing plan, LIHTC project data | no | out (not programs) |
+| Homebuyers & Renters, Lenders & Realtors, Farmers & Ranchers sections | mortgages, down-payment help, the Beginning Farmer loan | no: households, lenders and farmers (read from the home page's menu, not fetched) | out |
+
+So NIFA is what the 2026-11-14 note guessed, developer tax credits and household mortgages, **with one exception**: C4H names a
+local municipality as a lead organization. One page, one record.
+
+### Sample of the raw data (`/community-collaboration/c4h`, 2026-12-01)
+
+```
+h1  Communities for Housing (C4H)                       (hero banner)
+h2  Communities for Housing (C4H)                       (div#column2 div.text)
+h5  APPLICATION CYCLE CLOSED AUGUST 15, 2025
+h4  2025 Program Guidelines                             (a button to a PDF on S3)
+p   Communities for Housing (C4H) is an initiative that combines peer networking, technical assistance, and a dedicated
+    funding pool to address community-identified housing needs. ...
+p   Successful applicants and their core teams will be placed in a cohort group of up to five (5) communities ...
+p   Eligible Applicant: A Nebraska community with an identified lead organization. The lead organization can be one of the following:
+li  Nonprofit 501(c)(3) Entity / Local Housing Authority / Local or Regional Planning Commission / Stand-Alone Commission /
+    Local Municipality (or its instrumentality)
+p   Annual Grant Amount: Up to $10,000. All awarded applicants will also receive ongoing technical assistance.
+p   Grant Term: Up to 3 years with up to $10,000 per year and ongoing technical assistance. ...
+p   Matching Requirement: 1:1 match
+p   Non-refundable Application Fee: $500
+address  Questions? Contact the Community Collaboration Team ... (not read)
+```
+
+### Field mapping (the agency-page table in `connectors/hand_list.py`, three local readings)
+
+| Field | From |
+|---|---|
+| `name` | the `h1` (the hero banner): "Communities for Housing (C4H)" |
+| `source_url` | `https://www.nifa.org/community-collaboration/c4h` |
+| `summary` | the first paragraph (the base's `summary_for`) |
+| `eligibility_text`, `applicant_types` | **local**: the "Eligible Applicant:" sentence and the list items under the paragraph that ends "one of the following:". The shared label regex knows "Eligible Applicants", not the singular in a paragraph, so the base reads the sentence but not the list. Tags by the shared tagger: municipality ("Local Municipality"), housing_authority, nonprofit; the planning and stand-alone commissions get no tag |
+| `status`, `closes_at`, `closes_at_text` | **local**, ARDOT's reading (`docs/connectors/arkansas.md`): "APPLICATION CYCLE CLOSED AUGUST 15, 2025" is the past cycle's deadline. The shared reader takes neither "cycle closed" as closed wording nor it as a deadline word; the module keeps the sentence and its date (only with a year) and the status stays `unknown`: a past deadline says nothing of the next cycle (the base's order: a past deadline is `unknown`) |
+| `match_required` | **local**: "Matching Requirement: 1:1 match" is true. The shared `MATCH_RE` wants "required" or "requires ... match" |
+| `funding_type` | grant ("Annual Grant Amount"; the base's default when the name carries no keyword) |
+| `funding_source` | direct: NIFA is self-funded ("Nebraska tax dollars are not used", its LIHTC page) and the page names no federal source |
+| `categories` | `housing` |
+| `opens_at` | null: the page states no opening |
+
+Agency code `NE-NIFA`; one GET, a 3 s delay set for any page added later. No query strings, nothing under `/archive/`.
+
 ## Decisions on the way in
 
 1. **"Sept. 15" has no year.** Four of CDBG's six opportunities state a deadline with no year. The status rule is "what the source
@@ -285,7 +356,7 @@ listings (`sam_assistance_listings`) carry the programs, not Nebraska's rounds.
 4. ~~**Game and Parks and NIFA** are not read (`ClaudeBot` disallow, see the table); Saj accepted the recommendation on 2026-11-14.~~
    Superseded 2026-12-01 by the robots rule (decisions log: the registry's reader, `funding-atlas/0.1`, is bound by
    `User-agent: *` and by groups that name it, not by a group for an AI-training crawler). Both were surveyed again on
-   2026-12-01: see "Game and Parks (2026-12-01)" below.
+   2026-12-01: see "Game and Parks (2026-12-01)" and "NIFA (2026-12-01)" below.
 5. **Crawl delay**: DED's robots ask for 3 s; the DED module sets its delay to 3 s (the base default is 0.3 s) and reads no
    URL with a query string.
 6. **The no-year rule stays** (Saj, 2026-11-14, recommendation accepted). Its cost is NDOT's Section 5310 window, which would be open today if it is this year's; reopen the rule if a reader finds an open round the registry missed.
