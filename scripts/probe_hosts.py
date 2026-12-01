@@ -84,11 +84,17 @@ HOSTS: dict[str, tuple[str, str]] = {
     # training crawlers disallowed, Content-Signal `ai-train=no`); its pages answered a Cloudflare challenge through the
     # development proxy on 2026-12-01 (robots.txt itself served), so the runner decides whether `az_wifa` can be built
     "AZ-WIFA": ("Water Infrastructure Finance Authority (Cloudflare challenge on pages, 2026-12-01)", "https://www.azwifa.gov/"),
+    # 2026-12-01, the robots rule: Nebraska Game and Parks (robots allows `*`, disallows ClaudeBot and thirty other training
+    # crawlers); every page answered a Cloudflare challenge through the development proxy, so the runner is asked once
+    "NE-NGPC": ("Nebraska Game and Parks (Cloudflare challenge through the proxy)", "https://outdoornebraska.gov/"),
 }
 
 # state -> further URLs on the same host, probed after the first
 EXTRA: dict[str, list[str]] = {
     "OH": ["https://development.ohio.gov/community"],
+    # the grants hub and the two federal pass-throughs Game and Parks is expected to administer (paths guessed: the sitemap
+    # was walled too)
+    "NE-NGPC": ["https://outdoornebraska.gov/grants/", "https://outdoornebraska.gov/recreational-trails-program/"],
     # the program list, the season calendar and the six program pages `al_adeca` reads
     "AL-ADECA": ["https://adeca.alabama.gov/programs-a-z/", "https://adeca.alabama.gov/grant-calendar/",
                  "https://adeca.alabama.gov/cdbg/", "https://adeca.alabama.gov/lwcf/", "https://adeca.alabama.gov/trails/",
