@@ -80,6 +80,10 @@ HOSTS: dict[str, tuple[str, str]] = {
     # by `ar_ardot`; its Local Funding Opportunities hub, to see that the runner is not walled
     "AR-ARDOT": ("ARDOT Local Funding Opportunities (Cloudflare; read by ar_ardot)",
                  "https://ardot.gov/divisions/local-programs/local-funding-opportunities/"),
+    # 2026-12-01, the robots rule: WIFA's robots.txt allows `*` (Cloudflare's managed file: `ClaudeBot` and 30 other
+    # training crawlers disallowed, Content-Signal `ai-train=no`); its pages answered a Cloudflare challenge through the
+    # development proxy on 2026-12-01 (robots.txt itself served), so the runner decides whether `az_wifa` can be built
+    "AZ-WIFA": ("Water Infrastructure Finance Authority (Cloudflare challenge on pages, 2026-12-01)", "https://www.azwifa.gov/"),
 }
 
 # state -> further URLs on the same host, probed after the first
