@@ -53,7 +53,7 @@ Every column a reader of `atlas.db` meets, in plain words. The schema is `db/sch
 | `program_change` | One logged event on one record | `change_type` (`added`, `changed`, `missing`), `changed_fields` (JSON: each field's old and new value), `changed_at`, `run_id` |
 | `raw_record` | The latest raw payload per source record, as received | `payload` (JSON), `fetched_at` |
 | `code_release` | Commits that changed how a reader works, so a change can be told apart from a change at the source | see migration 0010 |
-| `burden_program` | One state program in the application burden reading (2026-12-01, 44 programs) | source key, `state`, `read_as` (`portal`, `agencies`), `funding_source`, `guide_url` (NULL: page or record only), `read_on`, `note` |
+| `burden_program` | One state program in the application burden reading (2026-12-01, 46 programs) | source key, `state`, `read_as` (`portal`, `agencies`), `funding_source`, `guide_url` (NULL: page or record only), `read_on`, `note` |
 | `program_burden` | One item of that reading: what the source says an applicant needs | `item` (ten scored: `sam_uei`, `state_vendor`, `portal_account`, `audit`, `match`, `resolution`, `letters`, `pre_application`, `plans_reports`, `reimbursement`; two recorded: `required_attachments`, `ta_offered`), `code` (`yes`, `no`, `not_stated`), `value` (match percent or attachment count), verbatim `quote`, `quote_url`. Loaded from `data/burden/*.csv` by `cli.py burden-load`; method in `docs/burden/method.md` |
 
 ## Views worth knowing

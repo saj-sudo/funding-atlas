@@ -491,6 +491,30 @@ tx_egrants,alerrt-travel-assistance-fy2027,plans_reports,not_stated,,,
 tx_egrants,alerrt-travel-assistance-fy2027,reimbursement,yes,,"All expenses reported on the FSR must be actual costs incurred by the grantee during the period of performance (not estimates, accruals, or based on the budgeted amount), reported after-the-fact, and be supported by an approved budget line item in eGrants.",https://egrants.gov.texas.gov/guides/guide-to-grants
 tx_egrants,alerrt-travel-assistance-fy2027,required_attachments,not_stated,,,
 tx_egrants,alerrt-travel-assistance-fy2027,ta_offered,not_stated,,,
+vt_fpr,vorec,sam_uei,not_stated,,,
+vt_fpr,vorec,state_vendor,yes,,"Projects selected for funding will then be required to satisfy State fiscal compliance requirements, including Act 154 Certificates of Good Standing, state risk assessment, W-9s, and Certificate of Insurance requirements.",https://fpr.vermont.gov/sites/fpr/files/documents/2027_VCGP_PreApplication_Guidance_Document.pdf
+vt_fpr,vorec,portal_account,not_stated,,,
+vt_fpr,vorec,audit,not_stated,,,
+vt_fpr,vorec,match,no,,"Holding true to VCGP history, no match will be required.",https://fpr.vermont.gov/recreation/recreation-grants/vorec-community-grant-program
+vt_fpr,vorec,resolution,not_stated,,,
+vt_fpr,vorec,letters,not_stated,,,
+vt_fpr,vorec,pre_application,yes,,"To apply for VCGP funding, there is a two-step application process that begins with a short pre-application submission.",https://fpr.vermont.gov/recreation/recreation-grants/vorec-community-grant-program
+vt_fpr,vorec,plans_reports,not_stated,,,
+vt_fpr,vorec,reimbursement,yes,,"VCGP is a reimbursement program, and grantees must be capable of financing the project and (after a grant agreement is fully executed) first paying for expenditures and then submitting a request to the State for reimbursement using the required documentation.",https://fpr.vermont.gov/recreation/recreation-grants/vorec-community-grant-program
+vt_fpr,vorec,required_attachments,yes,3,"To submit your pre-application, email the following documents to ANR.FPRRecreationGrants@vermont.gov by 11:59 PM ET on December 13, 2026.",https://fpr.vermont.gov/sites/fpr/files/documents/2027_VCGP_PreApplication_Guidance_Document.pdf
+vt_fpr,vorec,ta_offered,yes,,Staff at FPR will host virtual open office sessions for prospective applicants to learn more details about the grant program and ask questions.,https://fpr.vermont.gov/sites/fpr/files/documents/2027_VCGP_PreApplication_Guidance_Document.pdf
+vt_accd,municipal-planning-grant,sam_uei,not_stated,,,
+vt_accd,municipal-planning-grant,state_vendor,not_stated,,,
+vt_accd,municipal-planning-grant,portal_account,yes,,"The governing body must designate via the Municipal Resolution Form, who will have access to the GEARS online grants management system application, and grant should the application be awarded.",https://accd.vermont.gov/sites/accdnew/files/documents/CPR-MPG-FY7-Program%20Description-Final.pdf
+vt_accd,municipal-planning-grant,audit,not_stated,,,
+vt_accd,municipal-planning-grant,match,yes,10,"All applications are required to provide a minimum cash match of 10%, unless an application is for a first municipal plan or bylaw under 24 VSA Chapter 117.",https://accd.vermont.gov/sites/accdnew/files/documents/CPR-MPG-FY7-Program%20Description-Final.pdf
+vt_accd,municipal-planning-grant,resolution,yes,,"This document must be completed, signed by a majority of the City Council / Selectboard, and submitted with a MPG application.",https://accd.vermont.gov/community-development/funding-incentives/municipal-planning-grant
+vt_accd,municipal-planning-grant,letters,not_stated,,,
+vt_accd,municipal-planning-grant,pre_application,not_stated,,,
+vt_accd,municipal-planning-grant,plans_reports,not_stated,,,
+vt_accd,municipal-planning-grant,reimbursement,not_stated,,,
+vt_accd,municipal-planning-grant,required_attachments,yes,2,Additional Required Application Forms,https://accd.vermont.gov/community-development/funding-incentives/municipal-planning-grant
+vt_accd,municipal-planning-grant,ta_offered,yes,,Applicants may contact DHCD to ensure that the activity will meet the grant requirements.,https://accd.vermont.gov/sites/accdnew/files/documents/CPR-MPG-FY7-Program%20Description-Final.pdf
 wi_doa,economic-development,sam_uei,yes,,A UEI # must be provided. The UEI # is obtained by registering on SAM.gov at:,https://energyandhousing.wi.gov/Documents/CDBG/ED/Application%20CDBG-ED.pdf
 wi_doa,economic-development,state_vendor,not_stated,,,
 wi_doa,economic-development,portal_account,no,,CDBG-ED Applications must be emailed. Mailed applications will not be accepted.,https://energyandhousing.wi.gov/Documents/CDBG/ED/Application%20CDBG-ED.pdf

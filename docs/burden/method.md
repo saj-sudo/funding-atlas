@@ -72,18 +72,18 @@ taken: the first, then one read the other way (state portal or agency page) if t
 another connector, else the next. On 2026-12-01: 227 programs in 28 states qualify; 47 are drawn, 19 read from
 state portals and 28 from agency pages. The draw is written to `data/burden/sample_2026-12-01.csv`.
 
-Three drawn programs could not be read and are not coded, so the index holds **44 programs in 26 states** (19 portal,
-25 agency pages): Oregon's Levee Project Grant Fund (`www.oregon.gov/robots.txt` disallows `/biz` for every agent)
-and Vermont's VOREC and Municipal Planning Grant (the Vermont agency hosts disallow `ClaudeBot`, which the fetch
-script then honoured; under the robots rule of 2026-12-01 a training-crawler group does not bind the registry, so these
-two can be coded in a follow-up). They are not
-replaced: Oregon and Vermont have no other qualifying program.
+One drawn program could not be read and is not coded, so the index holds **46 programs in 27 states** (19 portal,
+27 agency pages): Oregon's Levee Project Grant Fund (`www.oregon.gov/robots.txt` disallows `/biz` for every agent). It
+is not replaced: Oregon has no other qualifying program. Vermont's VOREC and Municipal Planning Grant were skipped in
+the first reading (the Vermont agency hosts disallow `ClaudeBot`, which the fetch script then honoured) and were read
+and coded later on 2026-12-01 under the robots rule of that day, by which a training-crawler group does not bind the
+registry.
 
 ## How the coding was done (2026-12-01)
 
 `scripts/burden_fetch.py` saved each page and chosen guide as text (one GET each, robots checked, 3 s a host); the
-guide for each program is in `data/burden/guides_2026-12-01.csv` with the reason when there is none. 44 pages or portal
-records and 31 guides were read (one Alabama PDF has no text layer and counts as no guide). Five Claude agents coded eight
+guide for each program is in `data/burden/guides_2026-12-01.csv` with the reason when there is none. 46 pages or portal
+records and 33 guides were read (one Alabama PDF has no text layer and counts as no guide). Five Claude agents coded eight
 or nine programs each from the saved texts with this method and no network; `scripts/burden_check.py` then found all quotes in
 the files they cite. A keyword sweep (SAM, UEI, vendor, W-9, audit, resolution, ordinance, reimburse) over every
 `not_stated` item, and a full read of ten programs, led to seven recodes, each named in its program's note: six to
@@ -91,7 +91,9 @@ the files they cite. A keyword sweep (SAM, UEI, vendor, W-9, audit, resolution, 
 while building the program pages' display, when each `no` was read as a reader would read it. That review was also done by Claude. Then a separate agent re-coded five programs blind
 (without the first codes) from the same texts: 57 of 60 items agreed, two of the three that differed were corrected
 and one kept (`docs/burden/spotcheck_2026-12.md`). **No person has checked the codes.** The pages show only the reading
-date and a link here (Saj, 2026-12-01); this section is where how it was coded is said.
+date and a link here (Saj, 2026-12-01); this section is where how it was coded is said. The two Vermont programs were
+fetched and coded later the same day by one more Claude agent, with the same script, method and quote check, and their
+texts got the same keyword sweep; they were not in the full read of ten or the blind re-code.
 
 ## Where it lives
 
@@ -103,6 +105,6 @@ date and a link here (Saj, 2026-12-01); this section is where how it was coded i
 
 ## Limits
 
-Coded by AI agents and reviewed by AI, not yet by a person; 44 programs; one reading date. The quote check catches a quote that is not in the source; it cannot
+Coded by AI agents and reviewed by AI, not yet by a person; 46 programs; one reading date. The quote check catches a quote that is not in the source; it cannot
 catch a requirement that was missed. The sample is municipal-likely state programs open on the day, not every state
 program. A guide for a past round may differ from the next one.
