@@ -82,3 +82,31 @@ GAO on grant application burden for small and rural communities; Headwaters Econ
 
 **Verdict, as before: none found** scoring individual state programs on what an applicant must have before applying.
 Built as `docs/burden/` (2026-12-01).
+
+## Re-check for 14.2, the page usability scan (2026-12-01)
+
+Web searches and page reads before building, by an agent, 2026-12-01; the Adobe report pages answered 503 and were not
+read. **The 11-29 verdict was wrong on two points**: state website benchmarks newer than 2020 exist, and readability has
+been measured state by state.
+
+- **Recite Me, "Digital Accessibility in U.S. State Government Websites: A Benchmark Report"** (vendor, July 2025,
+  https://reciteme.com/us/?p=46444): an automated WCAG 2.2 scan of all 50 state **homepages**, a reading level banded
+  Easy, Intermediate or Advanced (72% Advanced), and missing page-language tags (67%).
+- **Adobe Digital Government Index, United States** (yearly, fifth edition 2026): accessibility, readability and
+  translation options of state sites under a "self-service" score. Which pages it samples and its readability formula
+  were not verified.
+- **Silktide Index**, "USA State Government" category (monthly): an automated WCAG 2.2 scan of 25 sampled pages per
+  state site, ranked.
+- AudioEye's 2025 Digital Accessibility Index (about 35,000 pages on about 800 government sites, no state breakdown
+  reported); NASCIO's "Here to Stay, Here to Grow" (August 2026, a survey of state accessibility officers, compliance
+  self-reported, nothing scanned).
+- Language access: Georgetown CCF (2024, Medicaid and CHIP sites, state by state) and the US Commission on Civil
+  Rights (2026, SNAP, county and hospital sites). Not grant pages.
+- Grant readability: HHS's Simpler NOFOs (Flesch-Kincaid target grade 10 or under; NIH adopting in 2026) and
+  Simpler.Grants.gov's research. Federal only.
+- ITIF's state benchmark has no edition after 2018 (its 2020 study covered unemployment sites, 2021 federal sites).
+
+**Verdict: the gap is narrower but open.** Every state benchmark found looks at homepages or a general sample of a
+state's site; none isolates grant or funding program pages, and nothing found combines an accessibility scan, a reading
+level and a language check on those pages, state by state. The scan is positioned as going from the homepage to the
+grant page, citing Recite Me, Adobe and Silktide as the nearest work. Built as `docs/usability/` (2026-12-01).
