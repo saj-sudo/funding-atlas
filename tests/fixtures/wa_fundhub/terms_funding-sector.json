@@ -1,0 +1,62 @@
+[
+ {
+  "id": 4,
+  "name": "Agriculture",
+  "slug": "agriculture"
+ },
+ {
+  "id": 26,
+  "name": "Buildings &amp; Infrastructure",
+  "slug": "buildings-infrastructure"
+ },
+ {
+  "id": 70,
+  "name": "Climate",
+  "slug": "climate"
+ },
+ {
+  "id": 53,
+  "name": "Energy Efficiency",
+  "slug": "energy-efficiency"
+ },
+ {
+  "id": 29,
+  "name": "Environmental Justice",
+  "slug": "environmental-justice"
+ },
+ {
+  "id": 30,
+  "name": "Hazard &amp; Emergency Management",
+  "slug": "hazard-emergency-management"
+ },
+ {
+  "id": 32,
+  "name": "Home &amp; Vehicle Upgrades",
+  "slug": "home-vehicle-upgrades"
+ },
+ {
+  "id": 5,
+  "name": "Land &amp; Water Management",
+  "slug": "land-water-management"
+ },
+ {
+  "id": 63,
+  "name": "Manufacturing",
+  "slug": "manufacturing"
+ },
+ {
+  "id": 33,
+  "name": "Resilience",
+  "slug": "resilience"
+ },
+ {
+  "id": 84,
+  "name": "Technology",
+  "slug": "technology"
+ },
+ {
+  "id": 83,
+  "name": "Transportation",
+  "slug": "transportation"
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": 65,
+  "name": "Agriculture",
+  "slug": "agriculture"
+ },
+ {
+  "id": 19,
+  "name": "Businesses",
+  "slug": "businesses"
+ },
+ {
+  "id": 20,
+  "name": "Education",
+  "slug": "education"
+ },
+ {
+  "id": 21,
+  "name": "Individuals",
+  "slug": "individuals"
+ },
+ {
+  "id": 22,
+  "name": "Local Government",
+  "slug": "local-government"
+ },
+ {
+  "id": 23,
+  "name": "Nonprofits",
+  "slug": "nonprofits"
+ },
+ {
+  "id": 76,
+  "name": "Rural",
+  "slug": "rural"
+ },
+ {
+  "id": 24,
+  "name": "State Agencies",
+  "slug": "state-agencies"
+ },
+ {
+  "id": 8,
+  "name": "Tribes",
+  "slug": "tribes"
+ },
+ {
+  "id": 25,
+  "name": "Utilities",
+  "slug": "utilities"
+ }
+]

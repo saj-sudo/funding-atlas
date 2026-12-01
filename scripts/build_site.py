@@ -113,6 +113,7 @@ CONNECTOR_LABEL = {
     "or_biz": "Business Oregon",
     "nc_grants": "nc.gov Grant Opportunities (directory)",
     "wa_fund_directory": "Washington Fund Directory (State Treasurer, directory)",
+    "wa_fundhub": "Washington FundHub (state funding posts)",
     "ky_dlg": "Kentucky DLG Portal (Office of State Grants)",
     "vt_accd": "Vermont ACCD (Housing and Community Development)",
     "vt_vtrans": "Vermont Agency of Transportation (Municipal Assistance)",
@@ -171,7 +172,7 @@ CONNECTOR_LABEL = {
 CONNECTOR_KIND = {
     "pa_grants": "portal", "wv_grants": "portal", "ca_grants": "portal", "il_csfa": "portal", "webgrants": "portal",
     "tx_egrants": "portal", "nj_dca_sage": "portal", "ny_sfs": "portal", "ky_dlg": "portal", "nm_dfa": "portal",
-    "nc_grants": "directory", "wa_fund_directory": "directory",
+    "nc_grants": "directory", "wa_fund_directory": "directory", "wa_fundhub": "portal",
 }
 # States with no state source read, and why, in one plain sentence each. From docs/surveys/state_portals.md and
 # the roadmap's decisions (12.0, 12.5); a state that gains a connector drops out of this table by itself.
