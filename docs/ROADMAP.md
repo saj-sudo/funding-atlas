@@ -96,7 +96,56 @@ What is done, what is next, and why. One session per item. The spec is in `SPEC.
 
 ## Next
 
-### Start here (updated 2026-12-01, 14.1: the application burden index)
+### Start here (updated 2026-12-01 evening: 14.2, 14.3, 14.4, 14.6 and the five reopened hosts)
+
+**Shipped on this branch, 2026-12-01, at Saj's word ("do all the other sessions"; CLAUDE.md's one-a-session rule
+overridden, each still its own commits, tested and pushed):**
+- **14.2, page usability scan** (`docs/usability/`): 401 of 426 state program pages read in a headless browser. 52% fail
+  a serious or critical WCAG 2.1 check, median grade 10.0, 99% declare a language, 72% offer another; portals worse
+  than agency pages. ADA Title II dates confirmed: April 26, 2027 (50,000+), April 26, 2028 (smaller), 91 FR 20902.
+- **Burden index, Vermont's two** (VOREC, Municipal Planning Grant): 46 programs in 27 states.
+- **Reopened hosts**: `al_adeca` built (10 records), `ar_ardot` built (4), `ne_nifa` built (1). WIFA and Game and Parks
+  are behind Cloudflare challenges: nothing built. A `probe-hosts` run from the daily runner (2026-12-01, run
+  46718571938) read ADECA and ARDOT with 200s and got WIFA's challenge too, so **WIFA is walled for good** (the GOCPP
+  rule) unless the authority lets the reader in. A second run (46720368017) got the same challenge from Game and Parks
+  (**walled for good**, likewise) and read NIFA with a 200. Nebraska's LWCF and RTP stay missing.
+- **14.3, Maryland coverage audit** (`docs/coverage/`): about half of the money programs in the agencies we read are
+  held; gaps named; five of our records open past their own deadline.
+- **14.4, CommonGrants state feeds** (`docs/commongrants_states.md`): all four are third-party proxies; none switched.
+- **14.6, findings piece**: a draft in `docs/findings/`, every number traced to `queries.sql`.
+
+**Waits on Saj (decisions, no session needed):**
+1. **OpenGrants**: its dataset says CC BY 4.0, its 2022 terms bar robots. The files were fetched once; only a match
+   table is committed. Keep it, or delete `data/coverage/maryland_opengrants_2026-12-01.csv` and ask OpenGrants.
+2. **14.6 draft**: edit or drop. Its headline (84% of logged changes came in a run after our own code release) is an
+   upper bound and needs care before anyone outside reads it.
+3. **Pennsylvania**: read `pa_grants` from the eGrants beta API (one request, same keys; ~320 capitalisation-only
+   change entries once, unless `normalize` folds case)? Find out who runs the host first.
+4. **Washington**: a `wa_fundhub` connector (FundHub's WordPress route: statuses, dates, amounts, applicant types)?
+5. Scope calls: ARDOT's transit pages (5311, 5310) and NIFA's Native American Community Impact Grant, both left out.
+6. Still from before: 14.5's e-mail to send; 14.7 (a nonprofit view) to decide; the VDOT and Oregon e-mails in
+   `docs/outreach.md` to send.
+
+**Dated:**
+- **On or after 2026-12-02: Tennessee keep-or-drop**, from the daily logs. New evidence: on 2026-12-01 the cloud container
+  got 403 on 2 of 5 `www.tn.gov` pages (14.2's scan); the daily runner's own runs are the deciding evidence.
+- **On or after 2026-12-15: VDOT and Oregon drop-or-keep** (below, unchanged).
+
+**Next sessions, in order:**
+1. **`ct_demhs` moved** (found by 14.2): DEMHS now sits under DESPP; all seven stored pages answer 404 and the connector
+   falls back to its stored records, so they show as read. Re-survey the new pages and repoint the reader.
+2. **Maryland status fixes** (found by 14.3): CDBG Recovery Housing, NourishMD, Housing Leadership Awards, SolarAPP+ and
+   Volunteer Fire Assistance open past their stated deadline; MEAP held exhausted and AAHPP Non-Capital held open look
+   wrong. One session: read why each reader holds that status, fix the rule, measure.
+3. **Maryland gaps in agencies we read** (14.3): DHCD's Local Government Infrastructure Financing and HOME, DNR's
+   Program Open Space Stateside and ORLP, MDEM's two cyber programs, MDOT's TAP and RTP, MHT's Certified Local
+   Government grants. One agency a session.
+4. The shared-rule wishes the three new connectors left local ("continuous funding cycle", "cycle closed on", "any
+   time", "Eligible Sponsors", LWCF's and RTP's match wording): lift one at a time with `measure_tagger.py` and
+   `measure_fixtures.py` once a third case appears.
+5. 14.8 (Spanish pages, outreach write-up, USASpending) when Saj picks one.
+
+### Start here (earlier, 2026-12-01 morning, 14.1: the application burden index)
 
 **14.1 on this branch (2026-12-01): the application burden index is built** (Done row; `docs/burden/`). 44 state
 programs, ten items each, every yes and no with a quote; the memo's headline is that sources say little (3.0 of 10
@@ -750,6 +799,7 @@ decide what gets built next.
 | 2026-12-01 | WIFA not built: readable under the robots rule, walled by a Cloudflare challenge from the cloud container; a `probe-hosts` run with `AZ-WIFA` decides. A 200 on the runner leads to a build session from the saved bodies; a challenge there too means walled for good (the GOCPP rule) unless the authority allows the reader | CLAUDE.md: a source that walls the reader is recorded, no headless browser | `docs/connectors/arizona.md` |
 | 2026-12-01 | Game and Parks walled: a Cloudflare challenge on every page from the cloud container, `robots.txt` aside; a runner probe (`NE-NGPC`) decides, as for WIFA | the robots rule reopened it; no headless browser | `docs/connectors/nebraska.md` |
 | 2026-12-01 | NIFA: only C4H built; the Native American Community Impact Grant left out (tribal housing entities and nonprofits), for Saj | the 12.11 keep rule; a tribal housing entity is not a political subdivision; one line in `PAGES` if Saj counts it | `docs/connectors/nebraska.md` |
+| 2026-12-01 | WIFA and Nebraska Game and Parks walled for good (the GOCPP rule): the daily runner's `probe-hosts` runs (46718571938, 46720368017) got the same Cloudflare challenge as the container; ADECA, ARDOT and NIFA answered 200 there | the runner is the reader that matters; reopen only if an authority lets the reader in | `docs/connectors/arizona.md`, `docs/connectors/nebraska.md` |
 
 ## Open questions (do not resolve in code yet)
 
