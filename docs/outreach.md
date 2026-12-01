@@ -130,6 +130,31 @@ Subject: Permission to read the Programs index once a day
 > Saj Chandoo
 > Funding Atlas
 
+### Pennsylvania eGrants (drafted 2026-12-01, not sent)
+
+To: [the pa.gov grants team, from https://www.pa.gov/grants contact or feedback link]
+Subject: Is the eGrants beta API at egrants-apibeta.azurewebsites.net yours to rely on?
+
+> Hello,
+>
+> I run Funding Atlas (https://saj-sudo.github.io/funding-atlas/), a free, open registry that lists the state and
+> federal funding programs a town or county can apply for, state by state, with deadlines and a log of what changed.
+> For Pennsylvania it lists the grants on pa.gov's grant search, each linking back to its pa.gov page.
+>
+> Today it reads each grant page once a day (about 380 pages, a few tenths of a second apart). A public JSON route,
+> https://egrants-apibeta.azurewebsites.net/api/grants/, returns the same records in one request, and a CommonGrants
+> demo project names it as "Pennsylvania's eGrants Beta API". Before I read from it instead, two questions:
+>
+> 1. Is it the Commonwealth's, and is it meant for public use, or is it a test deployment?
+> 2. If it is yours, it is answering with Django's debug pages switched on (any unknown address shows the debug 404
+>    page). You may want to turn that off.
+>
+> If you would rather I keep reading pa.gov's pages, nothing changes.
+>
+> Thank you,
+> Saj Chandoo
+> Funding Atlas
+
 ## Log
 
 | Date | Route | Who | Sent | Reply | What it changes |

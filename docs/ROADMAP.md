@@ -119,8 +119,10 @@ overridden, each still its own commits, tested and pushed):**
    table is committed. Keep it, or delete `data/coverage/maryland_opengrants_2026-12-01.csv` and ask OpenGrants.
 2. **14.6 draft**: edit or drop. Its headline (84% of logged changes came in a run after our own code release) is an
    upper bound and needs care before anyone outside reads it.
-3. **Pennsylvania**: read `pa_grants` from the eGrants beta API (one request, same keys; ~320 capitalisation-only
-   change entries once, unless `normalize` folds case)? Find out who runs the host first.
+3. **Pennsylvania** (explored 2026-12-01, Saj: switch only if the host is the Commonwealth's): the eGrants beta API's
+   owner could not be established (no pa.gov page names it; a Django debug deployment on a generic Azure name), so the
+   page reader stays. **Send the e-mail** in `docs/outreach.md` (Pennsylvania eGrants); on a yes the switch is ready
+   (casing rule settled, `docs/connectors/pa_grants.md`).
 4. **Washington**: a `wa_fundhub` connector (FundHub's WordPress route: statuses, dates, amounts, applicant types)?
 5. Scope calls: ARDOT's transit pages (5311, 5310) and NIFA's Native American Community Impact Grant, both left out.
 6. Still from before: 14.5's e-mail to send; 14.7 (a nonprofit view) to decide; the VDOT and Oregon e-mails in
@@ -800,6 +802,7 @@ decide what gets built next.
 | 2026-12-01 | Game and Parks walled: a Cloudflare challenge on every page from the cloud container, `robots.txt` aside; a runner probe (`NE-NGPC`) decides, as for WIFA | the robots rule reopened it; no headless browser | `docs/connectors/nebraska.md` |
 | 2026-12-01 | NIFA: only C4H built; the Native American Community Impact Grant left out (tribal housing entities and nonprofits), for Saj | the 12.11 keep rule; a tribal housing entity is not a political subdivision; one line in `PAGES` if Saj counts it | `docs/connectors/nebraska.md` |
 | 2026-12-01 | WIFA and Nebraska Game and Parks walled for good (the GOCPP rule): the daily runner's `probe-hosts` runs (46718571938, 46720368017) got the same Cloudflare challenge as the container; ADECA, ARDOT and NIFA answered 200 there | the runner is the reader that matters; reopen only if an authority lets the reader in | `docs/connectors/arizona.md`, `docs/connectors/nebraska.md` |
+| 2026-12-01 | `pa_grants` not switched to the eGrants beta API (Saj's stop rule: only if the host is the Commonwealth's) | no pa.gov page or script names the host; it runs Django with debug pages on under a generic Azure name; the owner is asked (`docs/outreach.md`). The casing rule for a later switch is settled: sentence case on each comma-separated part fits all 428 casing differences | `docs/connectors/pa_grants.md` |
 
 ## Open questions (do not resolve in code yet)
 

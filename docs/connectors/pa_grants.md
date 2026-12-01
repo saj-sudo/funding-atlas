@@ -208,3 +208,36 @@ to use when the run gets too slow. The payload is `{"hit": <copapwp* fields>, "d
    ORDER BY status, closes_at;` eyeballed against `penndot/25`, `pema/10`, `dced/51`, `dced/2`, `dmva/1`.
 4. `SELECT COUNT(*) FROM v_navigator_program WHERE state='PA';` near the 22 open-to-municipalities records of the
    survey date, less what the relevance tiers drop; `cli.py export` lists a PA row count and `site/pa/` shows them.
+
+## The eGrants beta API, explored (2026-12-01; not switched)
+
+14.4 (`docs/commongrants_states.md`) found that Agile Six's CommonGrants proxy for Pennsylvania reads
+`https://egrants-apibeta.azurewebsites.net/api/grants/`, which returns all 380 grants in one GET (1.1 MB, the same
+34-field object pa.gov embeds in each grant page's `data-page-api-data`; `shortIssuingAgency/issuingAgencyGrantNumber`
+equals our `source_id` for all 380). Saj said: switch, with today's reader as fallback, **only if the host is the
+Commonwealth's**; map the API's casing to the page's.
+
+**Who runs it: not established, so not switched.** Read with our User-Agent, 3 s apart:
+- pa.gov's grant page (`/grants/search/grant-details/dced/51`) and its site script (`clientlib-site...min.js`, 226 KB)
+  name no such host and no `/api/grants` route: the record is put in the page on the server, and the page's scripts
+  call only pa.gov, Coveo and analytics hosts.
+- The host is a generic Azure App Service name under the `*.azurewebsites.net` certificate, so TLS says nothing about
+  the owner. It answers as `gunicorn`; `/` is 404, and an unknown path returns **Django's debug 404 page ("You're
+  seeing this error because you have DEBUG = True")**, the mark of a development or test deployment. No `robots.txt`
+  (404), no key, no documentation route found.
+- The only public naming is Agile Six's README (`github.com/agilesix/cg-api-pa`): "Pennsylvania's eGrants Beta API",
+  no owner named.
+
+Under Saj's stop rule the page reader stays. The question goes to the Commonwealth (`docs/outreach.md`, Pennsylvania
+eGrants, drafted for Saj; it also tells them about the debug pages).
+
+**The casing rule is settled, so the switch is ready on a yes.** Compared with the 380 page payloads stored in
+`raw_record` (last read 2026-11-30): every field equal except `last_modified` (a rebuild stamp, not a change date), 428
+casing-only differences (`category` 300, `populationServedType` 74, `fundingType` 33, `populationServedGeography` 21)
+and 13 real changes since the last run (status 3, dates 8, resources 2). One rule fits all 428: **sentence case on each
+comma-separated part** (first letter upper, the rest lower: "Community & Economic Development" to "Community &
+economic development"). Applied in `normalize` to API payloads only, the stored hashes would not move.
+
+**When the Commonwealth says yes**, the build is the switch plan in `docs/commongrants_states.md` ("Pennsylvania"),
+with the casing rule above and today's Coveo + page reader as the fallback when the API fails, changes shape or drops
+by more than half.
