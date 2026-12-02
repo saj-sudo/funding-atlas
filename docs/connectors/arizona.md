@@ -137,3 +137,19 @@ is built only when it names a local applicant), writes the field mapping here, a
 (SRF loans as `loan`; status only from what a page says; dates only with a year). Fixtures would have to be saved through the
 runner too (`scripts/probe_arizona.py` cannot reach the site from here). **If the runner is challenged as well**: WIFA joins
 Housing, ADOT, DEMA and Commerce as walled for good (the GOCPP rule), unless the authority allows the reader.
+
+## State Parks walled from the runner (2026-12-02)
+
+The first daily run with fallback counts (migration 0017; 2026-12-02 07:18 UTC, run 46828045340) served all five
+`az_parks` records from stored copies: `lwcf`, `competitive-lwcf`, `ohv`, `rtp` and `route-66` each answered 403.
+
+- **From the cloud container** (2026-12-02): `robots.txt` (`User-agent: *` / `Disallow:`) and the pages answer 200,
+  `server: nginx`.
+- **From the Actions runner** (`probe-hosts` run 46901940164, `AZ-PARKSPAGES`, added for this; the older `AZ-PARKS`
+  entry is the WebGrants storefront): `robots.txt` and both pages tried answer **403 from `server: CloudFront`**, an
+  HTML error page before the site is reached. The block sits in the CDN in front of the site and refuses the runner's
+  network, not our agent: the same User-Agent gets the site from another network.
+
+Read the same way as Tennessee (Saj, 2026-12-02: probe, then decide): the records stay, served from their stored
+copies and counted as such on every run; watch `run.fallback_count` for a week; still 403 on or after 2026-12-09 means
+walled for good under the 12.6j rule, put to Saj (drop the reader, keep the records, or ask Arizona State Parks).
