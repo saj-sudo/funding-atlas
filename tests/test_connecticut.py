@@ -134,3 +134,62 @@ def test_module_contract(name):
     m = mod(name)
     assert m.CONNECTOR == name and m.AGENCY_CODE.startswith("CT-") and m.CATEGORY_LABEL
     assert callable(m.fetch) and callable(m.normalize) and callable(m.resolve_missing)
+
+
+def test_a_fallback_is_named_with_its_reason(monkeypatch):
+    """A page served from its stored copy is noted (slug, why, records) so the run can say so (migration 0017)."""
+    m = mod("ct_deep")
+    monkeypatch.setattr(hl.time, "sleep", lambda s: None)
+    blocked = m.BASE + m.PAGES["oswa"]
+
+    def site(client, url, fail):
+        if url == blocked:
+            if fail == "timeout":
+                raise httpx.ConnectTimeout("slow")
+            req = httpx.Request("GET", url)
+            raise httpx.HTTPStatusError("no", request=req, response=httpx.Response(403, request=req))
+        slug = next(s for s, p in m.PAGES.items() if url == m.BASE + p)
+        return (FIX / "ct_deep" / f"{slug}.html").read_text(encoding="utf-8")
+
+    prior = {"oswa": {"page": {}}, "ugcg": {"page": {}}}
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, "403"))
+    m.fetch(prior=prior)
+    assert m.SITE.last_fallbacks == [("oswa", "403", 1)]
+    monkeypatch.setattr(hl, "get", lambda c, u: site(c, u, "timeout"))
+    m.fetch(prior=prior)
+    assert m.SITE.last_fallbacks == [("oswa", "ConnectTimeout", 1)]
+    monkeypatch.setattr(hl, "get", lambda c, u: (FIX / "ct_deep" / ("oswa.html" if u == blocked else "ugcg.html"))
+                        .read_text(encoding="utf-8"))
+    m.fetch(prior=prior)
+    assert m.SITE.last_fallbacks == []
+
+
+def test_the_run_row_carries_the_fallback(monkeypatch):
+    import db
+    from pipeline.diff import render
+    from pipeline.run import run_connector
+
+    m = mod("ct_deep")
+    monkeypatch.setattr(hl.time, "sleep", lambda s: None)
+    conn = db.connect(":memory:")
+    db.apply_schema(conn)
+
+    def ok(client, url):
+        slug = next(s for s, p in m.PAGES.items() if url == m.BASE + p)
+        return (FIX / "ct_deep" / f"{slug}.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(hl, "get", ok)
+    first = run_connector("ct_deep", conn)
+    assert tuple(conn.execute("SELECT fallback_count, fallback_note FROM run WHERE id = ?", (first,)).fetchone()) == (0, None)
+
+    def blocked(client, url):
+        if url == m.BASE + m.PAGES["oswa"]:
+            req = httpx.Request("GET", url)
+            raise httpx.HTTPStatusError("no", request=req, response=httpx.Response(403, request=req))
+        return ok(client, url)
+
+    monkeypatch.setattr(hl, "get", blocked)
+    second = run_connector("ct_deep", conn)
+    row = conn.execute("SELECT fetched_count, fallback_count, fallback_note FROM run WHERE id = ?", (second,)).fetchone()
+    assert tuple(row) == (2, 1, "oswa 403")
+    assert "pages not read: oswa 403" in render(conn, second)

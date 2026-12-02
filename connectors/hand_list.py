@@ -227,6 +227,7 @@ class HandListConnector:
         gone (404, 410) is skipped, so its records go missing. Stops once `limit` records exist."""
         prior = prior or {}
         records: list[RawRecord] = []
+        self.last_fallbacks: list[tuple[str, str, int]] = []   # (slug, why, records served from the stored copy)
         first = True
         with client() as c:
             for slug, spec in self.PAGES.items():
@@ -244,8 +245,11 @@ class HandListConnector:
                     # counts them and they read `unknown`, instead of a stored copy passing as read (ct_demhs, 2026-12-01).
                     if isinstance(e, httpx.HTTPStatusError) and e.response.status_code in (404, 410):
                         continue
-                    records += [RawRecord(source_connector=self.CONNECTOR, source_id=sid, payload=p)
-                                for sid, p in prior.items() if sid == slug or sid.startswith(slug + "#")]
+                    stored = [RawRecord(source_connector=self.CONNECTOR, source_id=sid, payload=p)
+                              for sid, p in prior.items() if sid == slug or sid.startswith(slug + "#")]
+                    why = str(e.response.status_code) if isinstance(e, httpx.HTTPStatusError) else type(e).__name__
+                    self.last_fallbacks.append((slug, why, len(stored)))
+                    records += stored
                     continue
                 for sid, payload in self.records_for(slug, spec, pages, len(records)):
                     records.append(RawRecord(source_connector=self.CONNECTOR, source_id=sid, payload=payload))
