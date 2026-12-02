@@ -138,9 +138,9 @@ overridden, each still its own commits, tested and pushed):**
   (cdbg, infrastructure-planning, downtown-improvement, threestar) and `tn_tdot` 1 of 1 (tap), all 403. Read
   `run.fallback_count` daily; still 403 on 2026-12-09: the 12.6j rule (blocked for good), put to Saj.
 - **Arizona State Parks (`az_parks`) answered 403 on all 5 pages** in the same run, served from stored copies; from the
-  cloud container the same pages answer 200 (nginx, `robots.txt` allows `*`). Saj: probe, then decide. A `probe-hosts`
-  run with `AZ-PARKSPAGES` (added 2026-12-02; the older `AZ-PARKS` entry is the WebGrants storefront) gives the
-  runner's view; the outcome goes in `docs/connectors/arizona.md`.
+  cloud container the same pages answer 200 (nginx, `robots.txt` allows `*`). The runner probe (`AZ-PARKSPAGES`, run
+  46901940164) got **403 from CloudFront** on `robots.txt` and both pages: the CDN refuses the runner's network. Treated
+  like Tennessee: watch `fallback_count` a week, decide on or after 2026-12-09 (`docs/connectors/arizona.md`).
 - **First reads on the runner, clean** (same run, no fallbacks): `al_adeca` 10 added, `ar_ardot` 4, `ne_nifa` 1,
   `wa_fundhub` 130, `ct_demhs` 7 changed (the URL only).
   got 403 on 2 of 5 `www.tn.gov` pages (14.2's scan); the daily runner's own runs are the deciding evidence.
