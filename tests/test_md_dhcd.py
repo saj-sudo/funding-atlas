@@ -436,3 +436,22 @@ def test_srp_tags_are_deduplicated():
     p = md.normalize(srp_record(), today=TODAY)
     pairs = [(t.value, t.source_code) for t in p.applicant_types]
     assert len(pairs) == len(set(pairs))
+
+
+def test_open_box_after_its_own_deadline_reads_unknown():
+    """2026-12-02 (14.3): three DHCD boxes still said Open weeks after the deadline they printed."""
+    p = payload("policy-and-legislation/housing-starts-here-executive-order/maryland-housing-leadership-awards")
+    assert md.SITE.status_fields(p, [], date(2026, 10, 15))["status"] == "open"
+    late = md.SITE.status_fields(p, [], date(2026, 11, 30))
+    assert late["status"] == "unknown" and late["closes_at"] == date(2026, 11, 1)
+    assert "November 1, 2026" in late["closes_at_text"]
+
+def test_spent_funding_for_a_past_cycle_is_not_exhausted_once_the_next_begins():
+    lines = [("funding status", "Funding is fully spent for 2025–2026 (Waitlist only — assistance is not guaranteed)"),
+             ("next funding cycle", "November 1, 2026 (October 1 for Garrett County only) - September 30, 2027, "
+                                    "depending on available funding.")]
+    assert md.status_for(lines, date(2026, 10, 15)) == "exhausted"
+    assert md.status_for(lines, date(2026, 11, 30)) == "unknown"
+    assert md.status_for(lines[:1], date(2026, 11, 30)) == "exhausted"
+    meap = payload("energy-home-repair/energy-grants-and-loans-residents/maryland-energy-assistance-program")
+    assert md.SITE.status_fields(meap, [], date(2026, 11, 30))["status"] == "unknown"

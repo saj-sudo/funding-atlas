@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -50,6 +51,11 @@ def run(
     db.apply_schema(conn)
     run_id = run_connector(connector, conn, limit=limit)
     typer.echo(render(conn, run_id))
+    row = conn.execute("SELECT fallback_count, fallback_note FROM run WHERE id = ?", (run_id,)).fetchone()
+    if row["fallback_note"] and os.environ.get("GITHUB_ACTIONS") == "true":
+        # a page served from its stored copy is a read that did not happen; say so in the run summary (0017)
+        typer.echo(f"::warning title={connector} served {row['fallback_count']} record(s) from stored copies::"
+                   f"pages not read: {row['fallback_note']}")
 
 
 @app.command()

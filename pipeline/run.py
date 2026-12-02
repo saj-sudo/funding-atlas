@@ -215,14 +215,17 @@ def run_connector(name: str, conn: sqlite3.Connection, limit: int | None = None)
         )
         programs = [connector.normalize(r) for r in raws]
         counts = upsert(conn, run_id, programs, now)
+        fallbacks = getattr(getattr(connector, "SITE", None), "last_fallbacks", None)
+        fb_count = sum(n for _, _, n in fallbacks) if fallbacks is not None else None
+        fb_note = "; ".join(f"{slug} {why}" for slug, why, _ in fallbacks) if fallbacks else None
         missing = 0
         if limit is None:
             seen = {p.source_id for p in programs}
             missing = mark_missing(conn, run_id, name, seen, connector.resolve_missing, now)
         conn.execute(
             "UPDATE run SET finished_at = ?, status = 'ok', fetched_count = ?, added_count = ?,"
-            " changed_count = ?, missing_count = ? WHERE id = ?",
-            (utcnow(), len(raws), counts["added"], counts["changed"], missing, run_id),
+            " changed_count = ?, missing_count = ?, fallback_count = ?, fallback_note = ? WHERE id = ?",
+            (utcnow(), len(raws), counts["added"], counts["changed"], missing, fb_count, fb_note, run_id),
         )
         conn.commit()
     except Exception as exc:  # noqa: BLE001 - record the failure, then re-raise

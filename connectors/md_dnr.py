@@ -160,6 +160,8 @@ def status_fields_for(main_html: str, today: date) -> dict[str, Any]:
 
     if status is None and closes_at:
         status = "open" if closes_at >= today else "unknown"
+    if status == "open" and closes_at and closes_at < today:
+        status = "unknown"             # the page still says open after its own deadline: it contradicts itself
     if status is None:
         status = "unknown"
     return {

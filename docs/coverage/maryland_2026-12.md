@@ -233,6 +233,9 @@ fetched again for this audit.
   page text behind it.
 - **AAHPP Non-Capital Grants** (`md_mht`) is held `open`. Its stored page gives the deadline as "mid-November"; Compass
   says closed.
+- **Followed up 2026-12-02** (roadmap 12.13i): the five and MEAP now read `unknown` (a page that says open, or spent,
+  against its own dates contradicts itself); AAHPP Non-Capital stays `open`, because MHT's own index lists it as open
+  and "mid-November" names no date.
 - **Resilient Maryland** (`md_mea`): both say closed. The page gives "December 31, 2025" and "January 9, 2026", and
   the registry kept the first.
 

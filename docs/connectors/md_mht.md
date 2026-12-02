@@ -131,3 +131,10 @@ required), `maryland-heritage-areas-program-project-grants` (two ranges → null
 `loans-historic-preservation` (year-round prose, loan), `maritime-heritage-grant-program` (pass-through, range amount,
 dates without years), `small-commercial-tax-credit` (rolling until cap), `donate-or-convey-easement` (Timeline but no
 eligibility section, excluded).
+
+
+## AAHPP Non-Capital stays open (2026-12-02)
+
+The Maryland coverage audit (14.3) flagged AAHPP Non-Capital Grants as `open` past a "mid-November" deadline. MHT's own
+open-programs index lists it on the run date, and "mid-November" names no date, so the record keeps the source's word
+(`open`); reading "mid-November" as November 15 would be a guess. Revisit if the index drops it.

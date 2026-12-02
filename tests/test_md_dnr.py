@@ -91,10 +91,13 @@ def test_closed_sentence_and_forecast_month():
 
 
 def test_open_sentences_negation_and_rolling():
-    assert fields("<p>The 2025 VFA Grant application period is now open and closes on September 15, 2025 at 4:00 p.m.</p>") == {
+    vfa = "<p>The 2025 VFA Grant application period is now open and closes on September 15, 2025 at 4:00 p.m.</p>"
+    assert fields(vfa, date(2025, 9, 1)) == {
         "status": "open", "opens_at": None, "closes_at": date(2025, 9, 15), "rolling": None,
         "closes_at_text": "The 2025 VFA Grant application period is now open and closes on September 15, 2025 at 4:00 p.m.",
     }
+    # still "now open" after its own deadline: the page contradicts itself (2026-12-02)
+    assert fields(vfa)["status"] == "unknown" and fields(vfa)["closes_at"] == date(2025, 9, 15)
     f = fields("<p>Applications are accepted on a rolling basis and evaluated annually.</p>")
     assert f["status"] == "open" and f["rolling"] is True
     assert fields("<p>The WIF is no longer accepting applications through the Grants Gateway solicitation.</p>")["status"] == "unknown"

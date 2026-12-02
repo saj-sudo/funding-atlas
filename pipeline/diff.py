@@ -55,6 +55,8 @@ def render(conn: sqlite3.Connection, run_id: int) -> str:
         f"fetched {run['fetched_count'] or 0} · added {run['added_count'] or 0} · "
         f"changed {run['changed_count'] or 0} · missing {run['missing_count'] or 0}",
     ]
+    if run.get("fallback_note"):
+        out += ["", f"from stored copies: {run.get('fallback_count') or 0} record(s), pages not read: {run['fallback_note']}"]
     if run.get("error"):
         out += ["", f"error: {run['error']}"]
 

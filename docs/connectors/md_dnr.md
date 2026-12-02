@@ -149,3 +149,11 @@ posted) are the ones to watch; both will show in the diff when their pages chang
 rolling), `forests__pages__programapps__forestlegacy` (rolling; private land; pass-through),
 `met__pages__tax_benefits` (empty H1 → H2 name; unknown), `land__pages__greenspace-equity-program` (closed; unit H1).
 Written by `scripts/probe_maryland_sharepoint.py md_dnr`.
+
+
+## Open after its own deadline (2026-12-02)
+
+Found by the Maryland coverage audit (14.3, `docs/coverage/maryland_2026-12.md`): Volunteer Fire Assistance said "now open" after November 25, 2026 (and on the first live read, Keep Maryland Beautiful after its December 1 deadline). A page that still says
+open after the deadline it prints contradicts itself, so the record reads `unknown` with the deadline sentence kept
+(SPEC: `unknown` beats a guess); before the deadline it still reads open. Measured with `scripts/measure_tagger.py` on
+the 8,010 stored records at its fixed date (2026-11-11): only the intended records move. Tests in `tests/test_md_dnr.py`.

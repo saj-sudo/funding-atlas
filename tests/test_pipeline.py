@@ -24,7 +24,7 @@ def make_program(**overrides) -> Program:
         funding_type="grant",
         funding_source="direct",
         status="open",
-        closes_at=date(2026, 12, 1),
+        closes_at=date(2099, 12, 1),   # far ahead: the views compare with today
         applicant_types=[ApplicantTag(value="municipality", source_code="02"),
                          ApplicantTag(value="county", source_code="01")],
         categories=[CategoryTag(value="water", source_code="ENV")],
@@ -76,9 +76,9 @@ def test_add_then_unchanged_then_changed(conn):
     change = conn.execute("SELECT * FROM program_change WHERE run_id = ?", (r3,)).fetchone()
     fields = json.loads(change["changed_fields"])
     assert set(fields) == {"closes_at", "alns"}
-    assert fields["closes_at"] == {"old": "2026-12-01", "new": "2027-01-15"}
+    assert fields["closes_at"] == {"old": "2099-12-01", "new": "2027-01-15"}
     assert load_existing(conn, "test", "1")["last_changed"] == "2026-10-03T00:00:00Z"
-    assert "closes_at 2026-12-01 → 2027-01-15" in render(conn, r3)
+    assert "closes_at 2099-12-01 → 2027-01-15" in render(conn, r3)
 
 
 def test_missing_record_is_resolved(conn):
