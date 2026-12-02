@@ -17,6 +17,9 @@ dev = [
     "pytest>=8.2",
     "ruff>=0.6",
 ]
+mcp = [
+    "mcp>=2.3,<3",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

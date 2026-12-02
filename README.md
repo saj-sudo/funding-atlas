@@ -96,6 +96,10 @@ for another site to read without parsing the page (`docs/summary_json.md`).
 
 The database behind the live site is downloadable at `/atlas.db.gz` on the site (SQLite; about 84 MB unpacked today, most of it the raw payloads that let warm runs skip unchanged records).
 
+An assistant can read the same database through a small read-only MCP server that runs on your machine:
+`uv run --group mcp python cli.py mcp` (four tools: find programs, one program, recent changes, coverage; setup in
+`docs/mcp.md`).
+
 ## Licenses
 
 Code: MIT ([LICENSE](LICENSE)). Records and exports: Open Database License ([LICENSE-DATA](LICENSE-DATA)).

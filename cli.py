@@ -165,6 +165,21 @@ def briefing(
     typer.echo(build_site.render_briefing(conn, state, applicant, federal=federal))
 
 
+@app.command("mcp")
+def mcp_server(
+    db_path: Annotated[str | None, typer.Option("--db", help="a local SQLite file; default: the published atlas.db.gz, cached a day")] = None,
+    refresh: Annotated[bool, typer.Option(help="download the published database even if the cached copy is fresh")] = False,
+) -> None:
+    """Run the read-only MCP server on stdio (docs/mcp.md). Needs the mcp group: uv run --group mcp python cli.py mcp"""
+    try:
+        import mcp  # noqa: F401
+
+        import atlas_mcp
+    except ModuleNotFoundError as e:
+        raise SystemExit(f"{e}. Install the MCP group: uv run --group mcp python cli.py mcp") from e
+    atlas_mcp.main(db_path, refresh=refresh)
+
+
 @app.command()
 def edition(
     db_path: DbOpt = db.DEFAULT_DB,
