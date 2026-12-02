@@ -57,6 +57,9 @@ HOSTS: dict[str, tuple[str, str]] = {
     "AZ-DEMA": ("Emergency and Military Affairs (Cloudflare challenge)", "https://dema.az.gov/"),
     "AZ-ACA": ("Commerce Authority (Cloudflare challenge)", "https://www.azcommerce.com/"),
     "AZ-PARKS": ("State Parks' WebGrants storefront (Cloudflare challenge)", "https://www.azparkgrants.com/storefrontFOList.do"),
+    # 2026-12-02: the pages `az_parks` reads answered 403 on the runner's first run with fallback counts (0017), 200 from
+    # the cloud container (nginx)
+    "AZ-PARKSPAGES": ("State Parks' grant pages (read by az_parks)", "https://azstateparks.com/lwcf-grants"),
     # 12.8 (2026-11-17), the pages the first MN/NM probe pointed at: Minnesota's listing (the find section links it; a
     # second mn.gov request answered the Radware captcha on the runner too), DFA's Grant Search Dashboard and LGD's page
     "MN-FIND": ("Find a Grant Opportunity (the listing)", "https://mn.gov/grants/find/find-grants.jsp"),
@@ -95,6 +98,7 @@ HOSTS: dict[str, tuple[str, str]] = {
 # state -> further URLs on the same host, probed after the first
 EXTRA: dict[str, list[str]] = {
     "OH": ["https://development.ohio.gov/community"],
+    "AZ-PARKSPAGES": ["https://azstateparks.com/recreational-trails-program-grants"],
     # the grants hub and the two federal pass-throughs Game and Parks is expected to administer (paths guessed: the sitemap
     # was walled too)
     "NE-NGPC": ["https://outdoornebraska.gov/grants/", "https://outdoornebraska.gov/recreational-trails-program/"],

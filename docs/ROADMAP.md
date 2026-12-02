@@ -133,11 +133,16 @@ overridden, each still its own commits, tested and pushed):**
    `docs/outreach.md` to send.
 
 **Dated:**
-- **Tennessee keep-or-drop: read it from `run.fallback_count` on the first scheduled run after migration 0017 merges**
-  (2026-12-02: the logs could not settle it, since a 403 page was served from its stored copy and counted as fetched;
-  from the container `tn_ecd` served 3 of 4 from stored copies, `cdbg`, `infrastructure-planning` and `threestar` all
-  403). 0 on the runner: keep. Any 403 there: the 12.6j rule (blocked for good), put to Saj.
-- ~~**On or after 2026-12-02: Tennessee keep-or-drop**, from the daily logs.~~ New evidence: on 2026-12-01 the cloud container
+- **Tennessee: watch a week, decide on or after 2026-12-09 (Saj, 2026-12-02).** The first scheduled run with fallback
+  counts (2026-12-02 07:18 UTC, run 46828045340) served every Tennessee page from its stored copy: `tn_ecd` 4 of 4
+  (cdbg, infrastructure-planning, downtown-improvement, threestar) and `tn_tdot` 1 of 1 (tap), all 403. Read
+  `run.fallback_count` daily; still 403 on 2026-12-09: the 12.6j rule (blocked for good), put to Saj.
+- **Arizona State Parks (`az_parks`) answered 403 on all 5 pages** in the same run, served from stored copies; from the
+  cloud container the same pages answer 200 (nginx, `robots.txt` allows `*`). Saj: probe, then decide. A `probe-hosts`
+  run with `AZ-PARKSPAGES` (added 2026-12-02; the older `AZ-PARKS` entry is the WebGrants storefront) gives the
+  runner's view; the outcome goes in `docs/connectors/arizona.md`.
+- **First reads on the runner, clean** (same run, no fallbacks): `al_adeca` 10 added, `ar_ardot` 4, `ne_nifa` 1,
+  `wa_fundhub` 130, `ct_demhs` 7 changed (the URL only).
   got 403 on 2 of 5 `www.tn.gov` pages (14.2's scan); the daily runner's own runs are the deciding evidence.
 - **On or after 2026-12-15: VDOT and Oregon drop-or-keep** (below, unchanged).
 
@@ -815,6 +820,8 @@ decide what gets built next.
 | 2026-12-01 | A page that answers 404 or 410 is gone, not down: the agency-page readers skip it, so its records go missing (counted, `unknown`) instead of passing as read from the stored copy (mine; Saj's plan approval) | `ct_demhs` showed seven records as read for days after DEMHS moved them; a timeout, connection error or 5xx is still a bad day and falls back | `docs/connectors/connecticut.md` |
 | 2026-12-02 | A fallback is recorded, not hidden (mine, Saj's plan approval): each page served from its stored copy is counted on the run with its reason, and warned in the daily run; the fallback itself stays (a bad day should not blank a record) | "fetched" meant "returned", which made two decisions undecidable from the logs | `db/migrations/0017_run_fallback.sql` |
 | 2026-12-02 | A page that says open after the deadline it prints reads `unknown`, not open (mine, Saj's plan approval); a spent-funding label for a named past cycle reads `unknown` once the page's next cycle has begun; an index's open listing with only a vague deadline ("mid-November") keeps `open` | the page contradicts itself and `unknown` beats a guess; the index is the source's word | `docs/connectors/md_dhcd.md` |
+| 2026-12-02 | Tennessee watched a week from `run.fallback_count`, decided on or after 2026-12-09 (Saj) | the first run with fallback counts showed every `tn_ecd` and `tn_tdot` page 403 on the runner; one run is not a week | Start here |
+| 2026-12-02 | `az_parks`: probe, then decide (Saj) | all 5 pages 403 on the runner, 200 from the container; a runner probe of the real page host (`AZ-PARKSPAGES`) says whether it is walled | `docs/connectors/arizona.md` |
 
 ## Open questions (do not resolve in code yet)
 
