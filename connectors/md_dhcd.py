@@ -179,7 +179,12 @@ def status_for(lines: list[tuple[str, str]], today: date | None = None) -> str:
                 return "forecasted" if opens and _future_marker(opens[1], today) else "closed"
             return "unknown"           # 'Varies by jurisdiction' and anything else
         if kind == "funding_status":
-            return "exhausted" if re.search(r"fully spent|exhausted", v) else "unknown"
+            if not re.search(r"fully spent|exhausted", v):
+                return "unknown"
+            # "fully spent for 2025-2026" beside a next cycle that has already begun is about the last cycle
+            cycle = _first(lines, "cycle")
+            began = parse_box_date(re.split(r"\s+[-–]\s+|\s*\(", cycle[1])[0]) if cycle else None
+            return "unknown" if began is not None and began <= today else "exhausted"
         if kind == "waitlist_status":
             return "unknown"
     return "unknown"
@@ -290,10 +295,13 @@ class Dhcd(MarylandDrupalConnector):
 
     def status_fields(self, payload: dict[str, Any], sections: list[tuple[str, str]], today: date) -> dict[str, Any]:
         lines = parse_box(payload.get("main_html") or "")
+        status, closes_at = status_for(lines, today), closes_at_for(lines)
+        if status == "open" and closes_at is not None and closes_at < today:
+            status = "unknown"         # the box still says Open after its own deadline: the page contradicts itself
         return {
-            "status": status_for(lines, today),
+            "status": status,
             "opens_at": opens_at_for(lines),
-            "closes_at": closes_at_for(lines),
+            "closes_at": closes_at,
             "closes_at_text": closes_at_text_for(lines),
             "rolling": rolling_for(lines),
         }

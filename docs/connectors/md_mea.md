@@ -186,3 +186,11 @@ fiscal years; first status line wins), `govt__pages__solartechnicalassistancepro
 `govt__pages__janeelawton` (pointer page, unknown), `pages__megawattsformaryland` (closed line + future FOA date →
 forecasted), `business__pages__commercial-solar` (funding depletion → exhausted). Written by
 `scripts/probe_maryland_sharepoint.py md_mea`.
+
+
+## Open after its own deadline (2026-12-02)
+
+Found by the Maryland coverage audit (14.3, `docs/coverage/maryland_2026-12.md`): SolarAPP+ said Status: Open after its November 18, 2026 deadline. A page that still says
+open after the deadline it prints contradicts itself, so the record reads `unknown` with the deadline sentence kept
+(SPEC: `unknown` beats a guess); before the deadline it still reads open. Measured with `scripts/measure_tagger.py` on
+the 8,010 stored records at its fixed date (2026-11-11): only the intended records move. Tests in `tests/test_md_mea.py`.

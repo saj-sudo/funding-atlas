@@ -322,3 +322,11 @@ def test_classify_page():
     assert me.classify_page(None) == {"status": "unknown"}
     assert me.classify_page(payload(SOLARAPP), TODAY) == {"status": "open", "closes_at": date(2026, 11, 18)}
     assert me.classify_page(payload(LAWTON), TODAY) == {"status": "unknown", "closes_at": None}
+
+
+def test_open_after_its_own_deadline_reads_unknown():
+    """2026-12-02 (14.3): SolarAPP+ still said open after its November 18 deadline."""
+    body = "<p>Status: Open</p><p>Application Deadline: November 18, 2026</p>"
+    assert fields(body, today=date(2026, 11, 1))["status"] == "open"
+    late = fields(body, today=date(2026, 11, 30))
+    assert late["status"] == "unknown" and late["closes_at"] == date(2026, 11, 18)

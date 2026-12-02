@@ -304,3 +304,11 @@ Files to create or touch:
 | Main Street Maryland Tier Structure | `neighborhood-revitalization/main-street-maryland/main-street-maryland-tier-structure` | Application status: Closed; For details on the application process, review how to become a Main Street Maryland community and our frequently asked questions (FAQ) | 2026-09-10 |
 | Baltimore Vacants Reinvestment Initiative | `neighborhood-revitalization/reinvest-baltimore/baltimore-vacants-reinvestment-initiative` | Application Status: Closed; Application Opened: February 18, 2026 at 10:00 AM; Application Closed: April 1, 2026 at 11:59 PM | 2026-10-07 |
 | Maryland Housing Leadership Awards | `policy-and-legislation/housing-starts-here-executive-order/maryland-housing-leadership-awards` | Application status: Open; Application deadline: Sunday, November 1, 2026, at 11:59 PM | 2026-08-14 |
+
+
+## Open after its own deadline; spent for a past cycle (2026-12-02)
+
+Found by the Maryland coverage audit (14.3, `docs/coverage/maryland_2026-12.md`): three boxes said Application Status: Open weeks after their printed deadline (CDBG Recovery Housing, NourishMD, Housing Leadership Awards), and MEAP's box said funding was fully spent for 2025–2026 while its next funding cycle had begun on November 1, 2026. MEAP now reads `unknown` once a next cycle's start date has passed; a spent label with no next cycle still reads `exhausted`. A page that still says
+open after the deadline it prints contradicts itself, so the record reads `unknown` with the deadline sentence kept
+(SPEC: `unknown` beats a guess); before the deadline it still reads open. Measured with `scripts/measure_tagger.py` on
+the 8,010 stored records at its fixed date (2026-11-11): only the intended records move. Tests in `tests/test_md_dhcd.py`.
