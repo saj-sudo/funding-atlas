@@ -1,0 +1,190 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: California deadlines
+X-WR-CALDESC:Application deadlines that California agencies state for progr
+ ams a local government can apply to. Read from each source daily\; a date 
+ can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:delta-based-decontamination-control-sites-to-prevent-the-spread-of-gold
+ en-mussel-ca-grants-194406@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Deadline: Delta-Based Decontamination Control Sites to Prevent the 
+ Spread of Golden Mussel (Department of Fish and Wildlife)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/delta-based-decontamination-control-sites-to-prevent
+ -the-spread-of-golden-mussel-ca-grants-194406/\nAgency page: https://wildl
+ ife.ca.gov/Conservation/Invasives/Species/Golden-Mussel#fundingopportuniti
+ es
+URL:https://saj-sudo.github.io/funding-atlas/p/delta-based-decontamination-
+ control-sites-to-prevent-the-spread-of-golden-mussel-ca-grants-194406/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:statewide-park-development-and-community-revitalization-program-spp-rou
+ nd-5-prop-ca-grants-191124@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Deadline: Statewide Park Development and Community Revitalization P
+ rogram (SPP) – Round 5 – Proposition 4 (Department of Parks and Recrea
+ tion)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/statewide-park-development-and-community-revitalizat
+ ion-program-spp-round-5-prop-ca-grants-191124/\nAgency page: https://www.p
+ arks.ca.gov/spp
+URL:https://saj-sudo.github.io/funding-atlas/p/statewide-park-development-a
+ nd-community-revitalization-program-spp-round-5-prop-ca-grants-191124/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:farm-and-ranch-solid-waste-cleanup-and-abatement-grant-program-fr93-ca-
+ grants-163104@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Deadline: Farm and Ranch Solid Waste Cleanup and Abatement Grant Pr
+ ogram FR93 (Department of Resources Recycling and Recovery)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/farm-and-ranch-solid-waste-cleanup-and-abatement-gra
+ nt-program-fr93-ca-grants-163104/\nAgency page: https://calrecycle.ca.gov/
+ lea/grantsloans/farmranch/fy202526/
+URL:https://saj-sudo.github.io/funding-atlas/p/farm-and-ranch-solid-waste-c
+ leanup-and-abatement-grant-program-fr93-ca-grants-163104/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:land-and-water-conservation-fund-lwcf-ca-grants-194175@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Deadline: Land and Water Conservation Fund (LWCF) (Department of Pa
+ rks and Recreation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/land-and-water-conservation-fund-lwcf-ca-grants-1941
+ 75/\nAgency page: https://www.parks.ca.gov/?page_id=21360
+URL:https://saj-sudo.github.io/funding-atlas/p/land-and-water-conservation-
+ fund-lwcf-ca-grants-194175/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:division-of-boating-and-waterways-local-assistance-boat-launching-facil
+ ity-grant-ca-grants-190524@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Division of Boating and Waterways Local Assistance Boat L
+ aunching Facility Grant Program FY27 (Department of Parks and Recreation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/division-of-boating-and-waterways-local-assistance-b
+ oat-launching-facility-grant-ca-grants-190524/\nAgency page: https://dbw.p
+ arks.ca.gov/?page_id=28818
+URL:https://saj-sudo.github.io/funding-atlas/p/division-of-boating-and-wate
+ rways-local-assistance-boat-launching-facility-grant-ca-grants-190524/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:division-of-boating-and-waterways-local-assistance-statewide-non-motori
+ zed-boat--ca-grants-190533@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Division of Boating and Waterways Local Assistance Statew
+ ide Non-Motorized Boat Launching Facility Grant Program FY27 (Department o
+ f Parks and Recreation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/division-of-boating-and-waterways-local-assistance-s
+ tatewide-non-motorized-boat--ca-grants-190533/\nAgency page: https://dbw.p
+ arks.ca.gov/?page_id=28818
+URL:https://saj-sudo.github.io/funding-atlas/p/division-of-boating-and-wate
+ rways-local-assistance-statewide-non-motorized-boat--ca-grants-190533/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:division-of-boating-and-waterways-local-assistance-statewide-ramp-repai
+ r-and-mod-ca-grants-190530@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Division of Boating and Waterways Local Assistance Statew
+ ide Ramp Repair and Modification Grant Program FY27 (Department of Parks a
+ nd Recreation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/division-of-boating-and-waterways-local-assistance-s
+ tatewide-ramp-repair-and-mod-ca-grants-190530/\nAgency page: https://dbw.p
+ arks.ca.gov/?page_id=28818
+URL:https://saj-sudo.github.io/funding-atlas/p/division-of-boating-and-wate
+ rways-local-assistance-statewide-ramp-repair-and-mod-ca-grants-190530/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:division-of-boating-and-waterways-local-assistance-statewide-sign-grant
+ -program--ca-grants-190536@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Division of Boating and Waterways Local Assistance Statew
+ ide Sign Grant Program FY27 (Department of Parks and Recreation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/division-of-boating-and-waterways-local-assistance-s
+ tatewide-sign-grant-program--ca-grants-190536/\nAgency page: https://dbw.p
+ arks.ca.gov/?page_id=28818
+URL:https://saj-sudo.github.io/funding-atlas/p/division-of-boating-and-wate
+ rways-local-assistance-statewide-sign-grant-program--ca-grants-190536/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:permanent-local-housing-allocation-2022-plha-nofa-ca-grants-11447@fundi
+ ng-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Deadline: Permanent Local Housing Allocation/ 2022 PLHA NOFA (Depar
+ tment of Housing and Community Development)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/permanent-local-housing-allocation-2022-plha-nofa-ca
+ -grants-11447/\nAgency page: https://www.hcd.ca.gov/grants-and-funding/pro
+ grams-active/permanent-local-housing-allocation
+URL:https://saj-sudo.github.io/funding-atlas/p/permanent-local-housing-allo
+ cation-2022-plha-nofa-ca-grants-11447/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:permanent-local-housing-allocation-2024-plha-nofa-ca-grants-83138@fundi
+ ng-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Deadline: Permanent Local Housing Allocation/ 2024 PLHA NOFA (Depar
+ tment of Housing and Community Development)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/permanent-local-housing-allocation-2024-plha-nofa-ca
+ -grants-83138/\nAgency page: https://www.hcd.ca.gov/grants-and-funding/pro
+ grams-active/permanent-local-housing-allocation
+URL:https://saj-sudo.github.io/funding-atlas/p/permanent-local-housing-allo
+ cation-2024-plha-nofa-ca-grants-83138/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:permanent-local-housing-allocation-2023-plha-nofa-ca-grants-57630@fundi
+ ng-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: Permanent Local Housing Allocation/ 2023 PLHA NOFA (Depar
+ tment of Housing and Community Development)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/permanent-local-housing-allocation-2023-plha-nofa-ca
+ -grants-57630/\nAgency page: https://www.hcd.ca.gov/grants-and-funding/pro
+ grams-active/permanent-local-housing-allocation
+URL:https://saj-sudo.github.io/funding-atlas/p/permanent-local-housing-allo
+ cation-2023-plha-nofa-ca-grants-57630/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

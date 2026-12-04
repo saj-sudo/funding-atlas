@@ -1,0 +1,115 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: New Hampshire deadlines
+X-WR-CALDESC:Application deadlines that New Hampshire agencies state for pr
+ ograms a local government can apply to. Read from each source daily\; a da
+ te can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:clean-energy-fund-loan-2026-webgrants-nh-35045@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Deadline: Clean Energy Fund Loan 2026 (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/clean-energy-fund-loan-2026-w
+ ebgrants-nh-35045/\nAgency page: https://www.nhcdfagrants.org/viewStorefro
+ ntOpportunity.do?OIDString=1734367207721|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/clean-energy-fund-loan-2026-
+ webgrants-nh-35045/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tax-credit-grant-writing-assistance-2027-webgrants-nh-42286@funding-atl
+ as
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Deadline: Tax Credit Grant Writing Assistance 2027 (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/tax-credit-grant-writing-assi
+ stance-2027-webgrants-nh-42286/\nAgency page: https://www.nhcdfagrants.org
+ /viewStorefrontOpportunity.do?OIDString=1791373846885|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/tax-credit-grant-writing-ass
+ istance-2027-webgrants-nh-42286/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-housing-2026-round-2-webgrants-nh-42430@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Deadline: CDBG Housing: 2026 - Round 2 (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/cdbg-housing-2026-round-2-web
+ grants-nh-42430/\nAgency page: https://www.nhcdfagrants.org/viewStorefront
+ Opportunity.do?OIDString=1792514544433|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-housing-2026-round-2-we
+ bgrants-nh-42430/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-public-facilities-2026-round-2-webgrants-nh-42431@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Deadline: CDBG Public Facilities: 2026 - Round 2 (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/cdbg-public-facilities-2026-r
+ ound-2-webgrants-nh-42431/\nAgency page: https://www.nhcdfagrants.org/view
+ StorefrontOpportunity.do?OIDString=1792514590224|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-public-facilities-2026-
+ round-2-webgrants-nh-42431/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-economic-development-microenterprise-development-assistance-2027-a
+ llocation-webgrants-nh-42515@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Deadline: CDBG Economic Development- Microenterprise Development As
+ sistance 2027 Allocation (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/cdbg-economic-development-mic
+ roenterprise-development-assistance-2027-allocation-webgrants-nh-42515/\nA
+ gency page: https://www.nhcdfagrants.org/viewStorefrontOpportunity.do?OIDS
+ tring=1793642381100|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-economic-development-mi
+ croenterprise-development-assistance-2027-allocation-webgrants-nh-42515/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-economic-development-2026-allocation-webgrants-nh-40661@funding-at
+ las
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: CDBG Economic Development - 2026 Allocation (NH CDFA)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/cdbg-economic-development-2026-allocation-webgrants-
+ nh-40661/\nAgency page: https://www.nhcdfagrants.org/viewStorefrontOpportu
+ nity.do?OIDString=1782839288008|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-economic-development-20
+ 26-allocation-webgrants-nh-40661/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-planning-grants-2026-webgrants-nh-38168@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: CDBG Planning Grants: 2026 (NH CDFA)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/cdbg-planning-grants-2026-web
+ grants-nh-38168/\nAgency page: https://www.nhcdfagrants.org/viewStorefront
+ Opportunity.do?OIDString=1767717177286|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-planning-grants-2026-we
+ bgrants-nh-38168/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

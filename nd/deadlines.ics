@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: North Dakota deadlines
+X-WR-CALDESC:Application deadlines that North Dakota agencies state for pro
+ grams a local government can apply to. Read from each source daily\; a dat
+ e can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:urban-grant-program-ugp-nd-dot-urban-grant@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Deadline: Urban Grant Program (UGP) (North Dakota Department of Tra
+ nsportation)
+DESCRIPTION:Deadline for Urban Grant Program Applications: December 31\, 20
+ 26\nStatus: open.\nRecord and change history: https://saj-sudo.github.io/f
+ unding-atlas/p/urban-grant-program-ugp-nd-dot-urban-grant/\nAgency page: h
+ ttps://www.dot.nd.gov/construction-and-planning/urban-grant-program-ugp
+URL:https://saj-sudo.github.io/funding-atlas/p/urban-grant-program-ugp-nd-d
+ ot-urban-grant/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:july-2026-june-2027-infrastructure-request-webgrants-nd-1088301@funding
+ -atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: July 2026 - June 2027 Infrastructure Request (Funding for
+  Infrastructure in North Dakota)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/july-2026-june-2027-infrastructure-request-webgrants
+ -nd-1088301/\nAgency page: https://grants.nd.gov/viewStorefrontOpportunity
+ .do?OIDString=1781617792015|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/july-2026-june-2027-infrastr
+ ucture-request-webgrants-nd-1088301/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

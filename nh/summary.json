@@ -1,0 +1,56 @@
+{
+ "generated_at": "2026-12-04T18:30:43Z",
+ "state": {
+  "code": "NH",
+  "name": "New Hampshire"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/nh/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 8,
+  "federal": 112
+ },
+ "by_category": [],
+ "closing_soon": [
+  {
+   "name": "Clean Energy Fund Loan 2026",
+   "agency": "NH CDFA",
+   "closes_at": "2026-12-31",
+   "days_to_close": 27,
+   "link": "https://saj-sudo.github.io/funding-atlas/nh/#p=clean-energy-fund-loan-2026-webgrants-nh-35045"
+  },
+  {
+   "name": "Tax Credit Grant Writing Assistance 2027",
+   "agency": "NH CDFA",
+   "closes_at": "2027-01-22",
+   "days_to_close": 49,
+   "link": "https://saj-sudo.github.io/funding-atlas/nh/#p=tax-credit-grant-writing-assistance-2027-webgrants-nh-42286"
+  },
+  {
+   "name": "CDBG Housing: 2026 - Round 2",
+   "agency": "NH CDFA",
+   "closes_at": "2027-01-25",
+   "days_to_close": 52,
+   "link": "https://saj-sudo.github.io/funding-atlas/nh/#p=cdbg-housing-2026-round-2-webgrants-nh-42430"
+  },
+  {
+   "name": "CDBG Public Facilities: 2026 - Round 2",
+   "agency": "NH CDFA",
+   "closes_at": "2027-01-25",
+   "days_to_close": 52,
+   "link": "https://saj-sudo.github.io/funding-atlas/nh/#p=cdbg-public-facilities-2026-round-2-webgrants-nh-42431"
+  },
+  {
+   "name": "CDBG Economic Development- Microenterprise Development Assistance 2027 Allocation",
+   "agency": "NH CDFA",
+   "closes_at": "2027-02-05",
+   "days_to_close": 63,
+   "link": "https://saj-sudo.github.io/funding-atlas/nh/#p=cdbg-economic-development-microenterprise-development-assistance-2027-allocation-webgrants-nh-42515"
+  }
+ ]
+}

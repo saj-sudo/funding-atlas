@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Funding Atlas meets WCAG 2.2 AA, how it was checked, the one known exception, and how to report a problem.">
+<meta name="color-scheme" content="light dark">
+<title>Accessibility · Funding Atlas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3Esvg%7Bcolor:%2314213d%7D%40media %28prefers-color-scheme:dark%29%7Bsvg%7Bcolor:%23e6eaf4%7D%7D%3C/style%3E%3CclipPath id='fa-mark-top'%3E%3Crect x='2' y='2' width='28' height='12'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23fa-mark-top%29' stroke='currentColor' stroke-width='2.6'%3E%3Cline x1='-10' y1='14' x2='2' y2='2'/%3E%3Cline x1='-1' y1='14' x2='11' y2='2'/%3E%3Cline x1='8' y1='14' x2='20' y2='2'/%3E%3Cline x1='17' y1='14' x2='29' y2='2'/%3E%3Cline x1='26' y1='14' x2='38' y2='2'/%3E%3C/g%3E%3Crect x='2' y='14' width='28' height='16' fill='currentColor'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='currentColor' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://saj-sudo.github.io/funding-atlas/accessibility/">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1420" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Funding Atlas">
+<meta property="og:title" content="Accessibility · Funding Atlas">
+<meta property="og:description" content="How Funding Atlas meets WCAG 2.2 AA, how it was checked, the one known exception, and how to report a problem.">
+<meta property="og:url" content="https://saj-sudo.github.io/funding-atlas/accessibility/">
+<meta property="og:image" content="https://saj-sudo.github.io/funding-atlas/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Funding Atlas: open public funding for local governments, by state.">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { var t = localStorage.getItem('fa-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="alternate" type="application/atom+xml" title="Funding Atlas: changes" href="../feed.xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/public-sans-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/source-serif-4-latin.woff2">
+<link rel="stylesheet" href="../app.css?v=71de4e21b9">
+
+</head>
+<body data-page="accessibility" data-root="../">
+<a class="skip" href="#main">Skip to the statement</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Site">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><clipPath id="fa-mark-top"><rect x="2" y="2" width="28" height="12"/></clipPath><g clip-path="url(#fa-mark-top)" stroke="currentColor" stroke-width="2.6"><line x1="-10" y1="14" x2="2" y2="2"/><line x1="-1" y1="14" x2="11" y2="2"/><line x1="8" y1="14" x2="20" y2="2"/><line x1="17" y1="14" x2="29" y2="2"/><line x1="26" y1="14" x2="38" y2="2"/></g><rect x="2" y="14" width="28" height="16" fill="currentColor"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/></svg>Funding Atlas</a>
+    <span class="spacer"></span>
+    <a class="navlink" href="../about/">About the data</a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Theme: automatic. Switch to dark."></button>
+  </nav>
+</header>
+
+<!-- The accessibility statement (2026-11-29, Saj: its own page, linked from every footer; the claim written after
+     the fixes and the audit). Every check named here is in scripts/a11y/audit.js; rerun it before changing a date. -->
+<main id="main" class="wrap about statement">
+  <section class="index-hero essay-hero">
+    <p class="eyebrow">Accessibility</p>
+    <h1>Funding Atlas meets WCAG 2.2 at level AA, with one exception</h1>
+    <p class="lede">Every page of the site was checked against the Web Content Accessibility Guidelines 2.2, levels A and AA, on Dec 1, 2026. One gap remains, described below with what to use instead.</p>
+  </section>
+
+  <section class="claim" aria-labelledby="s-scope">
+    <h2 id="s-scope">What this covers</h2>
+    <p>The whole site: the map of states, each state's page with its filters, tabs, timeline and program panel, About the data and its dated editions, and the page for each listed program, including programs that have since left the lists.</p>
+  </section>
+
+  <section class="claim" aria-labelledby="s-how">
+    <h2 id="s-how">How it was checked</h2>
+    <ul class="statement-list">
+      <li><b>Automated rules.</b> axe-core 4.10.2, every rule tagged for WCAG 2.0, 2.1 and 2.2 at A and AA, on the index, California, Maryland, Delaware, About, a program page, a program page with its “What applying takes” quotes open, and a no-longer-listed program page, at 320, 390 and 1440 pixels wide, in the light and dark themes, and again with the phone filter tray and the program panel open. No violations.</li>
+      <li><b>Keyboard alone.</b> Every control can be reached and used, and the focus ring is always visible. Focus never ends up under the sticky top bar. The tabs answer the arrow keys, Home and End. While the phone filter tray is open, focus stays inside it, and Escape closes it and the program panel.</li>
+      <li><b>Small screens and zoom.</b> No page scrolls sideways at 320 pixels wide, the width of a 1280-pixel screen at 400% zoom. Wide tables and charts scroll inside their own box, and that box can be scrolled from the keyboard.</li>
+      <li><b>Your own text spacing.</b> With line, letter, word and paragraph spacing raised to the levels WCAG sets, no page scrolls sideways, and card titles show in full instead of stopping at three lines.</li>
+      <li><b>Touch targets.</b> Every control is at least 24 by 24 pixels, or has that much clear space around it.</li>
+      <li><b>Colour.</b> Text is at least 4.5:1 against its background in both themes, and control edges and chart marks at least 3:1. Nothing is told by colour alone: what a source did not state is hatched, and what cannot be read is dashed, as well as coloured.</li>
+      <li><b>Structure.</b> Each page has a banner, a site navigation, a main region and a footer; every chart is a named figure, and About's charts give their numbers in a captioned table; the timeline is a list of buttons, each federal row marked in words as well as colour.</li>
+      <li><b>Motion.</b> The site moves in four places only: a state's tile grows into its page, the program panel and the phone filter tray slide in, and cards a filter brings in settle into the list. Each lasts under a quarter of a second, happens only when you do something, and is switched off when your device asks for reduced motion.</li>
+    </ul>
+    <p>The script that runs these checks is in the repository, at <a href="https://github.com/saj-sudo/funding-atlas/tree/main/scripts/a11y"><code>scripts/a11y/</code></a>, so anyone can run it again.</p>
+  </section>
+
+  <section class="claim" aria-labelledby="s-gap">
+    <h2 id="s-gap">The exception</h2>
+    <p>On the About page, at 320 pixels wide and with your own text spacing raised, the state codes and percentages inside the smallest tiles of the atlas no longer fit their tiles (WCAG 1.4.12, found Dec 1, 2026). Each tile still works: select it and the sentence below the atlas gives the state's name and numbers, and "Show each state as a table" under the next chart lists every state's figures.</p>
+  </section>
+
+  <section class="claim" aria-labelledby="s-limits">
+    <h2 id="s-limits">What has not been checked yet</h2>
+    <p>The checks above ran in Chromium. The site has not yet been tried with a screen reader by someone who uses one every day, or in Safari and Firefox with assistive technology. Names, roles and landmarks were read from the browser's accessibility tree, which is not the same as listening to the page. Until that happens, treat this statement as the result of the checks above and no more.</p>
+  </section>
+
+  <section class="claim" aria-labelledby="s-report">
+    <h2 id="s-report">If something does not work for you</h2>
+    <p>Please say so in an <a href="https://github.com/saj-sudo/funding-atlas/issues/new">issue on GitHub</a>: the page, what you were trying to do, and the device, browser and any assistive technology you use. A problem that blocks you is fixed before new features.</p>
+    <p class="muted small">Statement last updated Dec 1, 2026; checks last run Dec 1, 2026.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><p><a href="../">All states</a> · <a href="../about/">About the data</a> · <a href="https://github.com/saj-sudo/funding-atlas">Source code</a></p></div>
+</footer>
+
+<script type="application/json" id="data">{"generated_at":"2026-12-04T18:30:43Z","repo_url":"https://github.com/saj-sudo/funding-atlas"}</script>
+<script src="../app.js?v=71de4e21b9" defer></script>
+</body>
+</html>

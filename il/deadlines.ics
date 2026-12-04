@@ -1,0 +1,240 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Illinois deadlines
+X-WR-CALDESC:Application deadlines that Illinois agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:illinois-grocery-initiative-il-csfa-nofo-4240@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Deadline: Illinois Grocery Initiative (Department Of Commerce And E
+ conomic Opportunity)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/illinois-grocery-initiative-il-csfa-nofo-4240/\nAgen
+ cy page: https://omb.illinois.gov/public/gata/csfa/Opportunity.aspx?nofo=4
+ 240
+URL:https://saj-sudo.github.io/funding-atlas/p/illinois-grocery-initiative-
+ il-csfa-nofo-4240/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:community-partnership-for-deflection-and-substance-use-disorder-treatme
+ nt-il-csfa-gms-57829f10-29d5-4f05-8cc5-f7dcd235a7b4@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Deadline: Community Partnership for Deflection and Substance Use Di
+ sorder Treatment (Illinois Criminal Justice Information Authority)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/community-partnership-for-deflection-and-substance-u
+ se-disorder-treatment-il-csfa-gms-57829f10-29d5-4f05-8cc5-f7dcd235a7b4/\nA
+ gency page: https://il.amplifund.com/Public/Opportunities/Details/57829f10
+ -29d5-4f05-8cc5-f7dcd235a7b4
+URL:https://saj-sudo.github.io/funding-atlas/p/community-partnership-for-de
+ flection-and-substance-use-disorder-treatment-il-csfa-gms-57829f10-29d5-4f
+ 05-8cc5-f7dcd235a7b4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transportation-alternatives-program-metropolitan-planning-organization-
+ 200-000-p-il-csfa-nofo-4356@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Deadline: Transportation Alternatives Program - Metropolitan Planni
+ ng Organization +200\,000 population selected (Department Of Transportatio
+ n)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/transportation-alternatives-program-metropolitan-pla
+ nning-organization-200-000-p-il-csfa-nofo-4356/\nAgency page: https://omb.
+ illinois.gov/public/gata/csfa/Opportunity.aspx?nofo=4356
+URL:https://saj-sudo.github.io/funding-atlas/p/transportation-alternatives-
+ program-metropolitan-planning-organization-200-000-p-il-csfa-nofo-4356/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:illinois-climate-pollution-reduction-grants-stretch-code-adoption-grant
+ -applicat-il-csfa-gms-080262b1-a942-40bc-b2f8-df74ac6eae7a@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Deadline: Illinois Climate Pollution Reduction Grants: Stretch Code
+  Adoption Grant Application - Fourth Round (Illinois Finance Authority)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/illinois-climate-pollution-reduction-grants-stretch-
+ code-adoption-grant-applicat-il-csfa-gms-080262b1-a942-40bc-b2f8-df74ac6ea
+ e7a/\nAgency page: https://il.amplifund.com/Public/Opportunities/Details/0
+ 80262b1-a942-40bc-b2f8-df74ac6eae7a
+URL:https://saj-sudo.github.io/funding-atlas/p/illinois-climate-pollution-r
+ eduction-grants-stretch-code-adoption-grant-applicat-il-csfa-gms-080262b1-
+ a942-40bc-b2f8-df74ac6eae7a/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:americorps-competitive-traditional-il-csfa-nofo-4365@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Deadline: AmeriCorps Competitive Traditional (Department Of Human S
+ ervices)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/americorps-competitive-traditional-il-csfa-nofo-4365
+ /\nAgency page: https://omb.illinois.gov/public/gata/csfa/Opportunity.aspx
+ ?nofo=4365
+URL:https://saj-sudo.github.io/funding-atlas/p/americorps-competitive-tradi
+ tional-il-csfa-nofo-4365/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:better-birth-outcomes-comprehensive-il-csfa-nofo-4367@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Deadline: Better Birth Outcomes - Comprehensive (Department Of Huma
+ n Services)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/better-birth-outcomes-comprehensive-il-csfa-nofo-436
+ 7/\nAgency page: https://omb.illinois.gov/public/gata/csfa/Opportunity.asp
+ x?nofo=4367
+URL:https://saj-sudo.github.io/funding-atlas/p/better-birth-outcomes-compre
+ hensive-il-csfa-nofo-4367/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:energy-transition-community-grant-program-il-csfa-nofo-4353@funding-atl
+ as
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Deadline: Energy Transition Community Grant Program (Department Of 
+ Commerce And Economic Opportunity)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/energy-transition-community-grant-program-il-csfa-no
+ fo-4353/\nAgency page: https://omb.illinois.gov/public/gata/csfa/Opportuni
+ ty.aspx?nofo=4353
+URL:https://saj-sudo.github.io/funding-atlas/p/energy-transition-community-
+ grant-program-il-csfa-nofo-4353/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fy27-406-01-3252-local-food-infrastructure-grant-lfig-il-csfa-gms-9591a
+ 098-92f5-4a81-b8c7-47651ac5bc22@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Deadline: FY27 406-01-3252 Local Food Infrastructure Grant (LFIG) (
+ Department Of Agriculture)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/fy27-406-01-3252-local-food-infrastructure-grant-lfi
+ g-il-csfa-gms-9591a098-92f5-4a81-b8c7-47651ac5bc22/\nAgency page: https://
+ il.amplifund.com/Public/Opportunities/Details/9591a098-92f5-4a81-b8c7-4765
+ 1ac5bc22
+URL:https://saj-sudo.github.io/funding-atlas/p/fy27-406-01-3252-local-food-
+ infrastructure-grant-lfig-il-csfa-gms-9591a098-92f5-4a81-b8c7-47651ac5bc22
+ /
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fy27-residential-sharps-collection-program-il-csfa-gms-548defdb-238c-46
+ 83-b6d1-5d2ad0c1361a@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Deadline: FY27 Residential Sharps Collection Program (Illinois Envi
+ ronmental Protection Agency)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/fy27-residential-sharps-collection-program-il-csfa-g
+ ms-548defdb-238c-4683-b6d1-5d2ad0c1361a/\nAgency page: https://il.amplifun
+ d.com/Public/Opportunities/Details/548defdb-238c-4683-b6d1-5d2ad0c1361a
+URL:https://saj-sudo.github.io/funding-atlas/p/fy27-residential-sharps-coll
+ ection-program-il-csfa-gms-548defdb-238c-4683-b6d1-5d2ad0c1361a/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:illinois-grocery-initiative-il-csfa-nofo-4335@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: Illinois Grocery Initiative (Department Of Commerce And E
+ conomic Opportunity)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/illinois-grocery-initiative-il-csfa-nofo-4335/\nAgen
+ cy page: https://omb.illinois.gov/public/gata/csfa/Opportunity.aspx?nofo=4
+ 335
+URL:https://saj-sudo.github.io/funding-atlas/p/illinois-grocery-initiative-
+ il-csfa-nofo-4335/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sfy27-radiological-emergency-preparedness-program-il-csfa-gms-2693bec0-
+ c29d-4a66-9bc9-67a89013f97d@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: SFY27 Radiological Emergency Preparedness Program (Illino
+ is Emergency Management Agency and Office of Homeland Security)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/sfy27-radiological-emergency-preparedness-program-il
+ -csfa-gms-2693bec0-c29d-4a66-9bc9-67a89013f97d/\nAgency page: https://il.a
+ mplifund.com/Public/Opportunities/Details/2693bec0-c29d-4a66-9bc9-67a89013
+ f97d
+URL:https://saj-sudo.github.io/funding-atlas/p/sfy27-radiological-emergency
+ -preparedness-program-il-csfa-gms-2693bec0-c29d-4a66-9bc9-67a89013f97d/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fy24-emergency-operations-center-eoc-il-csfa-gms-25a7d712-a267-45ad-9a0
+ b-a171f896e388@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Deadline: FY24 Emergency Operations Center (EOC) (Illinois Emergenc
+ y Management Agency and Office of Homeland Security)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/fy24-emergency-operations-center-eoc-il-csfa-gms-25a
+ 7d712-a267-45ad-9a0b-a171f896e388/\nAgency page: https://il.amplifund.com/
+ Public/Opportunities/Details/25a7d712-a267-45ad-9a0b-a171f896e388
+URL:https://saj-sudo.github.io/funding-atlas/p/fy24-emergency-operations-ce
+ nter-eoc-il-csfa-gms-25a7d712-a267-45ad-9a0b-a171f896e388/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:illinois-clean-jobs-workforce-network-program-il-csfa-nofo-4343@funding
+ -atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Deadline: Illinois Clean Jobs Workforce Network Program (Department
+  Of Commerce And Economic Opportunity)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/illinois-clean-jobs-workforce-network-program-il-csf
+ a-nofo-4343/\nAgency page: https://omb.illinois.gov/public/gata/csfa/Oppor
+ tunity.aspx?nofo=4343
+URL:https://saj-sudo.github.io/funding-atlas/p/illinois-clean-jobs-workforc
+ e-network-program-il-csfa-nofo-4343/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ffy-25-homeland-security-grant-program-il-csfa-gms-d0e57dda-c91f-4b43-b
+ 28d-69e9180e2c52@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20280831
+DTEND;VALUE=DATE:20280901
+SUMMARY:Deadline: FFY 25 Homeland Security Grant Program (Illinois Emergenc
+ y Management Agency and Office of Homeland Security)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/ffy-25-homeland-security-grant-program-il-csfa-gms-d
+ 0e57dda-c91f-4b43-b28d-69e9180e2c52/\nAgency page: https://il.amplifund.co
+ m/Public/Opportunities/Details/d0e57dda-c91f-4b43-b28d-69e9180e2c52
+URL:https://saj-sudo.github.io/funding-atlas/p/ffy-25-homeland-security-gra
+ nt-program-il-csfa-gms-d0e57dda-c91f-4b43-b28d-69e9180e2c52/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

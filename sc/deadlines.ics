@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: South Carolina deadlines
+X-WR-CALDESC:Application deadlines that South Carolina agencies state for p
+ rograms a local government can apply to. Read from each source daily\; a d
+ ate can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:ria-state-grants-basic-infrastructure-sc-ria-grants@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Deadline: RIA State Grants: Basic Infrastructure (South Carolina Ru
+ ral Infrastructure Authority)
+DESCRIPTION:The application deadlines for RIA grants in FY27 are: September
+  14\, 2026 and March 22\, 2027.\nStatus: open.\nRecord and change history:
+  https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-basic-infrast
+ ructure-sc-ria-grants/\nAgency page: https://ria.sc.gov/grants/
+URL:https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-basic-infra
+ structure-sc-ria-grants/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ria-state-grants-economic-infrastructure-jobs-sc-ria-grants-economic-in
+ frastructure@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Deadline: RIA State Grants: Economic Infrastructure/Jobs (South Car
+ olina Rural Infrastructure Authority)
+DESCRIPTION:The application deadlines for RIA grants in FY27 are: September
+  14\, 2026 and March 22\, 2027.\nStatus: open.\nRecord and change history:
+  https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-economic-infr
+ astructure-jobs-sc-ria-grants-economic-infrastructure/\nAgency page: https
+ ://ria.sc.gov/grants/
+URL:https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-economic-in
+ frastructure-jobs-sc-ria-grants-economic-infrastructure/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ria-state-grants-regional-planning-sc-ria-grants-regional-planning@fund
+ ing-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Deadline: RIA State Grants: Regional Planning (South Carolina Rural
+  Infrastructure Authority)
+DESCRIPTION:The application deadlines for RIA grants in FY27 are: September
+  14\, 2026 and March 22\, 2027.\nStatus: open.\nRecord and change history:
+  https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-regional-plan
+ ning-sc-ria-grants-regional-planning/\nAgency page: https://ria.sc.gov/gra
+ nts/
+URL:https://saj-sudo.github.io/funding-atlas/p/ria-state-grants-regional-pl
+ anning-sc-ria-grants-regional-planning/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

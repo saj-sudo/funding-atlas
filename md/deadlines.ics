@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Maryland deadlines
+X-WR-CALDESC:Application deadlines that Maryland agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:commercial-community-buildings-grant-program-md-mea-pages-commercial-26
+ communitybuildingsgrantprogram-aspx@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Deadline: Commercial & Community Buildings Grant Program (Maryland 
+ Energy Administration)
+DESCRIPTION:Program Launch Date: September 9\, 2026\; Program Application D
+ eadline: December 9\, 2026 - 3:00 PM Eastern Time\nStatus: open.\nRecord a
+ nd change history: https://saj-sudo.github.io/funding-atlas/p/commercial-c
+ ommunity-buildings-grant-program-md-mea-pages-commercial-26communitybuildi
+ ngsgrantprogram-aspx/\nAgency page: https://energy.maryland.gov/Pages/Comm
+ ercial%26CommunityBuildingsGrantProgram.aspx
+URL:https://saj-sudo.github.io/funding-atlas/p/commercial-community-buildin
+ gs-grant-program-md-mea-pages-commercial-26communitybuildingsgrantprogram-
+ aspx/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:community-electric-vehicle-supply-equipment-grant-program-md-mea-pages-
+ communityevse-aspx@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Deadline: Community Electric Vehicle Supply Equipment Grant Program
+  (Maryland Energy Administration)
+DESCRIPTION:Funding Opportunity Announcement Issue Date: September 9\, 2026
+ \; Application Deadline: 3:00 PM Eastern Time\, December 9\, 2026\; Online
+  Application Portal Status: Open to new applications\nStatus: open.\nRecor
+ d and change history: https://saj-sudo.github.io/funding-atlas/p/community
+ -electric-vehicle-supply-equipment-grant-program-md-mea-pages-communityevs
+ e-aspx/\nAgency page: https://energy.maryland.gov/Pages/CommunityEVSE.aspx
+URL:https://saj-sudo.github.io/funding-atlas/p/community-electric-vehicle-s
+ upply-equipment-grant-program-md-mea-pages-communityevse-aspx/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:community-solar-grant-program-md-mea-residential-pages-communitysolarlm
+ i-ppa-aspx@funding-atlas
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Deadline: Community Solar Grant Program (Maryland Energy Administra
+ tion)
+DESCRIPTION:Funding Opportunity Announcement Issue Date: September 22\, 202
+ 6\; Anticipated Application Deadline: December 15\, 2026\; Online Applicat
+ ion Portal Status: Open to New Applications\nStatus: open.\nRecord and cha
+ nge history: https://saj-sudo.github.io/funding-atlas/p/community-solar-gr
+ ant-program-md-mea-residential-pages-communitysolarlmi-ppa-aspx/\nAgency p
+ age: https://energy.maryland.gov/residential/pages/communitysolarlmi-ppa.a
+ spx
+URL:https://saj-sudo.github.io/funding-atlas/p/community-solar-grant-progra
+ m-md-mea-residential-pages-communitysolarlmi-ppa-aspx/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

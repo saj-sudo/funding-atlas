@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Connecticut deadlines
+X-WR-CALDESC:Application deadlines that Connecticut agencies state for prog
+ rams a local government can apply to. Read from each source daily\; a date
+  can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:urban-green-and-community-garden-grant-program-ct-deep-ugcg@funding-atl
+ as
+DTSTAMP:20261204T183043Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Deadline: Urban Green and Community Garden Grant Program (Connectic
+ ut Department of Energy and Environmental Protection)
+DESCRIPTION:*NEW* Through December 4\, 2026\, the Department is currently a
+ ccepting applications from municipalities and non-profit organizations for
+  the Urban Green and Community Garden Program.\nStatus: open.\nRecord and 
+ change history: https://saj-sudo.github.io/funding-atlas/p/urban-green-and
+ -community-garden-grant-program-ct-deep-ugcg/\nAgency page: https://portal
+ .ct.gov/deep/open-space/urban-green-and-community-garden-grant-program
+URL:https://saj-sudo.github.io/funding-atlas/p/urban-green-and-community-ga
+ rden-grant-program-ct-deep-ugcg/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

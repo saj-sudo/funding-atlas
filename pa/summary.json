@@ -1,0 +1,93 @@
+{
+ "generated_at": "2026-12-04T18:30:43Z",
+ "state": {
+  "code": "PA",
+  "name": "Pennsylvania"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/pa/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 39,
+  "federal": 112
+ },
+ "by_category": [
+  {
+   "category": "infrastructure",
+   "open": 17
+  },
+  {
+   "category": "parks",
+   "open": 8
+  },
+  {
+   "category": "water",
+   "open": 5
+  },
+  {
+   "category": "health",
+   "open": 3
+  },
+  {
+   "category": "other",
+   "open": 2
+  },
+  {
+   "category": "energy",
+   "open": 1
+  },
+  {
+   "category": "housing",
+   "open": 1
+  },
+  {
+   "category": "public_safety",
+   "open": 1
+  },
+  {
+   "category": "workforce",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "FY 2026-27 Violence Intervention and Prevention (VIP) & Building Opportunities Through Out",
+   "agency": "Pennsylvania Commission on Crime and Delinquency",
+   "closes_at": "2026-12-10",
+   "days_to_close": 6,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=fy-2026-27-violence-intervention-and-prevention-vip-building-opportunities-throu-pa-grants-pccd/66"
+  },
+  {
+   "name": "Workforce Development Third-Party Payment Administrator",
+   "agency": "Labor & Industry",
+   "closes_at": "2026-12-10",
+   "days_to_close": 6,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=workforce-development-third-party-payment-administrator-pa-grants-dli/35"
+  },
+  {
+   "name": "904 Recycling Performance Grant",
+   "agency": "Environmental Protection",
+   "closes_at": "2026-12-31",
+   "days_to_close": 27,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=904-recycling-performance-grant-pa-grants-dep/38"
+  },
+  {
+   "name": "STOP Violence Against Women Grant Program 2028-2030 Competitive",
+   "agency": "Pennsylvania Commission on Crime and Delinquency",
+   "closes_at": "2027-01-29",
+   "days_to_close": 56,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=stop-violence-against-women-grant-program-2028-2030-competitive-pa-grants-pccd/68"
+  },
+  {
+   "name": "Statewide Crisis Response Project 2027-2030",
+   "agency": "Pennsylvania Commission on Crime and Delinquency",
+   "closes_at": "2027-02-01",
+   "days_to_close": 59,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=statewide-crisis-response-project-2027-2030-pa-grants-pccd/70"
+  }
+ ]
+}
