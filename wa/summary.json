@@ -1,0 +1,59 @@
+{
+ "generated_at": "2026-12-05T18:29:59Z",
+ "state": {
+  "code": "WA",
+  "name": "Washington"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/wa/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 9,
+  "federal": 112
+ },
+ "by_category": [
+  {
+   "category": "energy",
+   "open": 6
+  },
+  {
+   "category": "infrastructure",
+   "open": 3
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  },
+  {
+   "category": "water",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Diesel Reduction Combined Funding Program",
+   "agency": "Washington State Department of Ecology",
+   "closes_at": "2026-12-10",
+   "days_to_close": 5,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=diesel-reduction-combined-funding-program-wa-fundhub-2230"
+  },
+  {
+   "name": "Clean Building Performance Standard Incentive Program (Tier 1)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2027-06-01",
+   "days_to_close": 178,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=clean-building-performance-standard-incentive-program-tier-1-wa-fundhub-530"
+  },
+  {
+   "name": "Early Adopter Incentive Program (Tier 2)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2030-06-01",
+   "days_to_close": 1274,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=early-adopter-incentive-program-tier-2-wa-fundhub-531"
+  }
+ ]
+}

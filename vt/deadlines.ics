@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Vermont deadlines
+X-WR-CALDESC:Application deadlines that Vermont agencies state for programs
+  a local government can apply to. Read from each source daily\; a date can
+  move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:vorec-community-grant-program-vt-fpr-vorec@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Deadline: VOREC Community Grant Program (Vermont Department of Fore
+ sts\, Parks and Recreation)
+DESCRIPTION:Pre-Application materials are due December 13\, 2026\nStatus: o
+ pen.\nRecord and change history: https://saj-sudo.github.io/funding-atlas/
+ p/vorec-community-grant-program-vt-fpr-vorec/\nAgency page: https://fpr.ve
+ rmont.gov/vorec-community-grant-program
+URL:https://saj-sudo.github.io/funding-atlas/p/vorec-community-grant-progra
+ m-vt-fpr-vorec/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

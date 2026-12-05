@@ -1,0 +1,48 @@
+{
+ "generated_at": "2026-12-05T18:29:59Z",
+ "state": {
+  "code": "AL",
+  "name": "Alabama"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/al/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 3,
+  "federal": 112
+ },
+ "by_category": [
+  {
+   "category": "energy",
+   "open": 1
+  },
+  {
+   "category": "infrastructure",
+   "open": 1
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "SEP Energy-Efficient Retrofits",
+   "agency": "Alabama Department of Economic and Community Affairs",
+   "closes_at": "2026-12-18",
+   "days_to_close": 13,
+   "link": "https://saj-sudo.github.io/funding-atlas/al/#p=sep-energy-efficient-retrofits-al-adeca-sep"
+  },
+  {
+   "name": "Industrial Access Program",
+   "agency": "Alabama Department of Transportation",
+   "closes_at": "2027-01-08",
+   "days_to_close": 34,
+   "link": "https://saj-sudo.github.io/funding-atlas/al/#p=industrial-access-program-al-dot-industrial-access"
+  }
+ ]
+}

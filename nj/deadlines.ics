@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: New Jersey deadlines
+X-WR-CALDESC:Application deadlines that New Jersey agencies state for progr
+ ams a local government can apply to. Read from each source daily\; a date 
+ can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:lead-safe-home-remediation-2026-nj-dca-sage-lead-safe-home-remediation-
+ 2026@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Deadline: Lead-Safe Home Remediation 2026 (Department of Community 
+ Affairs\, Division of Housing and Community Resources)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/lead-safe-home-remediation-2026-nj-dca-sage-lead-saf
+ e-home-remediation-2026/\nAgency page: https://dcasage.intelligrants.com/R
+ FPMailingRequest_List.asp
+URL:https://saj-sudo.github.io/funding-atlas/p/lead-safe-home-remediation-2
+ 026-nj-dca-sage-lead-safe-home-remediation-2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:njhomes-launchpad-predevelopment-fund-2027-nj-dca-sage-njhomes-launchpa
+ d-predevelopment-fund-2027@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: NJHOMES LAUNCHPAD PREDEVELOPMENT FUND 2027 (Department of
+  Community Affairs\, Division of Housing and Community Resources)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/njhomes-launchpad-predevelopment-fund-2027-nj-dca-sa
+ ge-njhomes-launchpad-predevelopment-fund-2027/\nAgency page: https://dcasa
+ ge.intelligrants.com/RFPMailingRequest_List.asp
+URL:https://saj-sudo.github.io/funding-atlas/p/njhomes-launchpad-predevelop
+ ment-fund-2027-nj-dca-sage-njhomes-launchpad-predevelopment-fund-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

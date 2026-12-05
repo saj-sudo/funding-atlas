@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Wisconsin deadlines
+X-WR-CALDESC:Application deadlines that Wisconsin agencies state for progra
+ ms a local government can apply to. Read from each source daily\; a date c
+ an move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:affordable-housing-conversion-program-wi-doa-affordable-housing-convers
+ ion@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Deadline: Affordable Housing Conversion Program (Wisconsin Departme
+ nt of Administration\, Division of Energy\, Housing and Community Resource
+ s)
+DESCRIPTION:Applications Due May 15\, 2027\nStatus: announced.\nRecord and 
+ change history: https://saj-sudo.github.io/funding-atlas/p/affordable-hous
+ ing-conversion-program-wi-doa-affordable-housing-conversion/\nAgency page:
+  https://energyandhousing.wi.gov/Pages/AgencyResources/AffordableHousingCo
+ nversion.aspx
+URL:https://saj-sudo.github.io/funding-atlas/p/affordable-housing-conversio
+ n-program-wi-doa-affordable-housing-conversion/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Georgia deadlines
+X-WR-CALDESC:Application deadlines that Georgia agencies state for programs
+  a local government can apply to. Read from each source daily\; a date can
+  move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:community-home-investment-program-chip-ga-dca-chip@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Deadline: Community HOME Investment Program (CHIP) (Georgia Departm
+ ent of Community Affairs)
+DESCRIPTION:The 2027 CHIP grant cycle is now open through January 31\, 2027
+ .\nStatus: open.\nRecord and change history: https://saj-sudo.github.io/fu
+ nding-atlas/p/community-home-investment-program-chip-ga-dca-chip/\nAgency 
+ page: https://dca.georgia.gov/affordable-housing/housing-development/home-
+ investment-partnerships-program-home/community-home
+URL:https://saj-sudo.github.io/funding-atlas/p/community-home-investment-pr
+ ogram-chip-ga-dca-chip/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

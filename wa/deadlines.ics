@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Washington deadlines
+X-WR-CALDESC:Application deadlines that Washington agencies state for progr
+ ams a local government can apply to. Read from each source daily\; a date 
+ can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:diesel-reduction-combined-funding-program-wa-fundhub-2230@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Deadline: Diesel Reduction Combined Funding Program (Washington Sta
+ te Department of Ecology)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/diesel-reduction-combined-funding-program-wa-fundhub
+ -2230/\nAgency page: https://fundhub.wa.gov/funding/diesel-reduction-combi
+ ned-funding-program/
+URL:https://saj-sudo.github.io/funding-atlas/p/diesel-reduction-combined-fu
+ nding-program-wa-fundhub-2230/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:clean-building-performance-standard-incentive-program-tier-1-wa-fundhub
+ -530@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Deadline: Clean Building Performance Standard Incentive Program (Ti
+ er 1) (WA Department of Commerce)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/clean-building-performance-standard-incentive-progra
+ m-tier-1-wa-fundhub-530/\nAgency page: https://fundhub.wa.gov/funding/clea
+ n-building-performance-standard-incentive-program-tier-1/
+URL:https://saj-sudo.github.io/funding-atlas/p/clean-building-performance-s
+ tandard-incentive-program-tier-1-wa-fundhub-530/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:early-adopter-incentive-program-tier-2-wa-fundhub-531@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20300601
+DTEND;VALUE=DATE:20300602
+SUMMARY:Deadline: Early Adopter Incentive Program (Tier 2) (WA Department o
+ f Commerce)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/early-adopter-incentive-program-tier-2-wa-fundhub-53
+ 1/\nAgency page: https://fundhub.wa.gov/funding/early-adopter-incentive-pr
+ ogram-tier-2/
+URL:https://saj-sudo.github.io/funding-atlas/p/early-adopter-incentive-prog
+ ram-tier-2-wa-fundhub-531/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

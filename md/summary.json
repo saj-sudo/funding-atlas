@@ -1,0 +1,67 @@
+{
+ "generated_at": "2026-12-05T18:29:59Z",
+ "state": {
+  "code": "MD",
+  "name": "Maryland"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/md/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 18,
+  "federal": 112
+ },
+ "by_category": [
+  {
+   "category": "other",
+   "open": 5
+  },
+  {
+   "category": "water",
+   "open": 5
+  },
+  {
+   "category": "energy",
+   "open": 4
+  },
+  {
+   "category": "housing",
+   "open": 2
+  },
+  {
+   "category": "transportation",
+   "open": 2
+  },
+  {
+   "category": "parks",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Commercial & Community Buildings Grant Program",
+   "agency": "Maryland Energy Administration",
+   "closes_at": "2026-12-09",
+   "days_to_close": 4,
+   "link": "https://saj-sudo.github.io/funding-atlas/md/#p=commercial-community-buildings-grant-program-md-mea-pages/commercial%2526communitybuildingsgrantprogram.aspx"
+  },
+  {
+   "name": "Community Electric Vehicle Supply Equipment Grant Program",
+   "agency": "Maryland Energy Administration",
+   "closes_at": "2026-12-09",
+   "days_to_close": 4,
+   "link": "https://saj-sudo.github.io/funding-atlas/md/#p=community-electric-vehicle-supply-equipment-grant-program-md-mea-pages/communityevse.aspx"
+  },
+  {
+   "name": "Community Solar Grant Program",
+   "agency": "Maryland Energy Administration",
+   "closes_at": "2026-12-15",
+   "days_to_close": 10,
+   "link": "https://saj-sudo.github.io/funding-atlas/md/#p=community-solar-grant-program-md-mea-residential/pages/communitysolarlmi-ppa.aspx"
+  }
+ ]
+}

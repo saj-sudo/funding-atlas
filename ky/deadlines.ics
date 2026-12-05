@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Kentucky deadlines
+X-WR-CALDESC:Application deadlines that Kentucky agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:community-emergency-relief-fund-ky-dlgfed-cdbg-emergency@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Deadline: Community Emergency Relief Fund (Kentucky Department for 
+ Local Government)
+DESCRIPTION:Applications Accepted: The application submission dates are Apr
+ il 1\, 2026 - January 31\, 2027.\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/community-emergency-relief-fu
+ nd-ky-dlgfed-cdbg-emergency/\nAgency page: https://dlg.ky.gov/grants/feder
+ al/cdbg/Pages/Community-Emergency-Relief-Fund.aspx
+URL:https://saj-sudo.github.io/funding-atlas/p/community-emergency-relief-f
+ und-ky-dlgfed-cdbg-emergency/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:housing-program-ky-dlgfed-cdbg-housing@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Housing Program (Kentucky Department for Local Government
+ )
+DESCRIPTION:Applications Accepted: Dates are April 1\, 2026 - February 1\, 
+ 2027.\nStatus: open.\nRecord and change history: https://saj-sudo.github.i
+ o/funding-atlas/p/housing-program-ky-dlgfed-cdbg-housing/\nAgency page: ht
+ tps://dlg.ky.gov/grants/federal/cdbg/Pages/Housing-Program.aspx
+URL:https://saj-sudo.github.io/funding-atlas/p/housing-program-ky-dlgfed-cd
+ bg-housing/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:economic-development-ky-dlgfed-cdbg-economic@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Deadline: Economic Development (Kentucky Department for Local Gover
+ nment)
+DESCRIPTION:Applications Accepted: Dates will are April 1\, 2026 - March 1\
+ , 2027.\nStatus: open.\nRecord and change history: https://saj-sudo.github
+ .io/funding-atlas/p/economic-development-ky-dlgfed-cdbg-economic/\nAgency 
+ page: https://dlg.ky.gov/grants/federal/cdbg/Pages/Economic-Development.as
+ px
+URL:https://saj-sudo.github.io/funding-atlas/p/economic-development-ky-dlgf
+ ed-cdbg-economic/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

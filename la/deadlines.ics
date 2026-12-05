@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Louisiana deadlines
+X-WR-CALDESC:Application deadlines that Louisiana agencies state for progra
+ ms a local government can apply to. Read from each source daily\; a date c
+ an move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:community-water-enrichment-fund-la-ocd-cwef@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Deadline: Community Water Enrichment Fund (Louisiana Office of Comm
+ unity Development)
+DESCRIPTION:Applications for FY2026-2027 are open November 2\, 2026\, throu
+ gh February 26\, 2027.\nStatus: open.\nRecord and change history: https://
+ saj-sudo.github.io/funding-atlas/p/community-water-enrichment-fund-la-ocd-
+ cwef/\nAgency page: https://locd.la.gov/local-government-assistance/commun
+ ity-water-enrichment-fund
+URL:https://saj-sudo.github.io/funding-atlas/p/community-water-enrichment-f
+ und-la-ocd-cwef/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:local-government-assistance-program-la-ocd-lgap@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Deadline: Local Government Assistance Program (Louisiana Office of 
+ Community Development)
+DESCRIPTION:The LGAP application period is open from November 2\, 2026\, th
+ rough February 26\, 2027.\nStatus: open.\nRecord and change history: https
+ ://saj-sudo.github.io/funding-atlas/p/local-government-assistance-program-
+ la-ocd-lgap/\nAgency page: https://locd.la.gov/local-government-assistance
+ /local-government-assistance-program
+URL:https://saj-sudo.github.io/funding-atlas/p/local-government-assistance-
+ program-la-ocd-lgap/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

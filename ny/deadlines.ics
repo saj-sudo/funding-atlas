@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: New York deadlines
+X-WR-CALDESC:Application deadlines that New York agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:soi-1290-ny-kicks-for-not-for-profits-ny-sfs-cfs01-soi-1290@funding-atl
+ as
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Deadline: SOI 1290 NY Kicks for Not-for-Profits (Off of Children & 
+ Family Serv)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/soi-1290-ny-kicks-for-not-for-profits-ny-sfs-cfs01-s
+ oi-1290/\nAgency page: https://ocfs.ny.gov/main/contracts/funding
+URL:https://saj-sudo.github.io/funding-atlas/p/soi-1290-ny-kicks-for-not-fo
+ r-profits-ny-sfs-cfs01-soi-1290/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:round-20-farmland-protection-implementation-grants-ny-sfs-agm01-fpig20@
+ funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Deadline: Round 20 Farmland Protection Implementation Grants (AGRIC
+ ULTURE & MARKETS)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/round-20-farmland-protection-implementation-grants-n
+ y-sfs-agm01-fpig20/\nAgency page: https://agriculture.ny.gov/rfa-0393-farm
+ land-protection-implementation-grants-round-20-agricultural-conservation-e
+ asement
+URL:https://saj-sudo.github.io/funding-atlas/p/round-20-farmland-protection
+ -implementation-grants-ny-sfs-agm01-fpig20/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drinking-water-fluoridation-rfa-ny-sfs-doh01-dwfrfa2028@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20280928
+DTEND;VALUE=DATE:20280929
+SUMMARY:Deadline: Drinking Water Fluoridation RFA (Department of Health)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/drinking-water-fluoridation-rfa-ny-sfs-doh01-dwfrfa2
+ 028/\nAgency page: https://www.health.ny.gov/funding/rfa/20171/
+URL:https://saj-sudo.github.io/funding-atlas/p/drinking-water-fluoridation-
+ rfa-ny-sfs-doh01-dwfrfa2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

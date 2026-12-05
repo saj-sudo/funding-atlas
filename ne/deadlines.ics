@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Nebraska deadlines
+X-WR-CALDESC:Application deadlines that Nebraska agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:civic-and-community-center-financing-fund-cccff-ne-ded-cccff@funding-at
+ las
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Deadline: Civic and Community Center Financing Fund (CCCFF) (Nebras
+ ka Department of Economic Development)
+DESCRIPTION:Pre-Application Period Opens: 1/1/2027 8:00 AM (CST) Pre-Applic
+ ation Period Closes: 1/15/2027 6:00 PM (CST)\nStatus: announced.\nRecord a
+ nd change history: https://saj-sudo.github.io/funding-atlas/p/civic-and-co
+ mmunity-center-financing-fund-cccff-ne-ded-cccff/\nAgency page: https://op
+ portunity.nebraska.gov/programs/community/cccff/
+URL:https://saj-sudo.github.io/funding-atlas/p/civic-and-community-center-f
+ inancing-fund-cccff-ne-ded-cccff/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-economic-development-ne-ded-cdbg@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: CDBG Economic Development (Nebraska Department of Economi
+ c Development)
+DESCRIPTION:Application Period: July 1\, 2026 to June 30\, 2027\nStatus: op
+ en.\nRecord and change history: https://saj-sudo.github.io/funding-atlas/p
+ /cdbg-economic-development-ne-ded-cdbg/\nAgency page: https://opportunity.
+ nebraska.gov/programs/community/cdbg/
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-economic-development-ne
+ -ded-cdbg/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdbg-tourism-development-ne-ded-cdbg-tourism-development@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: CDBG Tourism Development (Nebraska Department of Economic
+  Development)
+DESCRIPTION:Application Period: July 1\, 2026 to June 30\, 2027\nStatus: op
+ en.\nRecord and change history: https://saj-sudo.github.io/funding-atlas/p
+ /cdbg-tourism-development-ne-ded-cdbg-tourism-development/\nAgency page: h
+ ttps://opportunity.nebraska.gov/programs/community/cdbg/
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-tourism-development-ne-
+ ded-cdbg-tourism-development/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

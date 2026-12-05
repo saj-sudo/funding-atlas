@@ -1,0 +1,51 @@
+{
+ "generated_at": "2026-12-05T18:29:59Z",
+ "state": {
+  "code": "NY",
+  "name": "New York"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/ny/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 3,
+  "federal": 112
+ },
+ "by_category": [
+  {
+   "category": "other",
+   "open": 3
+  },
+  {
+   "category": "health",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "SOI 1290 NY Kicks for Not-for-Profits",
+   "agency": "Off of Children & Family Serv",
+   "closes_at": "2027-01-08",
+   "days_to_close": 34,
+   "link": "https://saj-sudo.github.io/funding-atlas/ny/#p=soi-1290-ny-kicks-for-not-for-profits-ny-sfs-CFS01-SOI-1290"
+  },
+  {
+   "name": "Round 20 Farmland Protection Implementation Grants",
+   "agency": "AGRICULTURE & MARKETS",
+   "closes_at": "2027-06-01",
+   "days_to_close": 178,
+   "link": "https://saj-sudo.github.io/funding-atlas/ny/#p=round-20-farmland-protection-implementation-grants-ny-sfs-AGM01-FPIG20"
+  },
+  {
+   "name": "Drinking Water Fluoridation RFA",
+   "agency": "Department of Health",
+   "closes_at": "2028-09-28",
+   "days_to_close": 663,
+   "link": "https://saj-sudo.github.io/funding-atlas/ny/#p=drinking-water-fluoridation-rfa-ny-sfs-DOH01-DWFRFA2028"
+  }
+ ]
+}

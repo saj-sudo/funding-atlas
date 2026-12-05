@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Alabama deadlines
+X-WR-CALDESC:Application deadlines that Alabama agencies state for programs
+  a local government can apply to. Read from each source daily\; a date can
+  move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:sep-energy-efficient-retrofits-al-adeca-sep@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Deadline: SEP Energy-Efficient Retrofits (Alabama Department of Eco
+ nomic and Community Affairs)
+DESCRIPTION:SEP FY27 Energy-Efficient Retrofits – deadline : 11:59 p.m. C
+ ST on Dec. 18\, 2026\nStatus: open.\nRecord and change history: https://sa
+ j-sudo.github.io/funding-atlas/p/sep-energy-efficient-retrofits-al-adeca-s
+ ep/\nAgency page: https://adeca.alabama.gov/sep/
+URL:https://saj-sudo.github.io/funding-atlas/p/sep-energy-efficient-retrofi
+ ts-al-adeca-sep/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:industrial-access-program-al-dot-industrial-access@funding-atlas
+DTSTAMP:20261205T182959Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Deadline: Industrial Access Program (Alabama Department of Transpor
+ tation)
+DESCRIPTION:Application deadlines are: Friday\, January 9\, 2026\; Friday\,
+  April 3\, 2026\; Friday\, August 7\, 2026\; Friday\, January 8\, 2027\; F
+ riday\, April 2\, 2027\; Friday\, August 6\, 2027\; Friday\, January 7\, 2
+ 028\; Friday\, April 7\, 2028\; Friday\, August 4\, 2028\; Friday\, Januar
+ y 5\, 2029\; Friday\, April 6\, 2029\; Friday\, August 3\, 2029\nStatus: o
+ pen.\nRecord and change history: https://saj-sudo.github.io/funding-atlas/
+ p/industrial-access-program-al-dot-industrial-access/\nAgency page: https:
+ //www.dot.state.al.us/programs/IndustrialAccessProgram.html
+URL:https://saj-sudo.github.io/funding-atlas/p/industrial-access-program-al
+ -dot-industrial-access/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
