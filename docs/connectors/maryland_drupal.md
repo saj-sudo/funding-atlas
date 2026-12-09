@@ -115,3 +115,12 @@ facilities") and Affordable Electrification Outreach ("the individual identified
 an applicant), DNR's Keep Maryland Beautiful ("individual private ... lands"), and DHCD's Independent Living Tax Credit
 ("alarms ... to assist an individual with a sensory disability", a beneficiary in a list of eligible improvements). The
 ten records whose pages list "Individuals" as applicants keep the tag.
+
+
+## Maryland's sites behind a Cloudflare challenge (2026-12-09)
+
+From 2026-12-09 every Maryland agency host the registry reads answers a Cloudflare managed challenge (`403`,
+`cf-mitigated: challenge`, "Just a moment...", `robots.txt` included), to the cloud container and to the Actions runner
+(`probe-hosts` runs 48421713681 and 48434663295, entries `MD-DHCD-GAPS` and `MD-ALL`). The daily run of 2026-12-08 read
+them normally. It looks like one statewide change, not an agency's: DHCD, Commerce and MHT on this base, and DNR, MEA, MDEM, MDE and MDOT on the SharePoint base. A reader on this base needs its sitemap or index first, so a challenged run fails loudly (`run.status = failed`) rather than serving stored copies. Watched
+a week under the amended 12.6j rule (to 2026-12-16); the question to Maryland DoIT is drafted in `docs/outreach.md`.

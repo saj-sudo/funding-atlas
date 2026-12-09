@@ -157,3 +157,14 @@ Found by the Maryland coverage audit (14.3, `docs/coverage/maryland_2026-12.md`)
 open after the deadline it prints contradicts itself, so the record reads `unknown` with the deadline sentence kept
 (SPEC: `unknown` beats a guess); before the deadline it still reads open. Measured with `scripts/measure_tagger.py` on
 the 8,010 stored records at its fixed date (2026-11-11): only the intended records move. Tests in `tests/test_md_dnr.py`.
+
+
+## The 14.3 gaps session stopped (2026-12-09)
+
+The Maryland coverage audit named three DNR programs the registry lacks: Program Open Space Stateside
+(`land/Pages/ProgramOpenSpace/Program-Open-Space-Stateside.aspx`) and the Outdoor Recreation Legacy Partnership and the
+Readiness and Recreation Initiative (both on `land/Pages/NCG.aspx`; neither page is linked from the grants and loans
+index, so they would join `HAND_ADDED`). The session stopped before reading either page: `dnr.maryland.gov` answers a
+Cloudflare challenge to the container and the runner (see `docs/connectors/maryland_sharepoint.md`). When it answers
+again, resume here: read both pages, build only where a page names a local applicant (the 12.11 keep rule), one record
+per program through the page's sections.
