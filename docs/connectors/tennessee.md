@@ -111,3 +111,11 @@ discarded. By 12.6j's reopen rule ("any 403: Tennessee is blocked for good unles
 two Tennessee connectors stay is Saj's call (decisions log 2026-11-25). Until then they stay wired: a refused page
 falls back to its stored record, so a wall costs no data, and the daily run's log will show whether it holds.
 
+
+
+## A week of fallback counts: kept (2026-12-09)
+
+Daily runs 2026-12-02 to 12-08, from `run.fallback_count` (migration 0017): `tn_ecd` (cdbg, infrastructure-planning, downtown-improvement, threestar) answered 403 on every page on 5 runs, read cleanly on 12-06 and 3 of 4 pages on 12-08 (threestar 403); `tn_tdot` (tap) 403 on 6 runs, clean on 12-06. The block is intermittent and
+depends on the runner's network, so the reader stays (Saj, 2026-12-09): its records refresh on the days a runner gets
+through and are counted as stored copies on the others. The 12.6j rule is amended in the decisions log: a reader is
+walled only after a full week with no clean read.
