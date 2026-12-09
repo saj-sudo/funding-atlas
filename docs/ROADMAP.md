@@ -133,17 +133,15 @@ overridden, each still its own commits, tested and pushed):**
    `docs/outreach.md` to send.
 
 **Dated:**
-- **Tennessee: watch a week, decide on or after 2026-12-09 (Saj, 2026-12-02).** The first scheduled run with fallback
-  counts (2026-12-02 07:18 UTC, run 46828045340) served every Tennessee page from its stored copy: `tn_ecd` 4 of 4
-  (cdbg, infrastructure-planning, downtown-improvement, threestar) and `tn_tdot` 1 of 1 (tap), all 403. Read
-  `run.fallback_count` daily; still 403 on 2026-12-09: the 12.6j rule (blocked for good), put to Saj.
-- **Arizona State Parks (`az_parks`) answered 403 on all 5 pages** in the same run, served from stored copies; from the
-  cloud container the same pages answer 200 (nginx, `robots.txt` allows `*`). The runner probe (`AZ-PARKSPAGES`, run
-  46901940164) got **403 from CloudFront** on `robots.txt` and both pages: the CDN refuses the runner's network. Treated
-  like Tennessee: watch `fallback_count` a week, decide on or after 2026-12-09 (`docs/connectors/arizona.md`).
-- **First reads on the runner, clean** (same run, no fallbacks): `al_adeca` 10 added, `ar_ardot` 4, `ne_nifa` 1,
+- **Tennessee and Arizona State Parks kept, honestly counted (Saj, 2026-12-09).** A week of fallback counts (7 daily
+  runs, 2026-12-02 to 12-08): `tn_ecd` 403 on every page on 5 runs, clean on 12-06, 1 of 4 pages on 12-08; `tn_tdot`
+  and `az_parks` (CloudFront) 403 on 6 runs, clean on 12-06. The block is intermittent, so the readers stay: their
+  records refresh on the days a runner gets through and are counted as stored copies on the others. The 12.6j rule is
+  amended (decisions log): only a full week with no clean read means walled.
+- **Watch, no action yet**: one bad day each this week for `md_mdot` (3 pages), `mo_parks` (4), `nd_des` (4), `nd_dot` (2)
+  and `sd_danr` (3). A connector that falls back a whole week goes to Saj.
+- **First reads on the runner, clean** (2026-12-02 run, no fallbacks): `al_adeca` 10 added, `ar_ardot` 4, `ne_nifa` 1,
   `wa_fundhub` 130, `ct_demhs` 7 changed (the URL only).
-  got 403 on 2 of 5 `www.tn.gov` pages (14.2's scan); the daily runner's own runs are the deciding evidence.
 - **On or after 2026-12-15: VDOT and Oregon drop-or-keep** (below, unchanged).
 
 **Next sessions, in order:**
@@ -712,7 +710,7 @@ decide what gets built next.
 | 2026-11-14 | South Dakota built in the same session as Arkansas (Saj) | the one-state-per-session rule set aside at Saj's word; Arkansas committed, tested and measured first | this file |
 | 2026-11-14 | South Dakota: Emergency Management not read (a ServiceNow JavaScript shell), Game, Fish and Parks deferred, SD Housing not read (`ClaudeBot`); the Rural Access Infrastructure Fund, the Local Federal Bridge Program page, Urban Systems, Section 319 and the closed child care grant left out (mine, one line each to overrule) | the CLAUDE.md stop rule for JavaScript shells; the ADECA rule; RAIF is a formula allocation to counties (the MoDOT rule), the others have no program text or no open program | `docs/connectors/south_dakota.md` |
 | 2026-11-14 | DANR's three water and waste programs are stored as `loan` | "Applicants should expect to receive some portion of funding as a loan"; the grants are subsidy on top of the loans | `connectors/sd_danr.py` |
-| 2026-11-17 | Tennessee (12.6j) not built: `www.tn.gov` walled for the daily run | Saj chose to probe from Actions first. The first runner probe read six pages (29 of 31 200); after a survey of about sixty requests, a fresh runner got 21 of 21 403 from the AWS load balancer, `robots.txt` included. The stop rule: no browser User-Agent, no pinning, no retry on a 403. One re-probe no sooner than 2026-11-24; then build or ask the state. A connection reset (not a 403) needs no retry: an unreadable page keeps its slug's stored records for the day (`HandListConnector.fetch`) | `docs/connectors/tennessee.md` |
+| 2026-11-17 | Tennessee (12.6j) not built: `www.tn.gov` walled for the daily run **Amended 2026-12-09**: an intermittent 403 keeps a reader; only a week with no clean read means walled. | Saj chose to probe from Actions first. The first runner probe read six pages (29 of 31 200); after a survey of about sixty requests, a fresh runner got 21 of 21 403 from the AWS load balancer, `robots.txt` included. The stop rule: no browser User-Agent, no pinning, no retry on a 403. One re-probe no sooner than 2026-11-24; then build or ask the state. A connection reset (not a 403) needs no retry: an unreadable page keeps its slug's stored records for the day (`HandListConnector.fetch`) | `docs/connectors/tennessee.md` |
 | 2026-11-17 | Arizona surveyed as 12.6j's fallback: five agency hosts blocked, WIFA not read, State Parks readable | Housing, ADOT, DEMA, Commerce and the azparkgrants.com WebGrants storefront answer a Cloudflare challenge from the proxy and the Actions runner (robots included); WIFA's robots disallow `ClaudeBot` (the ADECA rule); State Parks' seven program pages are open but state no round (timing is in the walled storefront) **WIFA superseded 2026-12-01** by the robots rule: reopened as a candidate. | `docs/connectors/arizona.md` |
 | 2026-11-17 | Arizona State Parks built as `az_parks` (Saj); SLIF and both Heritage Fund pages left out, Competitive LWCF and Route 66 in, LWCF `pass_through` (mine, one line each to overrule) | SLIF and Heritage state "Available Funds: $0" for FY27 (the Missouri funds-exhausted rule); ORLP/RARI is in as Missouri's ORLP is; Route 66 names businesses among others and the tagger decides; the LWCF page names no federal agency but the grants hub says "Funded by the federal Land and Water Conservation Fund" (Missouri State Parks' RTP and HPF precedent) | `docs/connectors/arizona.md` |
 | 2026-11-17 | "Local" heading a list of governments tags municipality and county, kept although it moved 17 stored records (Saj) | Arizona RTP's "Federal, State, Local, County, and Tribal Governments"; the 17 are closed California CDFA rounds that say "local, state, and federal government entities", correct readings; 0 other hash moves, 1 fixture move | `connectors/text.py` |
@@ -822,6 +820,7 @@ decide what gets built next.
 | 2026-12-02 | A page that says open after the deadline it prints reads `unknown`, not open (mine, Saj's plan approval); a spent-funding label for a named past cycle reads `unknown` once the page's next cycle has begun; an index's open listing with only a vague deadline ("mid-November") keeps `open` | the page contradicts itself and `unknown` beats a guess; the index is the source's word | `docs/connectors/md_dhcd.md` |
 | 2026-12-02 | Tennessee watched a week from `run.fallback_count`, decided on or after 2026-12-09 (Saj) | the first run with fallback counts showed every `tn_ecd` and `tn_tdot` page 403 on the runner; one run is not a week | Start here |
 | 2026-12-02 | `az_parks`: probe, then decide (Saj) | all 5 pages 403 on the runner, 200 from the container; a runner probe of the real page host (`AZ-PARKSPAGES`) says whether it is walled | `docs/connectors/arizona.md` |
+| 2026-12-09 | Tennessee (`tn_ecd`, `tn_tdot`) and Arizona State Parks (`az_parks`) kept, honestly counted (Saj); 12.6j amended: a reader is walled only after a full week with no clean read, judged from `run.fallback_count` | a week of fallback counts showed 403s on 6 of 7 runs and a clean read on 12-06 (tn_ecd also 3 of 4 on 12-08): an intermittent, network-dependent block; a record refreshed weekly and labelled as a stored copy in between beats no record | `docs/connectors/tennessee.md`, `docs/connectors/arizona.md` |
 
 ## Open questions (do not resolve in code yet)
 

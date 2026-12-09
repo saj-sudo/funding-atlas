@@ -153,3 +153,11 @@ The first daily run with fallback counts (migration 0017; 2026-12-02 07:18 UTC, 
 Read the same way as Tennessee (Saj, 2026-12-02: probe, then decide): the records stay, served from their stored
 copies and counted as such on every run; watch `run.fallback_count` for a week; still 403 on or after 2026-12-09 means
 walled for good under the 12.6j rule, put to Saj (drop the reader, keep the records, or ask Arizona State Parks).
+
+
+## A week of fallback counts: kept (2026-12-09)
+
+Daily runs 2026-12-02 to 12-08, from `run.fallback_count` (migration 0017): `az_parks` answered 403 from CloudFront on all 5 pages on 6 runs and read cleanly on 12-06. The block is intermittent and
+depends on the runner's network, so the reader stays (Saj, 2026-12-09): its records refresh on the days a runner gets
+through and are counted as stored copies on the others. The 12.6j rule is amended in the decisions log: a reader is
+walled only after a full week with no clean read.
