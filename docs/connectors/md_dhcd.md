@@ -312,3 +312,23 @@ Found by the Maryland coverage audit (14.3, `docs/coverage/maryland_2026-12.md`)
 open after the deadline it prints contradicts itself, so the record reads `unknown` with the deadline sentence kept
 (SPEC: `unknown` beats a guess); before the deadline it still reads open. Measured with `scripts/measure_tagger.py` on
 the 8,010 stored records at its fixed date (2026-11-11): only the intended records move. Tests in `tests/test_md_dhcd.py`.
+
+## The 14.3 gaps session stopped: DHCD behind a Cloudflare challenge (2026-12-09)
+
+The Maryland coverage audit (14.3) named two DHCD programs the registry lacks: Local Government Infrastructure Financing
+(`/infrastructure/local-government-infrastructure-financing`, open to local governments by Compass's reading) and the
+HOME Investment Partnerships Program (`/housing/multifamily-financing-programs/home-investment-partnerships-program`,
+out of scope since the first survey: multifamily, no status box). The session to survey them stopped before reading
+either page:
+
+- **From the cloud container** (2026-12-09, about 22:20 UTC): every request, `robots.txt` included, answered **403 with
+  `cf-mitigated: challenge`** (`server: cloudflare`).
+- **From the Actions runner** (`probe-hosts` run 48421713681, `MD-DHCD-GAPS`, added for this): the same challenge on
+  `robots.txt`, both program pages, `/infrastructure` and the multifamily index.
+- **New today**: the daily run of 2026-12-08 21:20 UTC read the sitemap and its pages (128 s, 38 records), and the
+  container read the site on 2026-12-02. `md_dhcd` needs the sitemap, so if the challenge holds, the next daily run
+  fails loudly rather than serving stored copies.
+
+No headless browser, per CLAUDE.md. Next: read the next daily runs. If DHCD answers again, the gaps session resumes from
+this section (survey LGIF's page for a box or an applicant sentence, keep HOME out unless its page names a local
+applicant); if the challenge holds for a week of runs (the amended 12.6j rule), DHCD is walled and goes to Saj.

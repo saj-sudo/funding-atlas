@@ -142,6 +142,10 @@ overridden, each still its own commits, tested and pushed):**
   and `sd_danr` (3). A connector that falls back a whole week goes to Saj.
 - **First reads on the runner, clean** (2026-12-02 run, no fallbacks): `al_adeca` 10 added, `ar_ardot` 4, `ne_nifa` 1,
   `wa_fundhub` 130, `ct_demhs` 7 changed (the URL only).
+- **DHCD behind a Cloudflare challenge since 2026-12-09** (container and runner, `robots.txt` included; probe run
+  48421713681). The DHCD gaps session (LGIF, HOME) stopped before reading a page. `md_dhcd` needs the sitemap, so a
+  held challenge makes its daily run fail visibly. Watch a week (to 2026-12-16): answers again, resume the gaps session
+  from `docs/connectors/md_dhcd.md`; still challenged, DHCD is walled (amended 12.6j), put to Saj.
 - **On or after 2026-12-15: VDOT and Oregon drop-or-keep** (below, unchanged).
 
 **Next sessions, in order:**
@@ -821,6 +825,7 @@ decide what gets built next.
 | 2026-12-02 | Tennessee watched a week from `run.fallback_count`, decided on or after 2026-12-09 (Saj) | the first run with fallback counts showed every `tn_ecd` and `tn_tdot` page 403 on the runner; one run is not a week | Start here |
 | 2026-12-02 | `az_parks`: probe, then decide (Saj) | all 5 pages 403 on the runner, 200 from the container; a runner probe of the real page host (`AZ-PARKSPAGES`) says whether it is walled | `docs/connectors/arizona.md` |
 | 2026-12-09 | Tennessee (`tn_ecd`, `tn_tdot`) and Arizona State Parks (`az_parks`) kept, honestly counted (Saj); 12.6j amended: a reader is walled only after a full week with no clean read, judged from `run.fallback_count` | a week of fallback counts showed 403s on 6 of 7 runs and a clean read on 12-06 (tn_ecd also 3 of 4 on 12-08): an intermittent, network-dependent block; a record refreshed weekly and labelled as a stored copy in between beats no record | `docs/connectors/tennessee.md`, `docs/connectors/arizona.md` |
+| 2026-12-09 | The DHCD gaps session (LGIF, HOME) stopped: dhcd.maryland.gov answers a Cloudflare challenge to the container and the runner, `robots.txt` included; watched a week before any call (mine, CLAUDE.md's stop rule) | no headless browser; the challenge is a day old and the daily run of 12-08 read the site | `docs/connectors/md_dhcd.md` |
 
 ## Open questions (do not resolve in code yet)
 
