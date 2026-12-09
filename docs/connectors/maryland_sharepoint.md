@@ -65,3 +65,12 @@ facts), `classify_page`, `normalize`.
    `sam_assistance_listings.py`). `applicant_types_for` and `funding_type_for` moved to `connectors/text.py` when
    Pennsylvania, West Virginia, California and Illinois were importing them from a Maryland module; this module
    imports them back, so nothing here changed.
+
+
+## Maryland's sites behind a Cloudflare challenge (2026-12-09)
+
+From 2026-12-09 every Maryland agency host the registry reads answers a Cloudflare managed challenge (`403`,
+`cf-mitigated: challenge`, "Just a moment...", `robots.txt` included), to the cloud container and to the Actions runner
+(`probe-hosts` runs 48421713681 and 48434663295, entries `MD-DHCD-GAPS` and `MD-ALL`). The daily run of 2026-12-08 read
+them normally. It looks like one statewide change, not an agency's: DNR, MEA, MDEM and MDE on this base, MDOT's hand-listed pages, and DHCD, Commerce and MHT on the Drupal base. A reader on this base that reads an index first fails loudly; pages read one by one are counted as stored copies (`run.fallback_count`) where the base keeps a fallback. Watched
+a week under the amended 12.6j rule (to 2026-12-16); the question to Maryland DoIT is drafted in `docs/outreach.md`.

@@ -155,6 +155,30 @@ Subject: Is the eGrants beta API at egrants-apibeta.azurewebsites.net yours to r
 > Saj Chandoo
 > Funding Atlas
 
+### Maryland DoIT, the state web platform (drafted 2026-12-09, not sent)
+
+To: [Maryland Department of Information Technology, from its contact or web services page]
+Subject: Automated reads of agency funding pages now blocked by a Cloudflare challenge
+
+> Hello,
+>
+> I run Funding Atlas (https://saj-sudo.github.io/funding-atlas/), a free, open registry that lists the state and
+> federal funding programs a town or county can apply for, state by state, with deadlines and a log of what changed.
+> Maryland was its first state: it lists about 150 programs from DHCD, Commerce, MHT, MEA, DNR, MDEM, MDE and MDOT,
+> each linking back to the agency's own page.
+>
+> To keep those entries current, a small script reads each program page once a day, a few seconds apart, and
+> identifies itself as `funding-atlas/0.1 (+https://github.com/saj-sudo/funding-atlas)`. It follows each site's
+> robots.txt. Since December 9, every maryland.gov agency site answers it with a Cloudflare challenge, robots.txt
+> included, so the registry can no longer see changes to Maryland's programs.
+>
+> Could the reader be allowed (for example by its User-Agent), or is there a feed or list you would rather it use? If
+> you would rather it stop, it will, and the entries will point readers to the agencies' pages instead.
+>
+> Thank you,
+> Saj Chandoo
+> Funding Atlas
+
 ## Log
 
 | Date | Route | Who | Sent | Reply | What it changes |

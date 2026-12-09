@@ -60,6 +60,12 @@ HOSTS: dict[str, tuple[str, str]] = {
     # 2026-12-02: the pages `az_parks` reads answered 403 on the runner's first run with fallback counts (0017), 200 from
     # the cloud container (nginx)
     "AZ-PARKSPAGES": ("State Parks' grant pages (read by az_parks)", "https://azstateparks.com/lwcf-grants"),
+    # 2026-12-09: DHCD's Cloudflare challenges the cloud container; the 14.3 gaps (LGIF, HOME) surveyed from the runner
+    # 2026-12-09: every Maryland agency host the registry reads answered a Cloudflare challenge to the cloud container;
+    # one page per connector, to see which the runner can still read
+    "MD-ALL": ("DNR's grants and loans index (md_dnr)", "https://dnr.maryland.gov/pages/grantsandloans.aspx"),
+    "MD-DHCD-GAPS": ("DHCD's Local Government Infrastructure Financing page",
+                     "https://dhcd.maryland.gov/infrastructure/local-government-infrastructure-financing"),
     # 12.8 (2026-11-17), the pages the first MN/NM probe pointed at: Minnesota's listing (the find section links it; a
     # second mn.gov request answered the Radware captcha on the runner too), DFA's Grant Search Dashboard and LGD's page
     "MN-FIND": ("Find a Grant Opportunity (the listing)", "https://mn.gov/grants/find/find-grants.jsp"),
@@ -99,6 +105,12 @@ HOSTS: dict[str, tuple[str, str]] = {
 EXTRA: dict[str, list[str]] = {
     "OH": ["https://development.ohio.gov/community"],
     "AZ-PARKSPAGES": ["https://azstateparks.com/recreational-trails-program-grants"],
+    "MD-ALL": ["https://dhcd.maryland.gov/sitemap.xml", "https://commerce.maryland.gov/sitemap.xml",
+               "https://mht.maryland.gov/funding/how-apply-grant", "https://energy.maryland.gov/Pages/default.aspx",
+               "https://mdem.maryland.gov/pages/grants.aspx",
+               "https://mde.maryland.gov/programs/water/wqfa/pages/index.aspx", "https://www.mdot.maryland.gov/"],
+    "MD-DHCD-GAPS": ["https://dhcd.maryland.gov/housing/multifamily-financing-programs/home-investment-partnerships-program",
+                     "https://dhcd.maryland.gov/infrastructure", "https://dhcd.maryland.gov/housing/multifamily-financing-programs"],
     # the grants hub and the two federal pass-throughs Game and Parks is expected to administer (paths guessed: the sitemap
     # was walled too)
     "NE-NGPC": ["https://outdoornebraska.gov/grants/", "https://outdoornebraska.gov/recreational-trails-program/"],
