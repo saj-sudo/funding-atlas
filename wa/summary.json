@@ -1,0 +1,55 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "WA",
+  "name": "Washington"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/wa/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 9,
+  "federal": 114
+ },
+ "by_category": [
+  {
+   "category": "energy",
+   "open": 7
+  },
+  {
+   "category": "infrastructure",
+   "open": 3
+  },
+  {
+   "category": "water",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Extended: $10.5 Million Available for Anaerobic Dairy Digester Projects",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2026-12-21",
+   "days_to_close": 9,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=extended-10-5-million-available-for-anaerobic-dairy-digester-projects-wa-fundhub-2261"
+  },
+  {
+   "name": "Clean Building Performance Standard Incentive Program (Tier 1)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2027-06-01",
+   "days_to_close": 171,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=clean-building-performance-standard-incentive-program-tier-1-wa-fundhub-530"
+  },
+  {
+   "name": "Early Adopter Incentive Program (Tier 2)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2030-06-01",
+   "days_to_close": 1267,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=early-adopter-incentive-program-tier-2-wa-fundhub-531"
+  }
+ ]
+}

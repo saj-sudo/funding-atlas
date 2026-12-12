@@ -1,0 +1,53 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "MD",
+  "name": "Maryland"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/md/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 14,
+  "federal": 114
+ },
+ "by_category": [
+  {
+   "category": "water",
+   "open": 5
+  },
+  {
+   "category": "other",
+   "open": 3
+  },
+  {
+   "category": "energy",
+   "open": 2
+  },
+  {
+   "category": "housing",
+   "open": 2
+  },
+  {
+   "category": "parks",
+   "open": 1
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Community Solar Grant Program",
+   "agency": "Maryland Energy Administration",
+   "closes_at": "2026-12-15",
+   "days_to_close": 3,
+   "link": "https://saj-sudo.github.io/funding-atlas/md/#p=community-solar-grant-program-md-mea-residential/pages/communitysolarlmi-ppa.aspx"
+  }
+ ]
+}

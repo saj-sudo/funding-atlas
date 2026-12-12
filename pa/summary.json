@@ -1,0 +1,89 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "PA",
+  "name": "Pennsylvania"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/pa/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 37,
+  "federal": 114
+ },
+ "by_category": [
+  {
+   "category": "infrastructure",
+   "open": 17
+  },
+  {
+   "category": "parks",
+   "open": 8
+  },
+  {
+   "category": "water",
+   "open": 5
+  },
+  {
+   "category": "health",
+   "open": 2
+  },
+  {
+   "category": "other",
+   "open": 2
+  },
+  {
+   "category": "energy",
+   "open": 1
+  },
+  {
+   "category": "housing",
+   "open": 1
+  },
+  {
+   "category": "public_safety",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "904 Recycling Performance Grant",
+   "agency": "Environmental Protection",
+   "closes_at": "2026-12-31",
+   "days_to_close": 19,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=904-recycling-performance-grant-pa-grants-dep/38"
+  },
+  {
+   "name": "STOP Violence Against Women Grant Program 2028-2030 Competitive",
+   "agency": "Pennsylvania Commission on Crime and Delinquency",
+   "closes_at": "2027-01-29",
+   "days_to_close": 48,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=stop-violence-against-women-grant-program-2028-2030-competitive-pa-grants-pccd/68"
+  },
+  {
+   "name": "Statewide Crisis Response Project 2027-2030",
+   "agency": "Pennsylvania Commission on Crime and Delinquency",
+   "closes_at": "2027-02-01",
+   "days_to_close": 51,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=statewide-crisis-response-project-2027-2030-pa-grants-pccd/70"
+  },
+  {
+   "name": "Creative Catalyst",
+   "agency": "Council on the Arts",
+   "closes_at": "2027-02-02",
+   "days_to_close": 52,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=creative-catalyst-pa-grants-pca/1"
+  },
+  {
+   "name": "Keystone Historic Preservation Grant: Construction Projects",
+   "agency": "Historical & Museum Commission",
+   "closes_at": "2027-03-01",
+   "days_to_close": 79,
+   "link": "https://saj-sudo.github.io/funding-atlas/pa/#p=keystone-historic-preservation-grant-construction-projects-pa-grants-phmc/3"
+  }
+ ]
+}

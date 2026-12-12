@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Virginia deadlines
+X-WR-CALDESC:Application deadlines that Virginia agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:firearm-violence-intervention-and-prevention-fvip-grant-program-for-fy-
+ 2028-2029-va-dcjs-firearm-violence-intervention-and-prevention-fvip-grant-
+ program-fy-2028-2029@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Deadline: Firearm Violence Intervention and Prevention (FVIP) Grant
+  Program for FY 2028–2029 (Department of Criminal Justice Services)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/firearm-violence-intervention-and-prevention-fvip-gr
+ ant-program-for-fy-2028-2029-va-dcjs-firearm-violence-intervention-and-pre
+ vention-fvip-grant-program-fy-2028-2029/\nAgency page: https://www.dcjs.vi
+ rginia.gov/grants/programs/firearm-violence-intervention-and-prevention-fv
+ ip-grant-program-fy-2028-2029
+URL:https://saj-sudo.github.io/funding-atlas/p/firearm-violence-interventio
+ n-and-prevention-fvip-grant-program-for-fy-2028-2029-va-dcjs-firearm-viole
+ nce-intervention-and-prevention-fvip-grant-program-fy-2028-2029/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

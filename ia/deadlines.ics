@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Iowa deadlines
+X-WR-CALDESC:Application deadlines that Iowa agencies state for programs a 
+ local government can apply to. Read from each source daily\; a date can mo
+ ve.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rise-local-development-february-2027-round-webgrants-ia-699363@funding-
+ atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: RISE Local Development February 2027 Round (Transportatio
+ n)
+DESCRIPTION:Recurring opportunity\nStatus: open.\nRecord and change history
+ : https://saj-sudo.github.io/funding-atlas/p/rise-local-development-februa
+ ry-2027-round-webgrants-ia-699363/\nAgency page: https://www.iowagrants.go
+ v/viewStorefrontOpportunity.do?OIDString=1796744798885|Opportunity
+URL:https://saj-sudo.github.io/funding-atlas/p/rise-local-development-febru
+ ary-2027-round-webgrants-ia-699363/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,44 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "VT",
+  "name": "Vermont"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/vt/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 3,
+  "federal": 114
+ },
+ "by_category": [
+  {
+   "category": "parks",
+   "open": 2
+  },
+  {
+   "category": "infrastructure",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "VOREC Community Grant Program",
+   "agency": "Vermont Department of Forests, Parks and Recreation",
+   "closes_at": "2026-12-13",
+   "days_to_close": 1,
+   "link": "https://saj-sudo.github.io/funding-atlas/vt/#p=vorec-community-grant-program-vt-fpr-vorec"
+  },
+  {
+   "name": "Land and Water Conservation Fund",
+   "agency": "Vermont Department of Forests, Parks and Recreation",
+   "closes_at": "2027-01-31",
+   "days_to_close": 50,
+   "link": "https://saj-sudo.github.io/funding-atlas/vt/#p=land-and-water-conservation-fund-vt-fpr-lwcf"
+  }
+ ]
+}

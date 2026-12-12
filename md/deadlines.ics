@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Maryland deadlines
+X-WR-CALDESC:Application deadlines that Maryland agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:community-solar-grant-program-md-mea-residential-pages-communitysolarlm
+ i-ppa-aspx@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Deadline: Community Solar Grant Program (Maryland Energy Administra
+ tion)
+DESCRIPTION:Funding Opportunity Announcement Issue Date: September 22\, 202
+ 6\; Anticipated Application Deadline: December 15\, 2026\; Online Applicat
+ ion Portal Status: Open to New Applications\nStatus: open.\nRecord and cha
+ nge history: https://saj-sudo.github.io/funding-atlas/p/community-solar-gr
+ ant-program-md-mea-residential-pages-communitysolarlmi-ppa-aspx/\nAgency p
+ age: https://energy.maryland.gov/residential/pages/communitysolarlmi-ppa.a
+ spx
+URL:https://saj-sudo.github.io/funding-atlas/p/community-solar-grant-progra
+ m-md-mea-residential-pages-communitysolarlmi-ppa-aspx/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

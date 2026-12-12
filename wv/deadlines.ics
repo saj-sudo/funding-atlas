@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: West Virginia deadlines
+X-WR-CALDESC:Application deadlines that West Virginia agencies state for pr
+ ograms a local government can apply to. Read from each source daily\; a da
+ te can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:clean-water-state-revolving-fund-assistance-cwsrf-wv-grants-78@funding-
+ atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Deadline: Clean Water State Revolving Fund Assistance (CWSRF) (Depa
+ rtment of Environmental Protection Division of Water and Waste Management/
+ Office of Water Resources)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/clean-water-state-revolving-fund-assistance-cwsrf-wv
+ -grants-78/\nAgency page: https://grants.wv.gov/grants/Pages/grantdetails.
+ aspx?grantid=78
+URL:https://saj-sudo.github.io/funding-atlas/p/clean-water-state-revolving-
+ fund-assistance-cwsrf-wv-grants-78/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

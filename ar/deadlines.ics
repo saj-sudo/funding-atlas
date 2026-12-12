@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Arkansas deadlines
+X-WR-CALDESC:Application deadlines that Arkansas agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rural-community-grant-program-ar-aedc-rural-community@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Deadline: Rural Community Grant Program (Arkansas Economic Developm
+ ent Commission)
+DESCRIPTION:Fiscal Year 2027 Deadlines are: Cycle I - August 13\, 2026 Cycl
+ e II - March 11\, 2027\nStatus: open.\nRecord and change history: https://
+ saj-sudo.github.io/funding-atlas/p/rural-community-grant-program-ar-aedc-r
+ ural-community/\nAgency page: https://www.arkansasedc.com/Rural-Services/d
+ ivision/grants/rural-community-grant
+URL:https://saj-sudo.github.io/funding-atlas/p/rural-community-grant-progra
+ m-ar-aedc-rural-community/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,291 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Pennsylvania deadlines
+X-WR-CALDESC:Application deadlines that Pennsylvania agencies state for pro
+ grams a local government can apply to. Read from each source daily\; a dat
+ e can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:904-recycling-performance-grant-pa-grants-dep-38@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Deadline: 904 Recycling Performance Grant (Environmental Protection
+ )
+DESCRIPTION:Annual\nStatus: open.\nRecord and change history: https://saj-s
+ udo.github.io/funding-atlas/p/904-recycling-performance-grant-pa-grants-de
+ p-38/\nAgency page: https://www.pa.gov/grants/search/grant-details/dep/38
+URL:https://saj-sudo.github.io/funding-atlas/p/904-recycling-performance-gr
+ ant-pa-grants-dep-38/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stop-violence-against-women-grant-program-2028-2030-competitive-pa-gran
+ ts-pccd-68@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Deadline: STOP Violence Against Women Grant Program 2028-2030 Compe
+ titive (Pennsylvania Commission on Crime and Delinquency)
+DESCRIPTION:Annual\nStatus: open.\nRecord and change history: https://saj-s
+ udo.github.io/funding-atlas/p/stop-violence-against-women-grant-program-20
+ 28-2030-competitive-pa-grants-pccd-68/\nAgency page: https://www.pa.gov/gr
+ ants/search/grant-details/pccd/68
+URL:https://saj-sudo.github.io/funding-atlas/p/stop-violence-against-women-
+ grant-program-2028-2030-competitive-pa-grants-pccd-68/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:statewide-crisis-response-project-2027-2030-pa-grants-pccd-70@funding-a
+ tlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Deadline: Statewide Crisis Response Project 2027-2030 (Pennsylvania
+  Commission on Crime and Delinquency)
+DESCRIPTION:Annual\nStatus: open.\nRecord and change history: https://saj-s
+ udo.github.io/funding-atlas/p/statewide-crisis-response-project-2027-2030-
+ pa-grants-pccd-70/\nAgency page: https://www.pa.gov/grants/search/grant-de
+ tails/pccd/70
+URL:https://saj-sudo.github.io/funding-atlas/p/statewide-crisis-response-pr
+ oject-2027-2030-pa-grants-pccd-70/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:creative-catalyst-pa-grants-pca-1@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Deadline: Creative Catalyst (Council on the Arts)
+DESCRIPTION:rolling\nStatus: open.\nRecord and change history: https://saj-
+ sudo.github.io/funding-atlas/p/creative-catalyst-pa-grants-pca-1/\nAgency 
+ page: https://www.pa.gov/grants/search/grant-details/pca/1
+URL:https://saj-sudo.github.io/funding-atlas/p/creative-catalyst-pa-grants-
+ pca-1/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:keystone-historic-preservation-grant-construction-projects-pa-grants-ph
+ mc-3@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Deadline: Keystone Historic Preservation Grant: Construction Projec
+ ts (Historical & Museum Commission)
+DESCRIPTION:Annual\nStatus: open.\nRecord and change history: https://saj-s
+ udo.github.io/funding-atlas/p/keystone-historic-preservation-grant-constru
+ ction-projects-pa-grants-phmc-3/\nAgency page: https://www.pa.gov/grants/s
+ earch/grant-details/phmc/3
+URL:https://saj-sudo.github.io/funding-atlas/p/keystone-historic-preservati
+ on-grant-construction-projects-pa-grants-phmc-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:keystone-historic-preservation-grant-planning-projects-pa-grants-phmc-2
+ @funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Deadline: Keystone Historic Preservation Grant: Planning Projects (
+ Historical & Museum Commission)
+DESCRIPTION:Annual\nStatus: open.\nRecord and change history: https://saj-s
+ udo.github.io/funding-atlas/p/keystone-historic-preservation-grant-plannin
+ g-projects-pa-grants-phmc-2/\nAgency page: https://www.pa.gov/grants/searc
+ h/grant-details/phmc/2
+URL:https://saj-sudo.github.io/funding-atlas/p/keystone-historic-preservati
+ on-grant-planning-projects-pa-grants-phmc-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:all-terrain-vehicle-and-snowmobile-now-called-motorized-trails-recreati
+ on-pa-grants-dcnr-1@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Deadline: All-Terrain Vehicle and Snowmobile NOW called Motorized T
+ rails & Recreation (Department of Conservation & Natural Resources)
+DESCRIPTION:Bi-Annual (2x per Year) Spring: Always opens first business day
+  in February to last business day in March. Fall: Always opens first busin
+ ess day in Aug to last business day in Sept.\nStatus: announced.\nRecord a
+ nd change history: https://saj-sudo.github.io/funding-atlas/p/all-terrain-
+ vehicle-and-snowmobile-now-called-motorized-trails-recreation-pa-grants-dc
+ nr-1/\nAgency page: https://www.pa.gov/grants/search/grant-details/dcnr/1
+URL:https://saj-sudo.github.io/funding-atlas/p/all-terrain-vehicle-and-snow
+ mobile-now-called-motorized-trails-recreation-pa-grants-dcnr-1/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:motorized-trails-recreation-pa-grants-dcnr-5@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Deadline: Motorized Trails & Recreation (Department of Conservation
+  & Natural Resources)
+DESCRIPTION:Bi-Annual (2x per Year) Spring: Always opens first business day
+  in February to last business day in March. Fall: Always opens first busin
+ ess day in Aug to last business day in Sept.\nStatus: announced.\nRecord a
+ nd change history: https://saj-sudo.github.io/funding-atlas/p/motorized-tr
+ ails-recreation-pa-grants-dcnr-5/\nAgency page: https://www.pa.gov/grants/
+ search/grant-details/dcnr/5
+URL:https://saj-sudo.github.io/funding-atlas/p/motorized-trails-recreation-
+ pa-grants-dcnr-5/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:community-recreation-and-conservation-planning-pa-grants-dcnr-3@funding
+ -atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Deadline: Community Recreation and Conservation Planning (Departmen
+ t of Conservation & Natural Resources)
+DESCRIPTION:Annual: Opens: (2nd Monday of January) Closes: Last business da
+ y of April)\nStatus: announced.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/community-recreation-and-conservation-plannin
+ g-pa-grants-dcnr-3/\nAgency page: https://www.pa.gov/grants/search/grant-d
+ etails/dcnr/3
+URL:https://saj-sudo.github.io/funding-atlas/p/community-recreation-and-con
+ servation-planning-pa-grants-dcnr-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:community-and-watershed-forestry-pa-grants-dcnr-2@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Deadline: Community and Watershed Forestry (Department of Conservat
+ ion & Natural Resources)
+DESCRIPTION:Annual: Opens: (2nd Monday of January) Closes: Last business da
+ y of April)\nStatus: announced.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/community-and-watershed-forestry-pa-grants-dc
+ nr-2/\nAgency page: https://www.pa.gov/grants/search/grant-details/dcnr/2
+URL:https://saj-sudo.github.io/funding-atlas/p/community-and-watershed-fore
+ stry-pa-grants-dcnr-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:land-acquisition-and-conservation-pa-grants-dcnr-4@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Deadline: Land Acquisition and Conservation (Department of Conserva
+ tion & Natural Resources)
+DESCRIPTION:Annual: Opens: (2nd Monday of January) Closes: Last business da
+ y of April)\nStatus: announced.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/land-acquisition-and-conservation-pa-grants-d
+ cnr-4/\nAgency page: https://www.pa.gov/grants/search/grant-details/dcnr/4
+URL:https://saj-sudo.github.io/funding-atlas/p/land-acquisition-and-conserv
+ ation-pa-grants-dcnr-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:non-motorized-trails-pa-grants-dcnr-6@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Deadline: Non-Motorized Trails (Department of Conservation & Natura
+ l Resources)
+DESCRIPTION:Annual: Opens: (2nd Monday of January) Closes: Last business da
+ y of April)\nStatus: announced.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/non-motorized-trails-pa-grants-dcnr-6/\nAgenc
+ y page: https://www.pa.gov/grants/search/grant-details/dcnr/6
+URL:https://saj-sudo.github.io/funding-atlas/p/non-motorized-trails-pa-gran
+ ts-dcnr-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:park-rehabilitation-and-development-pa-grants-dcnr-7@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Deadline: Park Rehabilitation and Development (Department of Conser
+ vation & Natural Resources)
+DESCRIPTION:Annual: Opens: (2nd Monday of January) Closes: Last business da
+ y of April)\nStatus: announced.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/park-rehabilitation-and-development-pa-grants
+ -dcnr-7/\nAgency page: https://www.pa.gov/grants/search/grant-details/dcnr
+ /7
+URL:https://saj-sudo.github.io/funding-atlas/p/park-rehabilitation-and-deve
+ lopment-pa-grants-dcnr-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:901-municipal-waste-hhw-grant-pa-grants-dep-15@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: 901 Municipal Waste HHW Grant (Environmental Protection)
+DESCRIPTION:Continuous\nStatus: open.\nRecord and change history: https://s
+ aj-sudo.github.io/funding-atlas/p/901-municipal-waste-hhw-grant-pa-grants-
+ dep-15/\nAgency page: https://www.pa.gov/grants/search/grant-details/dep/1
+ 5
+URL:https://saj-sudo.github.io/funding-atlas/p/901-municipal-waste-hhw-gran
+ t-pa-grants-dep-15/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:901-municipal-waste-planning-grant-pa-grants-dep-16@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: 901 Municipal Waste Planning Grant (Environmental Protect
+ ion)
+DESCRIPTION:Continuous\nStatus: open.\nRecord and change history: https://s
+ aj-sudo.github.io/funding-atlas/p/901-municipal-waste-planning-grant-pa-gr
+ ants-dep-16/\nAgency page: https://www.pa.gov/grants/search/grant-details/
+ dep/16
+URL:https://saj-sudo.github.io/funding-atlas/p/901-municipal-waste-planning
+ -grant-pa-grants-dep-16/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:901-planning-grants-for-household-battery-management-pa-grants-dep-41@f
+ unding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: 901 Planning Grants for Household Battery Management (Env
+ ironmental Protection)
+DESCRIPTION:Continuous\nStatus: open.\nRecord and change history: https://s
+ aj-sudo.github.io/funding-atlas/p/901-planning-grants-for-household-batter
+ y-management-pa-grants-dep-41/\nAgency page: https://www.pa.gov/grants/sea
+ rch/grant-details/dep/41
+URL:https://saj-sudo.github.io/funding-atlas/p/901-planning-grants-for-hous
+ ehold-battery-management-pa-grants-dep-41/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peer-and-circuit-rider-pa-grants-dcnr-8@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: Peer and Circuit Rider (Department of Conservation & Natu
+ ral Resources)
+DESCRIPTION:Open Year Round\nStatus: open.\nRecord and change history: http
+ s://saj-sudo.github.io/funding-atlas/p/peer-and-circuit-rider-pa-grants-dc
+ nr-8/\nAgency page: https://www.pa.gov/grants/search/grant-details/dcnr/8
+URL:https://saj-sudo.github.io/funding-atlas/p/peer-and-circuit-rider-pa-gr
+ ants-dcnr-8/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports-marketing-and-tourism-grant-program-smat-pa-grants-dced-83@fundi
+ ng-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Deadline: Sports Marketing and Tourism Grant Program (SMAT) (Commun
+ ity & Economic Development)
+DESCRIPTION:Other\nStatus: open.\nRecord and change history: https://saj-su
+ do.github.io/funding-atlas/p/sports-marketing-and-tourism-grant-program-sm
+ at-pa-grants-dced-83/\nAgency page: https://www.pa.gov/grants/search/grant
+ -details/dced/83
+URL:https://saj-sudo.github.io/funding-atlas/p/sports-marketing-and-tourism
+ -grant-program-smat-pa-grants-dced-83/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "VA",
+  "name": "Virginia"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/va/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 1,
+  "federal": 114
+ },
+ "by_category": [],
+ "closing_soon": [
+  {
+   "name": "Firearm Violence Intervention and Prevention (FVIP) Grant Program for FY 2028–2029",
+   "agency": "Department of Criminal Justice Services",
+   "closes_at": "2027-01-29",
+   "days_to_close": 48,
+   "link": "https://saj-sudo.github.io/funding-atlas/va/#p=firearm-violence-intervention-and-prevention-fvip-grant-program-for-fy-2028-2029-va-dcjs-firearm-violence-intervention-and-prevention-fvip-grant-program-fy-2028-2029"
+  }
+ ]
+}

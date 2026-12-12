@@ -1,0 +1,72 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: New Mexico deadlines
+X-WR-CALDESC:Application deadlines that New Mexico agencies state for progr
+ ams a local government can apply to. Read from each source daily\; a date 
+ can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:land-water-conservation-fund-lwcf-nm-dfa-3019@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Deadline: Land & Water Conservation Fund (LWCF) (Energy\, Minerals\
+ , and Natural Resources Department)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/land-water-conservation-fund-lwcf-nm-dfa-3019/\nAgen
+ cy page: https://www.emnrd.nm.gov/spd/land-and-water-conservation-fund/
+URL:https://saj-sudo.github.io/funding-atlas/p/land-water-conservation-fund
+ -lwcf-nm-dfa-3019/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:local-government-road-fund-cooperative-agreement-program-coop-nm-dfa-20
+ 10@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Deadline: Local Government Road Fund Cooperative Agreement Program 
+ (COOP) (Department of Transportation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/local-government-road-fund-cooperative-agreement-pro
+ gram-coop-nm-dfa-2010/\nAgency page: https://www.dot.nm.gov/business-suppo
+ rt/project-oversight-division/
+URL:https://saj-sudo.github.io/funding-atlas/p/local-government-road-fund-c
+ ooperative-agreement-program-coop-nm-dfa-2010/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:local-government-road-fund-municipal-arterial-program-nm-dfa-2011@fundi
+ ng-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Deadline: Local Government Road Fund Municipal Arterial Program (De
+ partment of Transportation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/local-government-road-fund-municipal-arterial-progra
+ m-nm-dfa-2011/\nAgency page: https://www.dot.nm.gov/business-support/proje
+ ct-oversight-division/
+URL:https://saj-sudo.github.io/funding-atlas/p/local-government-road-fund-m
+ unicipal-arterial-program-nm-dfa-2011/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transportation-project-fund-tpf-nm-dfa-2015@funding-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Deadline: Transportation Project Fund (TPF) (Department of Transpor
+ tation)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/transportation-project-fund-tpf-nm-dfa-2015/\nAgency
+  page: https://www.dot.nm.gov/business-support/project-oversight-division/
+URL:https://saj-sudo.github.io/funding-atlas/p/transportation-project-fund-
+ tpf-nm-dfa-2015/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

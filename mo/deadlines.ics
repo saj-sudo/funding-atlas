@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Missouri deadlines
+X-WR-CALDESC:Application deadlines that Missouri agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:outdoor-recreation-legacy-partnership-program-orlp-mo-parks-orlp@fundin
+ g-atlas
+DTSTAMP:20261212T030034Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Deadline: Outdoor Recreation Legacy Partnership Program (ORLP) (Mis
+ souri Department of Natural Resources\, Division of State Parks)
+DESCRIPTION:Project applications for the 2027 round must be submitted to th
+ e Division of Missouri State Parks by June 30\, 2027\, at 5 p.m.\nStatus: 
+ open.\nRecord and change history: https://saj-sudo.github.io/funding-atlas
+ /p/outdoor-recreation-legacy-partnership-program-orlp-mo-parks-orlp/\nAgen
+ cy page: https://mostateparks.com/page/grant-opportunities
+URL:https://saj-sudo.github.io/funding-atlas/p/outdoor-recreation-legacy-pa
+ rtnership-program-orlp-mo-parks-orlp/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

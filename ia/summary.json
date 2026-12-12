@@ -1,0 +1,37 @@
+{
+ "generated_at": "2026-12-12T03:00:34Z",
+ "state": {
+  "code": "IA",
+  "name": "Iowa"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/ia/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 1,
+  "federal": 114
+ },
+ "by_category": [
+  {
+   "category": "infrastructure",
+   "open": 1
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "RISE Local Development February 2027 Round",
+   "agency": "Transportation",
+   "closes_at": "2027-02-01",
+   "days_to_close": 51,
+   "link": "https://saj-sudo.github.io/funding-atlas/ia/#p=rise-local-development-february-2027-round-webgrants-ia-699363"
+  }
+ ]
+}
