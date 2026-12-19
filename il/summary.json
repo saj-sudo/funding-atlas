@@ -1,0 +1,81 @@
+{
+ "generated_at": "2026-12-19T15:36:39Z",
+ "state": {
+  "code": "IL",
+  "name": "Illinois"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/il/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 32,
+  "federal": 119
+ },
+ "by_category": [
+  {
+   "category": "other",
+   "open": 10
+  },
+  {
+   "category": "infrastructure",
+   "open": 8
+  },
+  {
+   "category": "public_safety",
+   "open": 3
+  },
+  {
+   "category": "workforce",
+   "open": 3
+  },
+  {
+   "category": "health",
+   "open": 2
+  },
+  {
+   "category": "housing",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Illinois Climate Pollution Reduction Grants: Stretch Code Adoption Grant Application - Fourth Round",
+   "agency": "Illinois Finance Authority",
+   "closes_at": "2026-12-31",
+   "days_to_close": 12,
+   "link": "https://saj-sudo.github.io/funding-atlas/il/#p=illinois-climate-pollution-reduction-grants-stretch-code-adoption-grant-applicat-il-csfa-gms-080262b1-a942-40bc-b2f8-df74ac6eae7a"
+  },
+  {
+   "name": "AmeriCorps Competitive Traditional",
+   "agency": "Department Of Human Services",
+   "closes_at": "2027-01-04",
+   "days_to_close": 16,
+   "link": "https://saj-sudo.github.io/funding-atlas/il/#p=americorps-competitive-traditional-il-csfa-nofo-4365"
+  },
+  {
+   "name": "Better Birth Outcomes - Comprehensive",
+   "agency": "Department Of Human Services",
+   "closes_at": "2027-01-04",
+   "days_to_close": 16,
+   "link": "https://saj-sudo.github.io/funding-atlas/il/#p=better-birth-outcomes-comprehensive-il-csfa-nofo-4367"
+  },
+  {
+   "name": "Energy Transition Community Grant Program",
+   "agency": "Department Of Commerce And Economic Opportunity",
+   "closes_at": "2027-01-04",
+   "days_to_close": 16,
+   "link": "https://saj-sudo.github.io/funding-atlas/il/#p=energy-transition-community-grant-program-il-csfa-nofo-4353"
+  },
+  {
+   "name": "FY27 406-01-3252 Local Food Infrastructure Grant (LFIG)",
+   "agency": "Department Of Agriculture",
+   "closes_at": "2027-01-06",
+   "days_to_close": 18,
+   "link": "https://saj-sudo.github.io/funding-atlas/il/#p=fy27-406-01-3252-local-food-infrastructure-grant-lfig-il-csfa-gms-9591a098-92f5-4a81-b8c7-47651ac5bc22"
+  }
+ ]
+}

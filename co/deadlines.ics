@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Colorado deadlines
+X-WR-CALDESC:Application deadlines that Colorado agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+END:VCALENDAR

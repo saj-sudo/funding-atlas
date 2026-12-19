@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Oklahoma deadlines
+X-WR-CALDESC:Application deadlines that Oklahoma agencies state for program
+ s a local government can apply to. Read from each source daily\; a date ca
+ n move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdbg-rural-economic-action-plan-reap-ok-commerce-cdbg-reap@funding-atla
+ s
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Deadline: CDBG Rural Economic Action Plan (REAP) (Oklahoma Departme
+ nt of Commerce)
+DESCRIPTION:2027 CDBG REAP Application Guidelines (PDF): The SSPD must subm
+ it the 4 applications to ODOC no later than February 26\, 2027\, 5:00 p.m.
+ \nStatus: open.\nRecord and change history: https://saj-sudo.github.io/fun
+ ding-atlas/p/cdbg-rural-economic-action-plan-reap-ok-commerce-cdbg-reap/\n
+ Agency page: https://www.okcommerce.gov/community-development/local-govern
+ ments-edos/community-development-block-grant-programs/
+URL:https://saj-sudo.github.io/funding-atlas/p/cdbg-rural-economic-action-p
+ lan-reap-ok-commerce-cdbg-reap/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

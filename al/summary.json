@@ -1,0 +1,37 @@
+{
+ "generated_at": "2026-12-19T15:36:39Z",
+ "state": {
+  "code": "AL",
+  "name": "Alabama"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/al/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 2,
+  "federal": 119
+ },
+ "by_category": [
+  {
+   "category": "infrastructure",
+   "open": 1
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Industrial Access Program",
+   "agency": "Alabama Department of Transportation",
+   "closes_at": "2027-01-08",
+   "days_to_close": 20,
+   "link": "https://saj-sudo.github.io/funding-atlas/al/#p=industrial-access-program-al-dot-industrial-access"
+  }
+ ]
+}

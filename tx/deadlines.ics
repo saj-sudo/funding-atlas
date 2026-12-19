@@ -1,0 +1,323 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Texas deadlines
+X-WR-CALDESC:Application deadlines that Texas agencies state for programs a
+  local government can apply to. Read from each source daily\; a date can m
+ ove.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:counter-unmanned-aircraft-systems-c-uas-grant-program-fy2027-tx-egrants
+ -counter-unmanned-aircraft-systems-c-uas-grant-program2-fy2027@funding-atl
+ as
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Deadline: Counter Unmanned Aircraft Systems (C-UAS) Grant Program F
+ Y2027 (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/counter-unmanned-aircraft-systems-c-uas-grant-progra
+ m-fy2027-tx-egrants-counter-unmanned-aircraft-systems-c-uas-grant-program2
+ -fy2027/\nAgency page: https://egrants.gov.texas.gov/fundingopp/page/count
+ er-unmanned-aircraft-systems-c-uas-grant-program2-fy2027
+URL:https://saj-sudo.github.io/funding-atlas/p/counter-unmanned-aircraft-sy
+ stems-c-uas-grant-program-fy2027-tx-egrants-counter-unmanned-aircraft-syst
+ ems-c-uas-grant-program2-fy2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:body-worn-camera-grant-program-fy2028-tx-egrants-body-worn-camera-grant
+ -program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Body-Worn Camera Grant Program\, FY2028 (Office of the Go
+ vernor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/body-worn-camera-grant-program-fy2028-tx-egrants-bod
+ y-worn-camera-grant-program-fy2028/\nAgency page: https://egrants.gov.texa
+ s.gov/fundingopp/page/body-worn-camera-grant-program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/body-worn-camera-grant-progr
+ am-fy2028-tx-egrants-body-worn-camera-grant-program-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crime-victim-notification-system-program-fy2028-tx-egrants-crime-victim
+ -notification-system-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Crime Victim Notification System Program\, FY2028 (Office
+  of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/crime-victim-notification-system-program-fy2028-tx-e
+ grants-crime-victim-notification-system-program-fy2028/\nAgency page: http
+ s://egrants.gov.texas.gov/fundingopp/page/crime-victim-notification-system
+ -program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/crime-victim-notification-sy
+ stem-program-fy2028-tx-egrants-crime-victim-notification-system-program-fy
+ 2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:criminal-justice-grant-programs-fy2028-tx-egrants-criminal-justice-gran
+ t-programs-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Criminal Justice Grant Programs\, FY2028 (Office of the G
+ overnor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/criminal-justice-grant-programs-fy2028-tx-egrants-cr
+ iminal-justice-grant-programs-fy2028/\nAgency page: https://egrants.gov.te
+ xas.gov/fundingopp/page/criminal-justice-grant-programs-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/criminal-justice-grant-progr
+ ams-fy2028-tx-egrants-criminal-justice-grant-programs-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ffy-2027-state-homeland-security-program-competitive-national-priority-
+ area-proj-tx-egrants-ffy-2027-state-homeland-security-program-competitive-
+ national-priority-area-projects-shsp-npa@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: FFY 2027 State Homeland Security Program – Competitive 
+ National Priority Area Projects (SHSP-NPA) (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/ffy-2027-state-homeland-security-program-competitive
+ -national-priority-area-proj-tx-egrants-ffy-2027-state-homeland-security-p
+ rogram-competitive-national-priority-area-projects-shsp-npa/\nAgency page:
+  https://egrants.gov.texas.gov/fundingopp/page/ffy-2027-state-homeland-sec
+ urity-program-competitive-national-priority-area-projects-shsp-npa
+URL:https://saj-sudo.github.io/funding-atlas/p/ffy-2027-state-homeland-secu
+ rity-program-competitive-national-priority-area-proj-tx-egrants-ffy-2027-s
+ tate-homeland-security-program-competitive-national-priority-area-projects
+ -shsp-npa/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ffy-2027-state-homeland-security-program-letpa-projects-shsp-l-tx-egran
+ ts-ffy-2027-state-homeland-security-program-letpa-projects-shsp-l@funding-
+ atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: FFY 2027 State Homeland Security Program – LETPA Projec
+ ts (SHSP-L) (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/ffy-2027-state-homeland-security-program-letpa-proje
+ cts-shsp-l-tx-egrants-ffy-2027-state-homeland-security-program-letpa-proje
+ cts-shsp-l/\nAgency page: https://egrants.gov.texas.gov/fundingopp/page/ff
+ y-2027-state-homeland-security-program-letpa-projects-shsp-l
+URL:https://saj-sudo.github.io/funding-atlas/p/ffy-2027-state-homeland-secu
+ rity-program-letpa-projects-shsp-l-tx-egrants-ffy-2027-state-homeland-secu
+ rity-program-letpa-projects-shsp-l/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ffy-2027-state-homeland-security-program-regular-projects-shsp-r-tx-egr
+ ants-ffy-2027-state-homeland-security-program-regular-projects-shsp-r@fund
+ ing-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: FFY 2027 State Homeland Security Program – Regular Proj
+ ects (SHSP-R) (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/ffy-2027-state-homeland-security-program-regular-pro
+ jects-shsp-r-tx-egrants-ffy-2027-state-homeland-security-program-regular-p
+ rojects-shsp-r/\nAgency page: https://egrants.gov.texas.gov/fundingopp/pag
+ e/ffy-2027-state-homeland-security-program-regular-projects-shsp-r
+URL:https://saj-sudo.github.io/funding-atlas/p/ffy-2027-state-homeland-secu
+ rity-program-regular-projects-shsp-r-tx-egrants-ffy-2027-state-homeland-se
+ curity-program-regular-projects-shsp-r/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:general-victim-assistance-grant-program-fy2028-tx-egrants-general-victi
+ m-assistance-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: General Victim Assistance Grant Program\, FY2028 (Office 
+ of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/general-victim-assistance-grant-program-fy2028-tx-eg
+ rants-general-victim-assistance-grant-program-fy2028/\nAgency page: https:
+ //egrants.gov.texas.gov/fundingopp/page/general-victim-assistance-grant-pr
+ ogram-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/general-victim-assistance-gr
+ ant-program-fy2028-tx-egrants-general-victim-assistance-grant-program-fy20
+ 28/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:juvenile-justice-and-youth-diversion-grant-program-fy2028-tx-egrants-ju
+ venile-justice-and-youth-diversion-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Juvenile Justice and Youth Diversion Grant Program\, FY20
+ 28 (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/juvenile-justice-and-youth-diversion-grant-program-f
+ y2028-tx-egrants-juvenile-justice-and-youth-diversion-grant-program-fy2028
+ /\nAgency page: https://egrants.gov.texas.gov/fundingopp/page/juvenile-jus
+ tice-and-youth-diversion-grant-program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/juvenile-justice-and-youth-d
+ iversion-grant-program-fy2028-tx-egrants-juvenile-justice-and-youth-divers
+ ion-grant-program-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paul-coverdell-forensic-sciences-improvement-grant-program-fy2028-tx-eg
+ rants-paul-coverdell-forensic-sciences-improvement-grant-program-fy2028@fu
+ nding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Paul Coverdell Forensic Sciences Improvement Grant Progra
+ m\, FY2028 (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/paul-coverdell-forensic-sciences-improvement-grant-p
+ rogram-fy2028-tx-egrants-paul-coverdell-forensic-sciences-improvement-gran
+ t-program-fy2028/\nAgency page: https://egrants.gov.texas.gov/fundingopp/p
+ age/paul-coverdell-forensic-sciences-improvement-grant-program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/paul-coverdell-forensic-scie
+ nces-improvement-grant-program-fy2028-tx-egrants-paul-coverdell-forensic-s
+ ciences-improvement-grant-program-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peace-officer-mental-health-program-grant-program-fy2028-tx-egrants-pea
+ ce-officer-mental-health-program-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Peace Officer Mental Health Program Grant Program\, FY202
+ 8 (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/peace-officer-mental-health-program-grant-program-fy
+ 2028-tx-egrants-peace-officer-mental-health-program-grant-program-fy2028/\
+ nAgency page: https://egrants.gov.texas.gov/fundingopp/page/peace-officer-
+ mental-health-program-grant-program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/peace-officer-mental-health-
+ program-grant-program-fy2028-tx-egrants-peace-officer-mental-health-progra
+ m-grant-program-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:project-safe-neighborhoods-grant-program-fy2028-tx-egrants-project-safe
+ -neighborhoods-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Project Safe Neighborhoods Grant Program\, FY2028 (Office
+  of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/project-safe-neighborhoods-grant-program-fy2028-tx-e
+ grants-project-safe-neighborhoods-grant-program-fy2028/\nAgency page: http
+ s://egrants.gov.texas.gov/fundingopp/page/project-safe-neighborhoods-grant
+ -program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/project-safe-neighborhoods-g
+ rant-program-fy2028-tx-egrants-project-safe-neighborhoods-grant-program-fy
+ 2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rifle-resistant-body-armor-grant-program-fy2028-tx-egrants-rifle-resist
+ ant-body-armor-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Rifle-Resistant Body Armor Grant Program\, FY2028 (Office
+  of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/rifle-resistant-body-armor-grant-program-fy2028-tx-e
+ grants-rifle-resistant-body-armor-grant-program-fy2028/\nAgency page: http
+ s://egrants.gov.texas.gov/fundingopp/page/rifle-resistant-body-armor-grant
+ -program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/rifle-resistant-body-armor-g
+ rant-program-fy2028-tx-egrants-rifle-resistant-body-armor-grant-program-fy
+ 2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:shsp-supporting-border-crisis-response-and-enforcement-programs-hsgp-bc
+ -tx-egrants-shsp-supporting-border-crisis-response-and-enforcement-program
+ s-hsgp-bc@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: SHSP Supporting Border Crisis Response and Enforcement Pr
+ ograms (HSGP-BC) (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/shsp-supporting-border-crisis-response-and-enforceme
+ nt-programs-hsgp-bc-tx-egrants-shsp-supporting-border-crisis-response-and-
+ enforcement-programs-hsgp-bc/\nAgency page: https://egrants.gov.texas.gov/
+ fundingopp/page/shsp-supporting-border-crisis-response-and-enforcement-pro
+ grams-hsgp-bc
+URL:https://saj-sudo.github.io/funding-atlas/p/shsp-supporting-border-crisi
+ s-response-and-enforcement-programs-hsgp-bc-tx-egrants-shsp-supporting-bor
+ der-crisis-response-and-enforcement-programs-hsgp-bc/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sexual-assault-evidence-testing-grant-program-fy2028-tx-egrants-sexual-
+ assault-evidence-testing-grant-program-fy2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Sexual Assault Evidence Testing Grant Program\, FY2028 (O
+ ffice of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/sexual-assault-evidence-testing-grant-program-fy2028
+ -tx-egrants-sexual-assault-evidence-testing-grant-program-fy2028/\nAgency 
+ page: https://egrants.gov.texas.gov/fundingopp/page/sexual-assault-evidenc
+ e-testing-grant-program-fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/sexual-assault-evidence-test
+ ing-grant-program-fy2028-tx-egrants-sexual-assault-evidence-testing-grant-
+ program-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:specialized-advocacy-for-commercially-sexually-exploited-youth-fy2028-t
+ x-egrants-specialized-advocacy-for-commercially-sexually-exploited-youth-f
+ y2028@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Deadline: Specialized Advocacy for Commercially Sexually Exploited 
+ Youth\, FY2028 (Office of the Governor)
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/specialized-advocacy-for-commercially-sexually-explo
+ ited-youth-fy2028-tx-egrants-specialized-advocacy-for-commercially-sexuall
+ y-exploited-youth-fy2028/\nAgency page: https://egrants.gov.texas.gov/fund
+ ingopp/page/specialized-advocacy-for-commercially-sexually-exploited-youth
+ -fy2028
+URL:https://saj-sudo.github.io/funding-atlas/p/specialized-advocacy-for-com
+ mercially-sexually-exploited-youth-fy2028-tx-egrants-specialized-advocacy-
+ for-commercially-sexually-exploited-youth-fy2028/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:alerrt-travel-assistance-fy2027-tx-egrants-alerrt-travel-assistance-fy2
+ 027@funding-atlas
+DTSTAMP:20261219T153639Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Deadline: ALERRT Travel Assistance\, FY2027 (Office of the Governor
+ )
+DESCRIPTION:Status: open.\nRecord and change history: https://saj-sudo.gith
+ ub.io/funding-atlas/p/alerrt-travel-assistance-fy2027-tx-egrants-alerrt-tr
+ avel-assistance-fy2027/\nAgency page: https://egrants.gov.texas.gov/fundin
+ gopp/page/alerrt-travel-assistance-fy2027
+URL:https://saj-sudo.github.io/funding-atlas/p/alerrt-travel-assistance-fy2
+ 027-tx-egrants-alerrt-travel-assistance-fy2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

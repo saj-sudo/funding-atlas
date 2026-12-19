@@ -1,0 +1,93 @@
+{
+ "generated_at": "2026-12-19T15:36:39Z",
+ "state": {
+  "code": "CA",
+  "name": "California"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/ca/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 33,
+  "federal": 119
+ },
+ "by_category": [
+  {
+   "category": "water",
+   "open": 22
+  },
+  {
+   "category": "parks",
+   "open": 16
+  },
+  {
+   "category": "other",
+   "open": 15
+  },
+  {
+   "category": "housing",
+   "open": 9
+  },
+  {
+   "category": "infrastructure",
+   "open": 9
+  },
+  {
+   "category": "public_safety",
+   "open": 7
+  },
+  {
+   "category": "energy",
+   "open": 2
+  },
+  {
+   "category": "health",
+   "open": 2
+  },
+  {
+   "category": "transportation",
+   "open": 2
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Farm and Ranch Solid Waste Cleanup and Abatement Grant Program FR93",
+   "agency": "Department of Resources Recycling and Recovery",
+   "closes_at": "2027-01-06",
+   "days_to_close": 18,
+   "link": "https://saj-sudo.github.io/funding-atlas/ca/#p=farm-and-ranch-solid-waste-cleanup-and-abatement-grant-program-fr93-ca-grants-163104"
+  },
+  {
+   "name": "Prop 4 Invasive Species Grant",
+   "agency": "CA Department of Food and Agriculture",
+   "closes_at": "2027-01-08",
+   "days_to_close": 20,
+   "link": "https://saj-sudo.github.io/funding-atlas/ca/#p=prop-4-invasive-species-grant-ca-grants-194676"
+  },
+  {
+   "name": "Land and Water Conservation Fund (LWCF)",
+   "agency": "Department of Parks and Recreation",
+   "closes_at": "2027-01-14",
+   "days_to_close": 26,
+   "link": "https://saj-sudo.github.io/funding-atlas/ca/#p=land-and-water-conservation-fund-lwcf-ca-grants-194175"
+  },
+  {
+   "name": "Division of Boating and Waterways Local Assistance Boat Launching Facility Grant Program FY27",
+   "agency": "Department of Parks and Recreation",
+   "closes_at": "2027-02-01",
+   "days_to_close": 44,
+   "link": "https://saj-sudo.github.io/funding-atlas/ca/#p=division-of-boating-and-waterways-local-assistance-boat-launching-facility-grant-ca-grants-190524"
+  },
+  {
+   "name": "Division of Boating and Waterways Local Assistance Statewide Non-Motorized Boat Launching Facility Grant Program FY27",
+   "agency": "Department of Parks and Recreation",
+   "closes_at": "2027-02-01",
+   "days_to_close": 44,
+   "link": "https://saj-sudo.github.io/funding-atlas/ca/#p=division-of-boating-and-waterways-local-assistance-statewide-non-motorized-boat--ca-grants-190533"
+  }
+ ]
+}
