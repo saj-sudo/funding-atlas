@@ -1,0 +1,28 @@
+{
+ "generated_at": "2026-12-25T17:08:52Z",
+ "state": {
+  "code": "NJ",
+  "name": "New Jersey"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/nj/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 1,
+  "federal": 124
+ },
+ "by_category": [],
+ "closing_soon": [
+  {
+   "name": "NJHOMES LAUNCHPAD PREDEVELOPMENT FUND 2027",
+   "agency": "Department of Community Affairs, Division of Housing and Community Resources",
+   "closes_at": "2027-06-30",
+   "days_to_close": 187,
+   "link": "https://saj-sudo.github.io/funding-atlas/nj/#p=njhomes-launchpad-predevelopment-fund-2027-nj-dca-sage-njhomes-launchpad-predevelopment-fund-2027"
+  }
+ ]
+}

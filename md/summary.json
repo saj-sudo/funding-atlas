@@ -1,0 +1,41 @@
+{
+ "generated_at": "2026-12-25T17:08:52Z",
+ "state": {
+  "code": "MD",
+  "name": "Maryland"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/md/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 9,
+  "federal": 124
+ },
+ "by_category": [
+  {
+   "category": "other",
+   "open": 4
+  },
+  {
+   "category": "housing",
+   "open": 2
+  },
+  {
+   "category": "energy",
+   "open": 1
+  },
+  {
+   "category": "parks",
+   "open": 1
+  },
+  {
+   "category": "transportation",
+   "open": 1
+  }
+ ],
+ "closing_soon": []
+}
