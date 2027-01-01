@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funding Atlas//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funding Atlas: Massachusetts deadlines
+X-WR-CALDESC:Application deadlines that Massachusetts agencies state for pr
+ ograms a local government can apply to. Read from each source daily\; a da
+ te can move.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+END:VCALENDAR

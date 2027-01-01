@@ -1,0 +1,48 @@
+{
+ "generated_at": "2027-01-01T18:01:57Z",
+ "state": {
+  "code": "WA",
+  "name": "Washington"
+ },
+ "page": "https://saj-sudo.github.io/funding-atlas/wa/",
+ "audience": "local governments",
+ "license": {
+  "records": "ODbL-1.0",
+  "attribution": "Funding Atlas",
+  "source": "https://github.com/saj-sudo/funding-atlas"
+ },
+ "open": {
+  "state": 8,
+  "federal": 119
+ },
+ "by_category": [
+  {
+   "category": "energy",
+   "open": 6
+  },
+  {
+   "category": "infrastructure",
+   "open": 3
+  },
+  {
+   "category": "water",
+   "open": 1
+  }
+ ],
+ "closing_soon": [
+  {
+   "name": "Clean Building Performance Standard Incentive Program (Tier 1)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2027-06-01",
+   "days_to_close": 151,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=clean-building-performance-standard-incentive-program-tier-1-wa-fundhub-530"
+  },
+  {
+   "name": "Early Adopter Incentive Program (Tier 2)",
+   "agency": "WA Department of Commerce",
+   "closes_at": "2030-06-01",
+   "days_to_close": 1247,
+   "link": "https://saj-sudo.github.io/funding-atlas/wa/#p=early-adopter-incentive-program-tier-2-wa-fundhub-531"
+  }
+ ]
+}
